@@ -1,0 +1,718 @@
+{
+ "note": "All figures are modeled projections from the Scraps Rebuild Model (Plan scenario unless noted).",
+ "order_bridge_per_website_order": [
+  {
+   "step": "Collected",
+   "value": 34.98
+  },
+  {
+   "step": "Unit cost",
+   "value": -7.35
+  },
+  {
+   "step": "Postage",
+   "value": -8.69
+  },
+  {
+   "step": "Pick and pack",
+   "value": -3.2
+  },
+  {
+   "step": "Packaging",
+   "value": -0.6
+  },
+  {
+   "step": "Payment fee",
+   "value": -1.31
+  },
+  {
+   "step": "Kept per order",
+   "value": 13.83
+  }
+ ],
+ "gate": [
+  {
+   "channel": "TikTok ads",
+   "cost_to_win": 29.27,
+   "customer_worth": 14.1,
+   "passes": false
+  },
+  {
+   "channel": "Meta ads",
+   "cost_to_win": 36.45,
+   "customer_worth": 14.88,
+   "passes": false
+  },
+  {
+   "channel": "Creators, unscreened",
+   "cost_to_win": 27.79,
+   "customer_worth": 11.6,
+   "passes": false
+  },
+  {
+   "channel": "Creators, screened",
+   "cost_to_win": 2.57,
+   "customer_worth": 11.6,
+   "passes": true
+  }
+ ],
+ "cash_after_325k_raise_monthly": [
+  {
+   "month": "2027-01",
+   "cash": 269345
+  },
+  {
+   "month": "2027-02",
+   "cash": 246795
+  },
+  {
+   "month": "2027-03",
+   "cash": 224244
+  },
+  {
+   "month": "2027-04",
+   "cash": 201693
+  },
+  {
+   "month": "2027-05",
+   "cash": 179142
+  },
+  {
+   "month": "2027-06",
+   "cash": 156592
+  },
+  {
+   "month": "2027-07",
+   "cash": 143828
+  },
+  {
+   "month": "2027-08",
+   "cash": 131502
+  },
+  {
+   "month": "2027-09",
+   "cash": 119701
+  },
+  {
+   "month": "2027-10",
+   "cash": 108330
+  },
+  {
+   "month": "2027-11",
+   "cash": 97715
+  },
+  {
+   "month": "2027-12",
+   "cash": 88008
+  },
+  {
+   "month": "2028-01",
+   "cash": 79593
+  },
+  {
+   "month": "2028-02",
+   "cash": 72486
+  },
+  {
+   "month": "2028-03",
+   "cash": 66948
+  },
+  {
+   "month": "2028-04",
+   "cash": 63293
+  },
+  {
+   "month": "2028-05",
+   "cash": 61898
+  },
+  {
+   "month": "2028-06",
+   "cash": 63215
+  },
+  {
+   "month": "2028-07",
+   "cash": 67786
+  },
+  {
+   "month": "2028-08",
+   "cash": 76261
+  },
+  {
+   "month": "2028-09",
+   "cash": 90657
+  },
+  {
+   "month": "2028-10",
+   "cash": 106287
+  },
+  {
+   "month": "2028-11",
+   "cash": 121916
+  },
+  {
+   "month": "2028-12",
+   "cash": 137545
+  },
+  {
+   "month": "2029-01",
+   "cash": 153376
+  },
+  {
+   "month": "2029-02",
+   "cash": 169207
+  },
+  {
+   "month": "2029-03",
+   "cash": 185038
+  },
+  {
+   "month": "2029-04",
+   "cash": 200869
+  },
+  {
+   "month": "2029-05",
+   "cash": 216701
+  },
+  {
+   "month": "2029-06",
+   "cash": 232532
+  },
+  {
+   "month": "2029-07",
+   "cash": 248363
+  },
+  {
+   "month": "2029-08",
+   "cash": 264194
+  },
+  {
+   "month": "2029-09",
+   "cash": 280025
+  },
+  {
+   "month": "2029-10",
+   "cash": 295654
+  },
+  {
+   "month": "2029-11",
+   "cash": 311283
+  },
+  {
+   "month": "2029-12",
+   "cash": 326912
+  }
+ ],
+ "monthly_plan": [
+  {
+   "month": "2027-01",
+   "new_customers": 601,
+   "revenue": 22374,
+   "contribution": 8773,
+   "marketing_spend": 20595,
+   "operating_profit": -25455
+  },
+  {
+   "month": "2027-02",
+   "new_customers": 833,
+   "revenue": 30996,
+   "contribution": 11677,
+   "marketing_spend": 20595,
+   "operating_profit": -22551
+  },
+  {
+   "month": "2027-03",
+   "new_customers": 833,
+   "revenue": 30996,
+   "contribution": 11677,
+   "marketing_spend": 20595,
+   "operating_profit": -22551
+  },
+  {
+   "month": "2027-04",
+   "new_customers": 833,
+   "revenue": 30996,
+   "contribution": 11677,
+   "marketing_spend": 20595,
+   "operating_profit": -22551
+  },
+  {
+   "month": "2027-05",
+   "new_customers": 833,
+   "revenue": 30996,
+   "contribution": 11677,
+   "marketing_spend": 20595,
+   "operating_profit": -22551
+  },
+  {
+   "month": "2027-06",
+   "new_customers": 833,
+   "revenue": 30996,
+   "contribution": 11677,
+   "marketing_spend": 20595,
+   "operating_profit": -22551
+  },
+  {
+   "month": "2027-07",
+   "new_customers": 300,
+   "revenue": 11166,
+   "contribution": 3883,
+   "marketing_spend": 3014,
+   "operating_profit": -12764
+  },
+  {
+   "month": "2027-08",
+   "new_customers": 346,
+   "revenue": 12890,
+   "contribution": 4463,
+   "marketing_spend": 3157,
+   "operating_profit": -12326
+  },
+  {
+   "month": "2027-09",
+   "new_customers": 402,
+   "revenue": 14960,
+   "contribution": 5160,
+   "marketing_spend": 3329,
+   "operating_profit": -11800
+  },
+  {
+   "month": "2027-10",
+   "new_customers": 454,
+   "revenue": 16918,
+   "contribution": 5795,
+   "marketing_spend": 3534,
+   "operating_profit": -11372
+  },
+  {
+   "month": "2027-11",
+   "new_customers": 534,
+   "revenue": 19898,
+   "contribution": 6799,
+   "marketing_spend": 3781,
+   "operating_profit": -10615
+  },
+  {
+   "month": "2027-12",
+   "new_customers": 631,
+   "revenue": 23474,
+   "contribution": 8003,
+   "marketing_spend": 4077,
+   "operating_profit": -9707
+  },
+  {
+   "month": "2028-01",
+   "new_customers": 760,
+   "revenue": 28290,
+   "contribution": 9650,
+   "marketing_spend": 4433,
+   "operating_profit": -8415
+  },
+  {
+   "month": "2028-02",
+   "new_customers": 898,
+   "revenue": 33439,
+   "contribution": 11384,
+   "marketing_spend": 4859,
+   "operating_profit": -7107
+  },
+  {
+   "month": "2028-03",
+   "new_customers": 1064,
+   "revenue": 39618,
+   "contribution": 13466,
+   "marketing_spend": 5371,
+   "operating_profit": -5538
+  },
+  {
+   "month": "2028-04",
+   "new_customers": 1263,
+   "revenue": 47033,
+   "contribution": 15963,
+   "marketing_spend": 5985,
+   "operating_profit": -3655
+  },
+  {
+   "month": "2028-05",
+   "new_customers": 1502,
+   "revenue": 55931,
+   "contribution": 18960,
+   "marketing_spend": 6722,
+   "operating_profit": -1395
+  },
+  {
+   "month": "2028-06",
+   "new_customers": 1789,
+   "revenue": 66608,
+   "contribution": 22556,
+   "marketing_spend": 7607,
+   "operating_profit": 1317
+  },
+  {
+   "month": "2028-07",
+   "new_customers": 2133,
+   "revenue": 79421,
+   "contribution": 26872,
+   "marketing_spend": 8668,
+   "operating_profit": 4571
+  },
+  {
+   "month": "2028-08",
+   "new_customers": 2546,
+   "revenue": 94797,
+   "contribution": 32050,
+   "marketing_spend": 9942,
+   "operating_profit": 8476
+  },
+  {
+   "month": "2028-09",
+   "new_customers": 3042,
+   "revenue": 113248,
+   "contribution": 38264,
+   "marketing_spend": 10236,
+   "operating_profit": 14396
+  },
+  {
+   "month": "2028-10",
+   "new_customers": 3142,
+   "revenue": 116984,
+   "contribution": 39498,
+   "marketing_spend": 10236,
+   "operating_profit": 15629
+  },
+  {
+   "month": "2028-11",
+   "new_customers": 3142,
+   "revenue": 116984,
+   "contribution": 39498,
+   "marketing_spend": 10236,
+   "operating_profit": 15629
+  },
+  {
+   "month": "2028-12",
+   "new_customers": 3142,
+   "revenue": 116984,
+   "contribution": 39498,
+   "marketing_spend": 10236,
+   "operating_profit": 15629
+  },
+  {
+   "month": "2029-01",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-02",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-03",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-04",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-05",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-06",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-07",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-08",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-09",
+   "new_customers": 3156,
+   "revenue": 117508,
+   "contribution": 39700,
+   "marketing_spend": 10236,
+   "operating_profit": 15831
+  },
+  {
+   "month": "2029-10",
+   "new_customers": 3142,
+   "revenue": 116984,
+   "contribution": 39498,
+   "marketing_spend": 10236,
+   "operating_profit": 15629
+  },
+  {
+   "month": "2029-11",
+   "new_customers": 3142,
+   "revenue": 116984,
+   "contribution": 39498,
+   "marketing_spend": 10236,
+   "operating_profit": 15629
+  },
+  {
+   "month": "2029-12",
+   "new_customers": 3142,
+   "revenue": 116984,
+   "contribution": 39498,
+   "marketing_spend": 10236,
+   "operating_profit": 15629
+  }
+ ],
+ "three_year": {
+  "columns": [
+   "Benchmark 2027",
+   "Plan 2027",
+   "Plan 2028",
+   "Plan 2029"
+  ],
+  "new_customers": [
+   4209,
+   7432,
+   24426,
+   37835
+  ],
+  "revenue": [
+   156699,
+   276660,
+   909336,
+   1408527
+  ],
+  "marketing_spend": [
+   140942,
+   144464,
+   94532,
+   122832
+  ],
+  "marketing_profit": [
+   -80085,
+   -43203,
+   213126,
+   352956
+  ],
+  "acquisition_cost": [
+   33.48,
+   19.44,
+   3.87,
+   3.25
+  ]
+ },
+ "creator_sensitivity": [
+  {
+   "case": "Benchmark, unscreened",
+   "post_rate": 0.3,
+   "videos": 3,
+   "sales_per_video": 14.16,
+   "sales_per_sample": 0.51,
+   "cost_per_customer": 27.79,
+   "result": "Fails the gate"
+  },
+  {
+   "case": "Break-even",
+   "post_rate": 0.72,
+   "videos": 3,
+   "sales_per_video": 14.16,
+   "sales_per_sample": 1.22,
+   "cost_per_customer": 11.6,
+   "result": "Just clears the gate"
+  },
+  {
+   "case": "Middle",
+   "post_rate": 0.6,
+   "videos": 4,
+   "sales_per_video": 14.16,
+   "sales_per_sample": 1.36,
+   "cost_per_customer": 10.42,
+   "result": "Passes, but the raise runs out April 2028"
+  },
+  {
+   "case": "Survival line",
+   "post_rate": null,
+   "videos": null,
+   "sales_per_video": null,
+   "sales_per_sample": 3.29,
+   "cost_per_customer": 4.31,
+   "result": "The $325K raise lasts through 2029"
+  },
+  {
+   "case": "Plan target",
+   "post_rate": 0.9,
+   "videos": 6,
+   "sales_per_video": 25.52,
+   "sales_per_sample": 5.51,
+   "cost_per_customer": 2.57,
+   "result": "$353K Year-3 marketing profit"
+  }
+ ],
+ "middle_case_vs_plan": {
+  "columns": [
+   "Middle 2027",
+   "Middle 2028",
+   "Middle 2029",
+   "Plan 2029"
+  ],
+  "new_customers": [
+   4826,
+   6609,
+   9916,
+   37835
+  ],
+  "revenue": [
+   179674,
+   246054,
+   369157,
+   1408527
+  ],
+  "marketing_profit": [
+   -75869,
+   -10271,
+   2890,
+   352956
+  ],
+  "company_operating_profit": [
+   -239458,
+   -173860,
+   -160699,
+   189367
+  ]
+ },
+ "sensitivity_curve": [
+  {
+   "sales_per_sample": 0.5,
+   "cost_per_customer": 28.34
+  },
+  {
+   "sales_per_sample": 0.75,
+   "cost_per_customer": 18.9
+  },
+  {
+   "sales_per_sample": 1.0,
+   "cost_per_customer": 14.17
+  },
+  {
+   "sales_per_sample": 1.25,
+   "cost_per_customer": 11.34
+  },
+  {
+   "sales_per_sample": 1.5,
+   "cost_per_customer": 9.45
+  },
+  {
+   "sales_per_sample": 1.75,
+   "cost_per_customer": 8.1
+  },
+  {
+   "sales_per_sample": 2.0,
+   "cost_per_customer": 7.09
+  },
+  {
+   "sales_per_sample": 2.25,
+   "cost_per_customer": 6.3
+  },
+  {
+   "sales_per_sample": 2.5,
+   "cost_per_customer": 5.67
+  },
+  {
+   "sales_per_sample": 2.75,
+   "cost_per_customer": 5.15
+  },
+  {
+   "sales_per_sample": 3.0,
+   "cost_per_customer": 4.72
+  },
+  {
+   "sales_per_sample": 3.25,
+   "cost_per_customer": 4.36
+  },
+  {
+   "sales_per_sample": 3.5,
+   "cost_per_customer": 4.05
+  },
+  {
+   "sales_per_sample": 3.75,
+   "cost_per_customer": 3.78
+  },
+  {
+   "sales_per_sample": 4.0,
+   "cost_per_customer": 3.54
+  },
+  {
+   "sales_per_sample": 4.25,
+   "cost_per_customer": 3.33
+  },
+  {
+   "sales_per_sample": 4.5,
+   "cost_per_customer": 3.15
+  },
+  {
+   "sales_per_sample": 4.75,
+   "cost_per_customer": 2.98
+  },
+  {
+   "sales_per_sample": 5.0,
+   "cost_per_customer": 2.83
+  },
+  {
+   "sales_per_sample": 5.25,
+   "cost_per_customer": 2.7
+  },
+  {
+   "sales_per_sample": 5.5,
+   "cost_per_customer": 2.58
+  },
+  {
+   "sales_per_sample": 5.75,
+   "cost_per_customer": 2.46
+  },
+  {
+   "sales_per_sample": 6.0,
+   "cost_per_customer": 2.36
+  }
+ ],
+ "sensitivity_reference_lines": {
+  "gate": 1.22,
+  "survival": 3.29,
+  "customer_worth_creator": 11.6
+ },
+ "runway": {
+  "floor_two_months_fixed_costs": 27265,
+  "lowest_months_plan": 4.5,
+  "test_spend_total": 123571,
+  "test_paid_media": 120000,
+  "test_samples": 3571
+ }
+}

@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/*
+ * Palette: black base + three primaries sampled from Disney's identity.
+ *   gold    #FBBF16  Mickey yellow   → primary accent (CTAs, key numbers, active states)
+ *   royal   #113CCF  Disney blue     → deep fills and glows
+ *   azure   #4F7BFF  same hue, lifted so it reads as text/lines on black
+ *   scarlet #E61415  Disney red      → live / alert signals only, used sparingly
+ */
+@theme {
+  --color-obsidian: #09090b;
+  --color-surface: #111114;
+  --color-surface-2: #16161a;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+  --color-slate-ink: #27272a;
+  --color-gold: #fbbf16;
+  --color-royal: #113ccf;
+  --color-azure: #4f7bff;
+  --color-scarlet: #e61415;
+
+  /* Tailwind's stock zinc-500/600 fall below WCAG AA (4.1 and 2.6 against black).
+     Re-mapped once here so every small label clears 4.5:1 on all three surfaces. */
+  --color-zinc-500: #8e8e99;
+  --color-zinc-600: #80808c;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-reverse: marquee 44s linear infinite reverse;
+  --animate-drift: drift 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-flow-x: flow-x 1.8s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, 4px, 0);
+    }
+  }
+  @keyframes flow-x {
+    0% {
+      left: 0%;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-obsidian);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-obsidian);
+  color: #e4e4e7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(251, 191, 22, 0.3);
+  color: #fff;
+}
+
+/* Layered so utilities (e.g. outline-none on dialogs) can override. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Spotlight border used by every Bento tile. --mx / --my are written from JS. */
+.spotlight-ring {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(251, 191, 22, 0.55),
+    rgba(79, 123, 255, 0.35) 30%,
+    transparent 62%
+  );
+}
+
+.spotlight-fill {
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(79, 123, 255, 0.07),
+    transparent 55%
+  );
+}
+
+/* Thin, quiet scrollbars inside modals and code previews. */
+.quiet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+.quiet-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.quiet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Hero entrance. CSS-only so the copy paints on the first frame, before any JavaScript runs. */
+/* Slide only, never fade: text that starts at opacity 0 and fades on the compositor is not painted by the main
+   thread until something else repaints, which delays Largest Contentful Paint. Transform-only keeps it visible
+   from the first frame. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes letter-up {
+  from {
+    transform: translate3d(0, 55%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+}
+.letter {
+  display: inline-block;
+  animation: letter-up 0.8s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 250ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
