@@ -1,0 +1,444 @@
+/*
+ * Scraps case study, charts and motion. Same scope rule as scraps.css: every selector lives under .scraps.
+ * Nothing here hides content unless JS is running AND the visitor allows motion.
+ */
+
+.scraps .sc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.scraps .sc-count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- pinned "what broke" steps */
+.scraps .sc-pin-stick {
+  display: grid;
+  gap: 16px;
+}
+.scraps .sc-pin-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.scraps .sc-step {
+  display: grid;
+}
+.scraps .sc-step > .sc-broke {
+  height: 100%;
+}
+.scraps .sc-pin.is-pinned {
+  margin-top: 0;
+}
+.scraps .sc-pin.is-pinned .sc-pin-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-content: center;
+  gap: 24px;
+}
+
+/* ---- charts */
+.scraps .sc-chart {
+  margin: 0;
+  padding: 24px 20px 20px;
+  border: 1.5px solid var(--forest);
+  border-radius: 24px;
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .scraps .sc-chart {
+    padding: 28px 28px 24px;
+  }
+}
+.scraps .sc-chart-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+}
+.scraps .sc-chart figcaption {
+  font-size: 14px;
+  line-height: 21px;
+  max-width: 72ch;
+}
+.scraps .sc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.scraps .sc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.scraps .sc-legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid var(--forest);
+  display: inline-block;
+}
+.scraps .k-cost {
+  background: var(--forest);
+}
+.scraps .k-worth {
+  background: var(--moss);
+}
+
+/* order bridge, drawn as a stepped waterfall */
+.scraps .sc-bridge {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.scraps .sc-bridge-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+@media (min-width: 640px) {
+  .scraps .sc-bridge-row {
+    grid-template-columns: 150px minmax(0, 1fr) 84px;
+    gap: 16px;
+    font-size: 15px;
+  }
+}
+.scraps .sc-bridge-track {
+  position: relative;
+  height: 28px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--forest) 7%, transparent);
+}
+.scraps .sc-bridge-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 3px;
+  border-radius: 6px;
+  background: var(--moss);
+  transform-origin: left center;
+}
+.scraps .is-start .sc-bridge-bar {
+  background: var(--forest);
+}
+.scraps .is-end .sc-bridge-bar {
+  background: var(--turmeric);
+  border: 1.5px solid var(--forest);
+}
+.scraps .is-end .sc-bridge-label,
+.scraps .is-end .sc-bridge-val {
+  font-weight: 700;
+}
+.scraps .sc-bridge-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* the gate */
+.scraps .sc-gate {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+.scraps .sc-gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.scraps .sc-gate-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+.scraps .sc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--forest);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+}
+.scraps .is-pass .sc-badge {
+  background: var(--forest);
+  color: var(--linen);
+}
+.scraps .sc-gate-bars {
+  display: grid;
+  gap: 6px;
+}
+.scraps .sc-gate-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+.scraps .sc-hbar {
+  display: block;
+  height: 22px;
+  min-width: 4px;
+  border-radius: 6px;
+  transform-origin: left center;
+}
+.scraps .sc-gate-val {
+  font-weight: 600;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* svg charts */
+.scraps .sc-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.scraps .sc-svg-wrap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.scraps .ax-text,
+.scraps .ax-title,
+.scraps .ax-label {
+  fill: var(--forest);
+  font-family: var(--sans);
+}
+.scraps .ax-text {
+  font-size: 12px;
+}
+.scraps .ax-title {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.scraps .ax-label {
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--linen);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.scraps .ax-grid {
+  stroke: color-mix(in srgb, var(--forest) 16%, transparent);
+  stroke-width: 1;
+}
+.scraps .ax-dash {
+  stroke: var(--forest);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.scraps .ax-ref {
+  stroke: var(--moss);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+.scraps .ch-line {
+  stroke: var(--forest);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scraps .ch-test {
+  fill: var(--moss);
+  opacity: 0.16;
+}
+.scraps .pt {
+  fill: var(--linen);
+  stroke: var(--forest);
+  stroke-width: 2.5;
+}
+.scraps .pt-hero {
+  fill: var(--turmeric);
+  stroke: var(--forest);
+  stroke-width: 2.5;
+}
+
+/* post rate × videos grid */
+.scraps .sc-grid-block {
+  display: grid;
+  gap: 16px;
+}
+.scraps .sc-grid-pair {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .scraps .sc-grid-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.scraps .sc-grid-table {
+  overflow-x: auto;
+  border: 1.5px solid var(--forest);
+  border-radius: 16px;
+}
+.scraps .sc-grid-table table {
+  width: 100%;
+  min-width: 300px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.scraps .sc-grid-table caption {
+  padding: 12px 12px 8px;
+  text-align: left;
+  font-weight: 600;
+}
+.scraps .sc-grid-table th,
+.scraps .sc-grid-table td {
+  padding: 8px 6px;
+  border: 1px solid color-mix(in srgb, var(--forest) 20%, transparent);
+  font-weight: 500;
+}
+.scraps .sc-grid-table thead th {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.scraps .sc-grid-table tbody th {
+  font-weight: 600;
+}
+.scraps .c-fail {
+  background: repeating-linear-gradient(45deg, transparent 0 5px, color-mix(in srgb, var(--forest) 16%, transparent) 5px 6px);
+}
+.scraps .c-gate {
+  background: color-mix(in srgb, var(--moss) 30%, var(--linen));
+}
+.scraps .c-survive {
+  background: var(--forest);
+  color: var(--linen);
+  font-weight: 700;
+}
+
+/* ---- motion */
+@media (prefers-reduced-motion: no-preference) {
+  .scraps.sc-js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.8s var(--ease),
+      transform 0.9s var(--ease);
+    transition-delay: calc(var(--rd, 0) * 70ms);
+  }
+  .scraps.sc-js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scraps.sc-js .sc-count:not(.is-ready) {
+    opacity: 0;
+  }
+
+  .scraps .sc-pin.is-pinned .sc-step {
+    opacity: 0.14;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.7s var(--ease);
+  }
+  .scraps .sc-pin.is-pinned .sc-step.is-on {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* order bridge: each step drops in, then its bar grows */
+  .scraps.sc-js .sc-bridge-row {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  .scraps.sc-js .sc-bridge-bar {
+    transform: scaleX(0);
+  }
+  .scraps.sc-js .is-in .sc-bridge-row {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease) calc(var(--i) * 200ms),
+      transform 0.7s var(--ease) calc(var(--i) * 200ms);
+  }
+  .scraps.sc-js .is-in .sc-bridge-bar {
+    transform: scaleX(1);
+    transition: transform 0.8s var(--ease) calc(var(--i) * 200ms + 150ms);
+  }
+
+  /* gate: bars grow, badges land last */
+  .scraps.sc-js .sc-hbar {
+    transform: scaleX(0);
+  }
+  .scraps.sc-js .sc-gate-val {
+    opacity: 0;
+  }
+  .scraps.sc-js .sc-badge {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  .scraps.sc-js .is-in .sc-hbar {
+    transform: scaleX(1);
+    transition: transform 0.9s var(--ease) calc(var(--i) * 160ms);
+  }
+  .scraps.sc-js .is-in .sc-gate-val {
+    opacity: 1;
+    transition: opacity 0.4s calc(var(--i) * 160ms + 700ms);
+  }
+  .scraps.sc-js .is-in .sc-badge {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s calc(1000ms + var(--i) * 140ms),
+      transform 0.6s var(--ease) calc(1000ms + var(--i) * 140ms);
+  }
+
+  /* line charts trace left to right */
+  .scraps.sc-js .ch-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .scraps.sc-js .ch-fade {
+    opacity: 0;
+  }
+  .scraps.sc-js .is-in .ch-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s;
+  }
+  .scraps.sc-js .is-in .ch-fade {
+    opacity: 1;
+    transition: opacity 0.6s calc(0.4s + var(--i) * 200ms);
+  }
+}
+
+@media print {
+  .scraps [data-reveal],
+  .scraps .sc-count {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

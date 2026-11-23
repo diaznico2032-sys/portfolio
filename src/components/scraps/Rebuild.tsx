@@ -1,5 +1,5 @@
 import { Section, Sub, Table, Note } from "./ui";
-import { PinSteps } from "./motion";
+import { Count, PinSteps } from "./motion";
 
 const BROKE: { title: string; body: string }[] = [
   {
@@ -43,8 +43,10 @@ export default function Rebuild() {
             $1.4M of founder equity and a $195K molding line.
           </p>
         </div>
-        <p className="sc-bignum" aria-label="12 times">
-          <span>12×</span>
+        <p className="sc-bignum">
+          <span>
+            <Count value={12} suffix="×" />
+          </span>
           <small>the plan&apos;s acquisition cost vs. the 2026 benchmark</small>
         </p>
       </div>

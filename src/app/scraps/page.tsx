@@ -7,6 +7,7 @@ import Hero from "@/components/scraps/Hero";
 import Personas from "@/components/scraps/Personas";
 import Positioning from "@/components/scraps/Positioning";
 import Rebuild from "@/components/scraps/Rebuild";
+import { ScrapsMotion } from "@/components/scraps/motion";
 
 const TITLE = "Scraps: rebuilding a launch plan that didn't add up";
 const DESCRIPTION =
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 export default function ScrapsPage() {
   return (
     <main>
+      <ScrapsMotion />
       <Hero />
       <Rebuild />
       <Positioning />

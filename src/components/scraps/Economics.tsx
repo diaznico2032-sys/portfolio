@@ -1,4 +1,5 @@
 import data from "../../../content/scraps/chart-data.json";
+import { BridgeChart, CashChart, GateChart, SensitivityChart, SensitivityGrid } from "./charts";
 import { Note, Section, Sub, Table } from "./ui";
 
 /** $ with a real minus sign. */
@@ -46,13 +47,13 @@ export default function Economics() {
         Shipping is the largest cost. The $9.99 fee covers it, and everything else fits inside $24.99. Adding the expected spare-basin profit ($1.06), a
         new customer is worth $14.88 on the website, $14.10 on TikTok Shop and $11.60 through a creator, after that creator&apos;s commission.
       </p>
-      {/* CHART:bridge */}
+      <BridgeChart />
 
       <Sub>The gate: what a customer costs vs. what it&apos;s worth</Sub>
       <p className="sc-body" data-reveal>
         A channel scales only when it wins customers for less than they&apos;re worth, two months in a row. At public 2026 medians, no channel passes.
       </p>
-      {/* CHART:gate */}
+      <GateChart />
 
       <Sub>
         What has to be true <Note>modeled</Note>
@@ -97,7 +98,8 @@ export default function Economics() {
         of the plan&apos;s target and about 6× the unscreened benchmark, for the raise to last. That&apos;s the number the first 90 days of creator data have
         to point toward.
       </p>
-      {/* CHART:sensitivity */}
+      <SensitivityChart />
+      <SensitivityGrid />
 
       <Sub>Runway rule</Sub>
       <p className="sc-body" data-reveal>
@@ -162,7 +164,7 @@ export default function Economics() {
         to wind down or pivot, rounded up. The Plan&apos;s own low point is $263K, so the raise covers both outcomes, and about $327K is left at the end of
         2029.
       </p>
-      {/* CHART:cash */}
+      <CashChart />
 
       <Sub>Operations, briefly</Sub>
       <ul className="sc-list" data-reveal>
