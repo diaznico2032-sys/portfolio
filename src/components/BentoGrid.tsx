@@ -10,6 +10,7 @@ import InteractiveBeamWidget from "@/components/InteractiveBeamWidget";
 import InteractivePipelineWidget from "@/components/InteractivePipelineWidget";
 import LeadershipTabs from "@/components/LeadershipTabs";
 import ProjectModal from "@/components/ProjectModal";
+import ScrapsTile from "@/components/ScrapsTile";
 import StackStrip from "@/components/StackStrip";
 import WorldCupSimWidget from "@/components/WorldCupSimWidget";
 import { projects, projectSlugs, site, type ProjectId } from "@/lib/content";
@@ -164,6 +165,11 @@ export default function BentoGrid() {
         >
           <LeadershipTabs />
         </BentoTile>
+      </motion.div>
+
+      {/* Scraps case study: its own page, so it sits outside the modal grid as a full-width card */}
+      <motion.div variants={grid} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} id="scraps" className="mt-4 scroll-mt-24">
+        <ScrapsTile />
       </motion.div>
 
       {/* Tools strip (outside the fixed-row grid so it stays slim) */}
