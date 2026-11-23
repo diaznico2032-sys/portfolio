@@ -1,0 +1,377 @@
+/*
+ * Scraps case study, launch creative: playing phone mockups, Live promo card and Day-45 email.
+ * Scoped under .scraps like the rest.
+ */
+
+.scraps .sc-ad-phone {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+/* ---- frames */
+.scraps .sc-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.scraps .sc-frame.is-active {
+  opacity: 1;
+}
+.scraps .sc-frame-media,
+.scraps .sc-wipe {
+  position: absolute;
+  inset: 0;
+}
+.scraps .sc-frame-media img,
+.scraps .sc-wipe img {
+  object-fit: cover;
+}
+.scraps .sc-wipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--linen);
+}
+
+/* overlay copy: live text over a soft dark gradient */
+.scraps .sc-ov {
+  position: absolute;
+  top: 26px;
+  left: 20px;
+  right: 64px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 0.45s ease 0.12s,
+    transform 0.55s var(--ease) 0.12s;
+}
+.scraps .sc-frame.is-active .sc-ov {
+  opacity: 1;
+  transform: none;
+}
+.scraps .sc-ov-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--linen);
+}
+.scraps .sc-pill {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--linen);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.scraps .sc-pill.is-turmeric {
+  background: var(--turmeric);
+}
+
+/* end cards */
+.scraps .sc-endcard {
+  position: absolute;
+  inset: 0;
+  background: var(--linen);
+  color: var(--forest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 28px;
+  text-align: center;
+}
+.scraps .sc-end-logo {
+  width: 112px;
+  height: auto;
+}
+.scraps .sc-end-img {
+  position: relative;
+  width: 100%;
+  max-width: 236px;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--forest);
+}
+.scraps .sc-end-img img {
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.scraps .sc-end-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+}
+.scraps .sc-end-small {
+  font-size: 16px;
+  line-height: 24px;
+}
+.scraps .sc-end-cta {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--turmeric);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+/* ---- playback controls */
+.scraps .sc-ad-ctrl {
+  display: grid;
+  gap: 12px;
+}
+.scraps .sc-seg {
+  display: flex;
+  gap: 4px;
+}
+.scraps .sc-seg-bar {
+  display: block;
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--forest) 20%, transparent);
+  overflow: hidden;
+}
+.scraps .sc-seg-bar i {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+}
+.scraps .sc-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.scraps .sc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--forest);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--forest);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.scraps .sc-icon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--forest) 10%, transparent);
+}
+.scraps .sc-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.scraps .sc-icon-btn.is-done {
+  background: var(--forest);
+  color: var(--linen);
+}
+
+/* ---- Live promo and email */
+.scraps .sc-mock-fig {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  width: 100%;
+}
+
+.scraps .sc-promo {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid var(--forest);
+  background: var(--forest);
+}
+.scraps .sc-promo img {
+  object-fit: cover;
+}
+.scraps .sc-promo-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 45%, transparent 58%, rgba(0, 0, 0, 0.55));
+}
+.scraps .sc-promo-top {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--linen);
+}
+.scraps .sc-live-badge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--linen);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+}
+.scraps .sc-live-badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--linen);
+}
+.scraps .sc-promo-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+}
+.scraps .sc-promo-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 32px;
+}
+.scraps .sc-promo-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--linen);
+  color: var(--forest);
+}
+.scraps .sc-promo-when {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+}
+.scraps .sc-promo-cart {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.scraps .sc-email {
+  width: 100%;
+  max-width: 520px;
+  border: 1.5px solid var(--forest);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--linen);
+}
+.scraps .sc-email-bar {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  border-bottom: 1.5px solid var(--forest);
+  font-size: 14px;
+  line-height: 20px;
+}
+.scraps .sc-email-bar span {
+  margin-right: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.scraps .sc-email-head {
+  position: relative;
+  aspect-ratio: 16 / 7;
+}
+.scraps .sc-email-head img {
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.scraps .sc-email-copy {
+  display: grid;
+  gap: 14px;
+  padding: 22px 22px 26px;
+}
+.scraps .sc-email-copy ol {
+  list-style: decimal;
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+}
+.scraps .sc-email-flip {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--forest);
+}
+.scraps .sc-email-flip img {
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.scraps .sc-email-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--turmeric);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+}
+.scraps .sc-email-fine {
+  font-size: 14px;
+  line-height: 20px;
+  opacity: 0.9;
+}
+.scraps .sc-email-sign {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+/* Reduced motion: no fades or slides. The active frame simply appears, and its copy is always visible. */
+@media (prefers-reduced-motion: reduce) {
+  .scraps .sc-frame,
+  .scraps .sc-ov,
+  .scraps .sc-icon-btn {
+    transition: none;
+  }
+  .scraps .sc-ov {
+    opacity: 1;
+    transform: none;
+  }
+}

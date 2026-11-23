@@ -11,6 +11,7 @@ export type Frame = {
   wipeTo?: string;
   lines?: string[];
   pill?: string;
+  pillTone?: "linen" | "turmeric";
   end?: { logo?: boolean; image?: boolean; lines: string[]; small?: string[]; cta?: string };
 };
 
@@ -18,7 +19,7 @@ export type Ad = { id: string; label: string; length: number; frames: Frame[] };
 
 const tail: Frame[] = [
   { from: 2, to: 6, img: IMG.scoop, zoom: { x: 76, y: 18, scale: 2.1 }, pill: "Steps: 13", lines: ["Board → trash → board."] },
-  { from: 6, to: 10, img: IMG.sweep, pill: "Steps: 0", lines: ["Or sweep it right in."] },
+  { from: 6, to: 10, img: IMG.sweep, pill: "Steps: 0", pillTone: "turmeric", lines: ["Or sweep it right in."] },
   { from: 10, to: 13, img: IMG.flip, lines: ["Flip to empty."] },
   {
     from: 13,

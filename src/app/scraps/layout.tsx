@@ -1,6 +1,7 @@
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import "@/components/scraps/scraps.css";
 import "@/components/scraps/scraps-motion.css";
+import "@/components/scraps/scraps-ads.css";
 
 // Scraps' own type pair. Loaded only on this route and exposed as variables on the .scraps wrapper,
 // so nothing here reaches the rest of the portfolio.
