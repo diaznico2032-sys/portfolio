@@ -1,30 +1,54 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { site } from "@/lib/content";
+"use client";
+
+import { FileText } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import { CopyEmailButton } from "@/components/ContactModal";
+import { useSite } from "@/components/SiteShell";
+import { PillButton, PillLink } from "@/components/ui/Pill";
+import { footer, site } from "@/lib/content";
 
 export default function Footer() {
+  const { resumeHref, openContact } = useSite();
+
   return (
-    <footer className="relative border-t border-hairline bg-obsidian/90">
-      <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-8 text-[13px] text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-zinc-300">{site.name}</span>
-          <a href={`mailto:${site.email}`} className="transition-colors hover:text-zinc-200">
-            {site.email}
-          </a>
-          <a
-            href={site.productHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-0.5 transition-colors hover:text-zinc-200"
-          >
-            {site.productLabel} <ArrowUpRight className="size-3" />
-          </a>
-        </p>
-        <p className="flex items-center gap-4">
-          <span className="text-zinc-600">Updated {site.updated}</span>
-          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-200">
-            <ArrowUp className="size-3" /> Top
-          </a>
-        </p>
+    <footer className="mt-40 border-t border-hairline">
+      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_auto]">
+        <div>
+          <p className="text-[15px] font-semibold text-ink">{site.name}</p>
+          <p className="mt-1 text-[14px] text-slate">{footer.education}</p>
+          <ul className="mt-6 space-y-2.5">
+            {footer.roles.map((r) => (
+              <li key={r.role} className="text-[14px] leading-relaxed">
+                <span className="text-ink">{r.role}</span>
+                <span className="text-slate">, {r.org}</span>
+                {r.detail && <span className="block text-[13px] text-mute">{r.detail}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[14px] text-ink">{footer.availability}</p>
+        </div>
+
+        <div className="flex flex-wrap content-start gap-2 lg:justify-end">
+          {resumeHref ? (
+            <PillLink href={resumeHref} external>
+              <FileText size={15} aria-hidden /> Resume
+            </PillLink>
+          ) : (
+            <PillButton onClick={() => openContact("resume")}>
+              <FileText size={15} aria-hidden /> Resume
+            </PillButton>
+          )}
+          <PillLink href={site.githubHref} external>
+            <GithubIcon className="size-[15px]" /> GitHub
+          </PillLink>
+          <PillLink href={site.linkedinHref} external>
+            <LinkedinIcon className="size-[15px]" /> LinkedIn
+          </PillLink>
+          <CopyEmailButton />
+        </div>
+      </div>
+      <div className="mx-auto max-w-5xl px-4 pb-10 text-[12px] text-mute sm:px-6">
+        {site.legalName} · Updated November 2026
       </div>
     </footer>
   );

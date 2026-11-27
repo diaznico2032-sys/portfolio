@@ -5,9 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Shared spring presets so every surface moves with the same physics. */
-export const springs = {
-  snappy: { type: "spring", stiffness: 420, damping: 32, mass: 0.8 },
-  soft: { type: "spring", stiffness: 220, damping: 26, mass: 0.9 },
-  modal: { type: "spring", stiffness: 340, damping: 30, mass: 0.9 },
-} as const;
+/** One spring for every interaction on the site. Near-critically damped: settles in about 300ms with no wobble. */
+export const spring = { type: "spring", stiffness: 380, damping: 32, mass: 0.8 } as const;
+
+/** The same physics, as options for useSpring (rolling numbers, scroll smoothing, slider thumbs). */
+export const springValue = { stiffness: 380, damping: 32, mass: 0.8 } as const;
+
+export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));

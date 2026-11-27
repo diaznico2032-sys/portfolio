@@ -13,8 +13,6 @@ const geist = Geist({
 });
 
 const jetbrains = JetBrains_Mono({
-  // Latin only: the few Greek glyphs (canvas field, model equations) render from the system monospace font,
-  // which saves a font download at startup.
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
@@ -23,20 +21,20 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Nick Diaz | Marketing, Economics & Models",
+  title: "Nick Diaz | Marketing & Economics, JMU",
   description:
-    "Nick Diaz (Nicolas Diaz-Bedregal), JMU '28 Marketing & Economics. I build models and software that put real numbers behind commercial decisions. Open to Summer 2027 internships.",
+    "Nick Diaz (Nicolas Diaz-Bedregal), JMU '28 Marketing & Economics. Automated reporting software, econometric models and go-to-market systems. Open to Summer 2027 internships.",
   openGraph: {
-    title: "Nick Diaz | Marketing, Economics & Models",
+    title: "Nick Diaz | Marketing & Economics, JMU",
     description:
-      "NarrateIQ, a brand-impact model that grades 4,965 football signings, a World Cup match forecaster, and a $DIS regression.",
+      "NarrateIQ, BEAM (4,965 graded soccer signings), the Scraps go-to-market rebuild, and a $DIS regression.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: "#fbfbfd",
+  colorScheme: "light",
 };
 
 // Structured data for search engines. No email or phone on purpose.
@@ -49,7 +47,7 @@ const personJsonLd = {
   jobTitle: "Founder, NarrateIQ",
   alumniOf: { "@type": "CollegeOrUniversity", name: "James Madison University" },
   knowsLanguage: ["English", "Spanish"],
-  sameAs: [site.linkedinHref, site.githubHref, site.productHref].filter(Boolean),
+  sameAs: [site.linkedinHref, site.githubHref, site.narrateHref].filter(Boolean),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

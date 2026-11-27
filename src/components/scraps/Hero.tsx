@@ -32,7 +32,7 @@ export default function Hero() {
     <section id="top" aria-labelledby="scraps-title" className="sc-section sc-linen sc-hero">
       <div className="sc-wrap">
         <nav className="sc-topbar" aria-label="Case study">
-          <Link href="/" className="sc-back">
+          <Link href="/#scraps" className="sc-back">
             <ArrowLeft aria-hidden size={18} /> Back to Nick&apos;s portfolio
           </Link>
           <span className="sc-topbar-meta">Case study · Summer 2027 internship portfolio</span>
