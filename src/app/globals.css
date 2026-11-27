@@ -1,35 +1,34 @@
 @import "tailwindcss";
 
 /*
- * Light palette.
- *   canvas  #FBFBFD  page background
- *   frame   #FFFFFF  showcase stages      frame-2 #F5F5F7  panels inside a stage
- *   ink     #1D1D1F  primary text         slate   #6E6E73  secondary text (4.9:1 on canvas, 4.6:1 on frame-2)
- *   link    #0066CC  text links           blue    #0071E3  data series, active fills
+ * Liquid Glass palette over a cool iridescent field.
+ *   canvas  #F4F6FA  page, with a faint dot grid       ink   #0F172A  primary text
+ *   slate   #475569  secondary text (7.5:1 on white)   mute  #64748B  tertiary (4.8:1 on white)
+ *   frame / frame-2  translucent white panels that sit on glass tiles
  *   pass / fail are text-safe on white (AA).
  */
 @theme {
-  --color-canvas: #fbfbfd;
-  --color-frame: #ffffff;
-  --color-frame-2: #f5f5f7;
-  --color-ink: #1d1d1f;
-  --color-slate: #6e6e73;
-  --color-mute: #86868b;
+  --color-canvas: #f4f6fa;
+  --color-frame: rgba(255, 255, 255, 0.72);
+  --color-frame-2: rgba(255, 255, 255, 0.5);
+  --color-ink: #0f172a;
+  --color-slate: #475569;
+  --color-mute: #64748b;
   --color-link: #0066cc;
   --color-blue: #0071e3;
   --color-pass: #1d8a3a;
   --color-fail: #d70015;
   --color-amber: #b25000;
-  --color-hairline: rgba(0, 0, 0, 0.06);
-  --color-hairline-strong: rgba(0, 0, 0, 0.1);
+  --color-hairline: rgba(15, 23, 42, 0.07);
+  --color-hairline-strong: rgba(15, 23, 42, 0.12);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --radius-stage: 28px;
-  --shadow-stage: 0 20px 50px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-lift: 0 24px 60px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
-  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --shadow-stage: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-lift: 0 24px 50px -12px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-thumb: 0 1px 3px rgba(15, 23, 42, 0.2), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
+  --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 20px 40px -15px rgba(15, 23, 42, 0.06);
 }
 
 :root {
@@ -42,8 +41,9 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Transparent so the fixed ambient field (z-index -10) shows through; html carries the canvas colour. */
 body {
-  background: var(--color-canvas);
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -208,11 +208,6 @@ body {
   animation: packet-y 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   animation-delay: var(--delay, 0s);
 }
-@media (min-width: 768px) {
-  .packet {
-    animation-name: packet-x;
-  }
-}
 
 /* Native range input stretched over a custom track: keyboard and screen readers get the real control. */
 .range-input {
@@ -239,6 +234,81 @@ body {
 }
 .range-input::-moz-range-track {
   background: transparent;
+}
+
+
+/* ---------------------------------------------------------------- ambient iridescent field */
+.dot-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: orb-drift 42s ease-in-out infinite alternate;
+}
+.orb-sapphire {
+  width: 52vw;
+  height: 52vw;
+  left: -10vw;
+  top: -14vw;
+  background: rgba(96, 165, 250, 0.25);
+  filter: blur(150px);
+}
+.orb-cyan {
+  width: 44vw;
+  height: 44vw;
+  right: -12vw;
+  top: 18vh;
+  background: rgba(34, 211, 238, 0.2);
+  filter: blur(140px);
+  animation-duration: 36s;
+  animation-delay: -12s;
+}
+.orb-mint {
+  width: 46vw;
+  height: 46vw;
+  left: 22vw;
+  bottom: -18vw;
+  background: rgba(52, 211, 153, 0.18);
+  filter: blur(160px);
+  animation-duration: 48s;
+  animation-delay: -20s;
+}
+.orb-indigo {
+  width: 40vw;
+  height: 40vw;
+  left: -8vw;
+  top: 48vh;
+  background: rgba(129, 140, 248, 0.2);
+  filter: blur(130px);
+  animation-duration: 40s;
+  animation-delay: -6s;
+}
+@keyframes orb-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4vw, 8vh, 0) scale(0.95);
+  }
+}
+/* Phones: keep the colour, skip the drift, so the glass blur isn't recomputed every frame. */
+@media (max-width: 767px) {
+  .orb {
+    animation: none;
+  }
+}
+
+/* NarrateIQ packets switch to horizontal travel when the widget itself is wide enough. */
+@container (min-width: 36rem) {
+  .packet {
+    animation-name: packet-x;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

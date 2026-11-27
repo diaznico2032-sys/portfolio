@@ -85,7 +85,7 @@ export default function Modal({
           aria-modal="true"
           aria-label={label}
           tabIndex={-1}
-          className="fixed inset-0 z-[100] bg-white/85 outline-none backdrop-blur-2xl"
+          className="fixed inset-0 z-[100] bg-white/85 outline-none backdrop-blur-3xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

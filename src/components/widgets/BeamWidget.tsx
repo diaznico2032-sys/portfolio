@@ -155,7 +155,7 @@ const fmtFeeShort = (v: number) => (v < 0.05 ? "€0" : `€${Math.round(v)}M`);
 const RINGS = [
   { r: 92, color: "#0071E3", label: "Brand impact percentile" },
   { r: 72, color: "#5E5CE6", label: "Beats fee peers" },
-  { r: 52, color: "#1D1D1F", label: "Fee percentile" },
+  { r: 52, color: "#0F172A", label: "Fee percentile" },
 ] as const;
 
 const CIRC = 2 * Math.PI * RINGS[0].r;
@@ -285,7 +285,7 @@ export default function BeamWidget() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,260px)_1fr] md:gap-10">
+      <div className="mt-6 grid gap-8 @2xl:grid-cols-[minmax(0,240px)_1fr] @2xl:gap-8">
         {/* Gauge + legend */}
         <div>
           <Gauge values={ringValues} range={preset ? [preset.lo, preset.hi] : null} grade={grade} />
@@ -337,7 +337,7 @@ export default function BeamWidget() {
             />
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2 @3xl:grid-cols-4">
             <Readout label="Acquisition cost">
               <RollingNumber value={fee} format={fmtFee} className="text-[17px] text-ink" />
             </Readout>
@@ -380,7 +380,7 @@ export default function BeamWidget() {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={spring}
-                className="grid grid-cols-2 gap-2 overflow-hidden pt-5 sm:grid-cols-4"
+                className="grid grid-cols-2 gap-2 overflow-hidden pt-5 @3xl:grid-cols-4"
               >
                 {preset.dims.map((g, i) => (
                   <li key={DIM_LABELS[i]} className="flex items-center justify-between rounded-xl bg-frame-2 px-3 py-2 text-[12px]">
@@ -414,7 +414,7 @@ export default function BeamWidget() {
 
 function Readout({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-hairline bg-white px-3 py-2.5">
+    <div className="rounded-xl border border-white/80 bg-white/75 px-3 py-2.5">
       <p className="truncate text-[11px] text-slate">{label}</p>
       <div className="mt-0.5">{children}</div>
     </div>
@@ -423,7 +423,7 @@ function Readout({ label, children }: { label: string; children: ReactNode }) {
 
 function Bar({ label, value, color, pending }: { label: string; value: number; color: string; pending?: boolean }) {
   return (
-    <div className="grid grid-cols-[minmax(0,9.5rem)_1fr_3rem] items-center gap-3 text-[13px] sm:grid-cols-[11rem_1fr_3rem]">
+    <div className="grid grid-cols-[minmax(0,9.5rem)_1fr_3rem] items-center gap-3 text-[13px] @xl:grid-cols-[11rem_1fr_3rem]">
       <span className="truncate text-ink">{label}</span>
       <div className="relative h-2.5 overflow-hidden rounded-full bg-black/[0.06]">
         <motion.div

@@ -1,6 +1,7 @@
 "use client";
 
 import { Block, Bullets, CaseBody, CaseHeader, Chips, Section, Stats, Steps, Table } from "./parts";
+import SigningLookup from "./SigningLookup";
 
 // Source: LARPING/beam/README.md, AUDIT.md, data/signing_grades.parquet (Nov 2026 run).
 
@@ -112,6 +113,11 @@ export default function BeamCase() {
             "Perceived quality and brand impact are different assets. Bellingham and Rice both grade A on quality, but B and C on brand.",
           ]}
         />
+      </Section>
+
+      <Section title="Look up any signing">
+        <p>All 4,965 graded signings from the November 2026 run. Search a player or club, filter by grade, and open a row for the detail.</p>
+        <SigningLookup />
       </Section>
 
       <Section title="Next">

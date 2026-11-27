@@ -150,7 +150,7 @@ function SensitivityChart({ sps }: { sps: number }) {
           </text>
         </g>
       ))}
-      <polyline points={pts.join(" ")} fill="none" stroke="#1D1D1F" strokeWidth={1.75} strokeLinejoin="round" />
+      <polyline points={pts.join(" ")} fill="none" stroke="#0F172A" strokeWidth={1.75} strokeLinejoin="round" />
       <motion.circle
         r={6}
         initial={false}
@@ -176,7 +176,7 @@ function GateView() {
   const sel = CHANNELS.find((c) => c.id === selected);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+    <div className="grid gap-6 @2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @2xl:gap-5">
       {/* Channel cards */}
       <div>
         <p className="text-[13px] text-slate">Cost to win a customer vs. what the customer is worth</p>
@@ -201,8 +201,8 @@ function GateView() {
                 whileTap={{ scale: 0.985 }}
                 transition={spring}
                 className={cn(
-                  "block w-full rounded-2xl border bg-white px-4 py-3 text-left transition-[border-color,box-shadow] duration-200",
-                  on ? "border-black/[0.14] shadow-[var(--shadow-lift)]" : "border-hairline hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)]",
+                  "block w-full rounded-2xl border bg-white/75 px-4 py-3 text-left transition-[border-color,box-shadow] duration-200",
+                  on ? "border-white bg-white/95 shadow-[var(--shadow-lift)]" : "border-white/70 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)]",
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -286,7 +286,7 @@ function GateView() {
           </Stat>
         </div>
 
-        <div className="mt-4 rounded-xl bg-white p-3">
+        <div className="mt-4 rounded-xl bg-white/80 p-3">
           <SensitivityChart sps={sps} />
         </div>
 
@@ -310,7 +310,7 @@ function GateView() {
 
 function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl bg-white px-3 py-2.5">
+    <div className="rounded-xl bg-white/80 px-3 py-2.5">
       <p className="text-[11px] leading-tight text-slate">{label}</p>
       <div className="mt-1">{children}</div>
     </div>
@@ -373,7 +373,7 @@ function WaterfallView() {
         {/* Grid */}
         {[0, 10, 20, 30].map((t) => (
           <div key={t} aria-hidden className="absolute inset-x-0 border-t border-black/[0.05]" style={{ bottom: `${(t / 36) * 100}%` }}>
-            <span className="absolute -top-2 left-0 bg-white pr-1 font-mono text-[9px] text-mute">${t}</span>
+            <span className="absolute -top-2 left-0 pr-1 font-mono text-[9px] text-mute">${t}</span>
           </div>
         ))}
         <div className="absolute inset-y-0 left-7 right-0 flex items-stretch gap-1.5 sm:gap-3">
@@ -425,7 +425,7 @@ function WaterfallView() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-3 rounded-[20px] bg-frame-2 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div className="mt-6 grid gap-3 rounded-[20px] bg-frame-2 p-4 @lg:grid-cols-[1fr_auto] @lg:items-center">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={f.step} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring}>
             <p className="text-[14px] font-medium text-ink">
@@ -457,8 +457,8 @@ export default function ScrapsWidget() {
           value={view}
           onChange={setView}
           options={[
-            { value: "gate", label: <><span className="sm:hidden">Channel gate</span><span className="hidden sm:inline">Channel gate &amp; creator sensitivity</span></> },
-            { value: "waterfall", label: <><span className="sm:hidden">Waterfall</span><span className="hidden sm:inline">Order waterfall</span></> },
+            { value: "gate", label: <><span className="@xl:hidden">Channel gate</span><span className="hidden @xl:inline">Channel gate &amp; creator sensitivity</span></> },
+            { value: "waterfall", label: <><span className="@xl:hidden">Waterfall</span><span className="hidden @xl:inline">Order waterfall</span></> },
           ]}
         />
       </div>

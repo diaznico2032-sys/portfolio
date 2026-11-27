@@ -123,7 +123,7 @@ export default function ContactModal({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={spring}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#333336]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#1e293b]"
           >
             <Mail size={15} aria-hidden /> Write an email
           </motion.a>

@@ -72,7 +72,7 @@ const ADS: AdSource[] = [
     id: "tiktok",
     name: "TikTok Ads",
     built: false,
-    color: "#1D1D1F",
+    color: "#0F172A",
     spend: 640,
     impressions: 52300,
     clicks: 610,
@@ -108,9 +108,9 @@ const SOURCE_PILLS: { id: SourceId; name: string; built: boolean; color: string 
 ];
 
 const TABS: { value: TabId; label: ReactNode; name: string }[] = [
-  { value: "summary", name: "Executive Summary", label: <><span className="sm:hidden">Summary</span><span className="hidden sm:inline">Executive Summary</span></> },
-  { value: "roas", name: "Channel ROAS", label: <><span className="sm:hidden">ROAS</span><span className="hidden sm:inline">Channel ROAS</span></> },
-  { value: "email", name: "Client Email", label: <><span className="sm:hidden">Email</span><span className="hidden sm:inline">Client Email</span></> },
+  { value: "summary", name: "Executive Summary", label: "Summary" },
+  { value: "roas", name: "Channel ROAS", label: "Channel ROAS" },
+  { value: "email", name: "Client Email", label: "Client Email" },
 ];
 
 const usd = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -220,12 +220,12 @@ function Node({ icon, title, sub, pulseKey }: { icon: ReactNode; title: string; 
       initial={{ scale: 0.97 }}
       animate={{ scale: 1 }}
       transition={spring}
-      className="relative z-10 flex items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] md:min-w-0 md:flex-1"
+      className="relative z-10 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/75 px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] @xl:min-w-0 @xl:flex-1"
     >
       <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-frame-2 text-ink">{icon}</span>
       <span className="min-w-0">
         <span className="block text-[14px] font-medium text-ink">{title}</span>
-        <span className="block truncate text-[12px] text-slate">{sub}</span>
+        <span className="block text-[12px] leading-snug text-slate">{sub}</span>
       </span>
     </motion.div>
   );
@@ -233,7 +233,7 @@ function Node({ icon, title, sub, pulseKey }: { icon: ReactNode; title: string; 
 
 function Connector({ colors, runKey }: { colors: string[]; runKey: string }) {
   return (
-    <div aria-hidden className="relative mx-auto h-8 w-px bg-black/[0.1] md:mx-0 md:h-px md:w-auto md:min-w-10 md:flex-[0.5]">
+    <div aria-hidden className="relative mx-auto h-8 w-px bg-black/[0.1] @xl:mx-0 @xl:h-px @xl:w-auto @xl:min-w-10 @xl:flex-[0.5]">
       <div key={runKey} className="absolute inset-0">
         {colors.map((c, i) => (
           <span
@@ -441,7 +441,7 @@ export default function NarrateIqWidget() {
       </p>
 
       {/* Pipeline */}
-      <div className="mt-6 flex flex-col md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col @xl:flex-row @xl:items-center">
         <Node
           icon={<Plug size={17} aria-hidden />}
           title="Ad APIs"
@@ -482,10 +482,10 @@ export default function NarrateIqWidget() {
       </LayoutGroup>
 
       {/* Raw → report */}
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <div className="mt-6 grid gap-4 @2xl:grid-cols-2">
         <div className="flex min-w-0 flex-col rounded-[20px] bg-frame-2 p-4">
           <p className="text-[12px] text-slate">Raw API payloads</p>
-          <div className="quiet-scroll mt-3 h-[300px] overflow-y-auto lg:h-0 lg:flex-1">
+          <div className="quiet-scroll mt-3 h-[300px] overflow-y-auto @2xl:h-0 @2xl:flex-1">
             <LayoutGroup>
               <AnimatePresence initial={false} mode="popLayout">
                 {rawBlocks.map((b) => (
@@ -496,7 +496,7 @@ export default function NarrateIqWidget() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, x: 24, scale: 0.98 }}
                     transition={spring}
-                    className="mb-3 overflow-x-auto whitespace-pre rounded-xl bg-white p-3 font-mono text-[11.5px] leading-[1.7] text-slate shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                    className="mb-3 overflow-x-auto whitespace-pre rounded-xl bg-white/80 p-3 font-mono text-[11.5px] leading-[1.7] text-slate shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                   >
                     <code>{highlight(b.raw)}</code>
                   </motion.pre>
@@ -507,10 +507,10 @@ export default function NarrateIqWidget() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-col rounded-[20px] border border-hairline bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div className="flex min-w-0 flex-col rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <Segmented kind="tab" label="Report view" options={TABS} value={tab} onChange={setTab} size="sm" stretch className="mb-4" />
           <ReportHeader />
-          <div className="quiet-scroll min-h-[280px] overflow-y-auto lg:h-[330px] lg:min-h-0" role="tabpanel" aria-label={TABS.find((t) => t.value === tab)?.name}>
+          <div className="quiet-scroll min-h-[280px] overflow-y-auto @2xl:h-[330px] @2xl:min-h-0" role="tabpanel" aria-label={TABS.find((t) => t.value === tab)?.name}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={tab}

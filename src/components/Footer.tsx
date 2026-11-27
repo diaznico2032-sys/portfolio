@@ -3,6 +3,7 @@
 import { FileText } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { CopyEmailButton } from "@/components/ContactModal";
+import LiquidGlassCard from "@/components/glass/LiquidGlassCard";
 import { useSite } from "@/components/SiteShell";
 import { PillButton, PillLink } from "@/components/ui/Pill";
 import { footer, site } from "@/lib/content";
@@ -11,45 +12,32 @@ export default function Footer() {
   const { resumeHref, openContact } = useSite();
 
   return (
-    <footer className="mt-40 border-t border-hairline">
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_auto]">
+    <LiquidGlassCard as="footer" tilt={false} className="lg:col-span-12">
+      <div className="flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-[15px] font-semibold text-ink">{site.name}</p>
-          <p className="mt-1 text-[14px] text-slate">{footer.education}</p>
-          <ul className="mt-6 space-y-2.5">
-            {footer.roles.map((r) => (
-              <li key={r.role} className="text-[14px] leading-relaxed">
-                <span className="text-ink">{r.role}</span>
-                <span className="text-slate">, {r.org}</span>
-                {r.detail && <span className="block text-[13px] text-mute">{r.detail}</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-[14px] text-ink">{footer.availability}</p>
+          <p className="text-[15px] font-semibold text-ink">{site.legalName}</p>
+          <p className="mt-1 text-[13px] text-slate">{footer.education}</p>
+          <p className="mt-1 text-[12px] text-mute">Updated November 2026</p>
         </div>
-
-        <div className="flex flex-wrap content-start gap-2 lg:justify-end">
+        <div className="flex flex-wrap gap-2">
           {resumeHref ? (
-            <PillLink href={resumeHref} external>
+            <PillLink href={resumeHref} external variant="glass">
               <FileText size={15} aria-hidden /> Resume
             </PillLink>
           ) : (
-            <PillButton onClick={() => openContact("resume")}>
+            <PillButton variant="glass" onClick={() => openContact("resume")}>
               <FileText size={15} aria-hidden /> Resume
             </PillButton>
           )}
-          <PillLink href={site.githubHref} external>
+          <PillLink href={site.githubHref} external variant="glass">
             <GithubIcon className="size-[15px]" /> GitHub
           </PillLink>
-          <PillLink href={site.linkedinHref} external>
+          <PillLink href={site.linkedinHref} external variant="glass">
             <LinkedinIcon className="size-[15px]" /> LinkedIn
           </PillLink>
           <CopyEmailButton />
         </div>
       </div>
-      <div className="mx-auto max-w-5xl px-4 pb-10 text-[12px] text-mute sm:px-6">
-        {site.legalName} · Updated November 2026
-      </div>
-    </footer>
+    </LiquidGlassCard>
   );
 }

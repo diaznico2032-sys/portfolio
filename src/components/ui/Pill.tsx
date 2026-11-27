@@ -5,14 +5,16 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn, spring } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "glass" | "ghost";
 
 const base =
   "inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-5 text-[14px] font-medium whitespace-nowrap transition-colors duration-200";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-[#333336]",
-  secondary: "bg-black/[0.05] text-ink hover:bg-black/[0.08]",
+  primary: "bg-ink text-white shadow-[0_8px_20px_-8px_rgba(15,23,42,0.5)] hover:bg-[#1e293b]",
+  secondary: "bg-slate-900/[0.05] text-ink hover:bg-slate-900/[0.08]",
+  glass:
+    "border border-white/90 bg-white/60 text-ink shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_6px_16px_-8px_rgba(15,23,42,0.25)] backdrop-blur-xl backdrop-saturate-[180%] hover:bg-white/85",
   ghost: "text-link hover:bg-[#0066cc]/[0.06]",
 };
 

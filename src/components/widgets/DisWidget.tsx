@@ -92,7 +92,7 @@ export default function DisWidget() {
 
   return (
     <div>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-8">
+      <div className="grid gap-6 @3xl:grid-cols-[minmax(0,1fr)_260px] @3xl:gap-6">
         {/* Chart */}
         <div className="min-w-0">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -178,7 +178,7 @@ export default function DisWidget() {
                     animate={{ opacity: changed ? 1 : 0 }}
                     transition={spring}
                   />
-                  <path d={ACTUAL_PATH} fill="none" stroke="#1D1D1F" strokeWidth={1.6} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                  <path d={ACTUAL_PATH} fill="none" stroke="#0F172A" strokeWidth={1.6} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                   <motion.path
                     fill="none"
                     stroke="#0071E3"
@@ -264,7 +264,7 @@ export default function DisWidget() {
               disabled={!changed}
               whileTap={changed ? { scale: 0.96 } : undefined}
               transition={spring}
-              className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-white text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-opacity disabled:opacity-45"
+              className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-white/85 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-opacity disabled:opacity-45"
             >
               <motion.span animate={{ rotate: changed ? 0 : -180 }} transition={spring} className="inline-flex">
                 <RotateCcw size={14} aria-hidden />
@@ -278,7 +278,7 @@ export default function DisWidget() {
               { k: "Trading days", v: "1,256" },
               { k: "F-statistic", v: "2,261" },
             ].map((m) => (
-              <div key={m.k} className="rounded-xl border border-hairline bg-white px-2 py-2.5">
+              <div key={m.k} className="rounded-xl border border-white/80 bg-white/75 px-2 py-2.5">
                 <p className="font-mono text-[15px] text-ink">{m.v}</p>
                 <p className="mt-0.5 text-[11px] text-slate">{m.k}</p>
               </div>

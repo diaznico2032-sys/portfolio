@@ -14,16 +14,16 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#FBFBFD",
+          background: "#F4F6FA",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#6E6E73" }}>{site.name}</div>
-        <div style={{ display: "flex", marginTop: 28, fontSize: 112, fontWeight: 700, color: "#1D1D1F", letterSpacing: -5 }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#475569" }}>{site.name}</div>
+        <div style={{ display: "flex", marginTop: 28, fontSize: 112, fontWeight: 700, color: "#0F172A", letterSpacing: -5 }}>
           {hero.headline}
         </div>
-        <div style={{ display: "flex", marginTop: 20, fontSize: 34, lineHeight: 1.35, color: "#6E6E73", maxWidth: 960 }}>
+        <div style={{ display: "flex", marginTop: 20, fontSize: 34, lineHeight: 1.35, color: "#475569", maxWidth: 960 }}>
           {hero.sub}
         </div>
         <div style={{ display: "flex", marginTop: "auto", gap: 14 }}>
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
                 background: "#FFFFFF",
                 border: "1px solid rgba(0,0,0,0.08)",
                 fontSize: 24,
-                color: "#1D1D1F",
+                color: "#0F172A",
               }}
             >
               {p.nav}
