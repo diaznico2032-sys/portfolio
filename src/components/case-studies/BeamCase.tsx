@@ -117,7 +117,9 @@ export default function BeamCase() {
 
       <Section title="Look up any signing">
         <p>All 4,965 graded signings from the November 2026 run. Search a player or club, filter by grade, and open a row for the detail.</p>
-        <SigningLookup />
+        <div id="signing-lookup" className="scroll-mt-6">
+          <SigningLookup />
+        </div>
       </Section>
 
       <Section title="Next">

@@ -4,34 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Search } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Segmented from "@/components/ui/Segmented";
+import { fmtFee, fmtRev, fold, loadSignings, type SigningPayload, type SigningRow } from "@/lib/signings";
 import { cn, spring } from "@/lib/utils";
 
 // Every graded signing from the Nov 2026 model run (public/data/signings.json, sorted by brand percentile).
-type Row = [
-  name: string,
-  from: string,
-  to: string,
-  date: string,
-  feeM: number | null,
-  brand: string,
-  pct: number,
-  lo: number,
-  hi: number,
-  vfm: string | null,
-  aware: string,
-  loyal: string,
-  quality: string,
-  assoc: string | null,
-  revK: number | null,
-  extrap: 0 | 1,
-  prov: 0 | 1,
-];
-type Payload = { cols: string[]; rows: Row[] };
+type Row = SigningRow;
+type Payload = SigningPayload;
+const load = loadSignings;
 
-let cache: Promise<Payload> | null = null;
-const load = () => (cache ??= fetch("/data/signings.json").then((r) => r.json() as Promise<Payload>));
-
-const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const GRADES = ["All", "A", "B", "C", "D", "F"] as const;
 type GradeFilter = (typeof GRADES)[number];
 type Sort = "brand" | "fee" | "date";
@@ -39,8 +19,6 @@ const PAGE = 25;
 
 const tone = (g: string | null) =>
   g === "A" || g === "B" ? "text-pass" : g === "C" ? "text-ink" : g === "D" ? "text-amber" : g ? "text-fail" : "text-mute";
-const fmtFee = (m: number | null) => (m === null ? "n/a" : m === 0 ? "Free" : `€${m % 1 ? m.toFixed(1) : m}M`);
-const fmtRev = (k: number | null) => (k === null ? "n/a" : k >= 1000 ? `€${(k / 1000).toFixed(1)}M` : `€${k}K`);
 
 export default function SigningLookup() {
   const [data, setData] = useState<Payload | null>(null);

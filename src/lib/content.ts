@@ -50,7 +50,7 @@ export const projects: ProjectMeta[] = [
     eyebrow: "B2B SaaS & Data Pipeline",
     title: "NarrateIQ",
     summary:
-      "Client-reporting software for small marketing agencies. It pulls ad-platform data, recomputes every metric in a deterministic Python engine, and sends a white-labeled weekly report.",
+      "An automated client-reporting platform built for marketing agencies. It connects to ad APIs, normalizes every metric in a deterministic Python engine, and delivers white-labeled reports.",
     stats: [
       { to: 337, label: "Tests passing" },
       { to: 149, prefix: "$", suffix: "/mo", label: "Starter plan; Growth is $249" },
@@ -64,7 +64,7 @@ export const projects: ProjectMeta[] = [
     eyebrow: "Sports & Brand Valuation",
     title: "BEAM: Brand Equity Acquisition Model",
     summary:
-      "Evaluates soccer transfers like customer acquisition: the fee is the cost, and the return is the lift in the buying club's brand.",
+      "Evaluates soccer transfers like customer acquisition: the transfer fee is the cost, and the return is the lift in the buying club's brand equity, graded across 4,965 signings.",
     stats: [
       { to: 4965, label: "Signings graded since 2016" },
       { to: 12800, suffix: "+", label: "Club × window observations" },
@@ -74,10 +74,10 @@ export const projects: ProjectMeta[] = [
   {
     id: "scraps",
     nav: "Scraps",
-    eyebrow: "Brand & GTM Strategy",
+    eyebrow: "D2C Go-To-Market & Unit Economics",
     title: "Scraps",
     summary:
-      "A commercial rebuild of a $24.99 clip-on kitchen scrap bin: a $3.72M Year-1 course forecast, stress-tested against 2026 benchmarks and rebuilt as a creator-led plan.",
+      "Rebuilt the launch of a $24.99 clip-on kitchen scrap bin against 2026 ad and creator benchmarks, replacing a $3.72M Year-1 course forecast with a creator-led plan that reaches $1.41M by Year 3.",
     stats: [
       { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "Year-3 revenue, rebuilt" },
       { to: 353, prefix: "$", suffix: "K", label: "Year-3 marketing profit" },
@@ -91,7 +91,7 @@ export const projects: ProjectMeta[] = [
     eyebrow: "Econometrics",
     title: "The Walt Disney Company ($DIS)",
     summary:
-      "An OLS regression of five years of Disney's daily share price on the S&P 500, the 10-year Treasury yield and Netflix.",
+      "An ordinary least squares regression of five years of Disney's daily share price on the S&P 500, the 10-year Treasury yield and Netflix, its streaming rival. Adjusted R² 0.844.",
     stats: [
       { to: 0.844, decimals: 3, label: "Adjusted R²" },
       { to: 1256, label: "Trading days" },
@@ -104,30 +104,44 @@ export const projects: ProjectMeta[] = [
     eyebrow: "Sports Forecasting",
     title: "World Cup Match Forecaster",
     summary:
-      "A Poisson rating model blended with a Random Forest, simulating each match 500,000 times. The Poisson layer runs here in your browser.",
+      "A Poisson rating model blended with a Random Forest, re-run before every match of the 2026 World Cup using only earlier results. Pick a game, simulate it, and compare the forecast with what happened.",
+    // The 2026 World Cup walk-forward (src/lib/data/worldcup-2026.json): every match forecast before kickoff.
     stats: [
-      { to: 0.498, decimals: 3, label: "Holdout Brier score" },
-      { to: 21, suffix: "%", label: "Better than the naive baseline" },
+      { to: 104, label: "World Cup games forecast before kickoff" },
+      { to: 69, label: "Where the favorite came through" },
+      { to: 0.482, decimals: 3, label: "Brier score, vs. 0.636 naive" },
     ],
   },
 ];
 
 export const projectById = (id: ProjectId) => projects.find((p) => p.id === id)!;
 
-/** The four flagship projects, in nav order. */
-export const flagship = projects.filter((p) => p.id !== "worldcup");
+/*
+ * The Work cards (components/work/WorkCards), in nav order: each project in its own colour, its name, one line
+ * saying what it is, and one number. Everything else is in its drawer: the live widget, then the case study.
+ * White text passes AA on every colour (4.9:1 on the green, the lowest); Scraps' number is in turmeric.
+ */
+export type WorkCard = { id: ProjectId; title: string; kicker: string; color: string; accent?: string; stat: Stat };
 
-/** Hero-row telemetry tiles. Each scrolls to its project. */
-export const telemetry: { id: ProjectId; name: string; stat: Stat; caption: string }[] = [
-  { id: "narrateiq", name: "NarrateIQ", stat: { to: 6, label: "data connectors" }, caption: "Google Ads + Meta live" },
-  { id: "beam", name: "BEAM", stat: { to: 4965, label: "signings graded" }, caption: "Brand-equity engine" },
+export const workCards: WorkCard[] = [
+  { id: "narrateiq", title: "NarrateIQ", kicker: "B2B SaaS & Data Pipeline", color: "#0066CC", stat: { to: 337, label: "tests passing" } },
+  { id: "beam", title: "BEAM", kicker: "Brand Equity Acquisition Model", color: "#12824F", stat: { to: 4965, label: "signings graded since 2016" } },
   {
     id: "scraps",
-    name: "Scraps",
-    stat: { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "Year-3 revenue" },
-    caption: "Unit economics & GTM",
+    title: "Scraps",
+    kicker: "D2C Go-To-Market & Unit Economics",
+    color: "#245430",
+    accent: "#E3A33B",
+    stat: { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "Year-3 revenue, rebuilt" },
   },
-  { id: "dis", name: "$DIS Model", stat: { to: 0.844, decimals: 3, label: "adj. R²" }, caption: "5-year OLS regression" },
+  { id: "dis", title: "$DIS", kicker: "Econometric Model", color: "#4B2A8C", stat: { to: 0.844, decimals: 3, label: "adjusted R²" } },
+  {
+    id: "worldcup",
+    title: "World Cup",
+    kicker: "Match Forecaster",
+    color: "#C8102E",
+    stat: { to: 69, suffix: " of 104", label: "favorites called before kickoff" },
+  },
 ];
 
 /* ------------------------------------------------------- World Cup forecaster: real outputs */

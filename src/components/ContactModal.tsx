@@ -48,7 +48,7 @@ export function CopyEmailButton({ className, label = "Copy email" }: { className
       }}
       className={cn(
         "inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-5 text-[14px] font-medium whitespace-nowrap transition-colors duration-200",
-        copied ? "bg-pass/10 text-pass" : "bg-black/[0.05] text-ink hover:bg-black/[0.08]",
+        copied ? "bg-pass/10 text-pass" : "bg-fg/[0.06] text-fg hover:bg-fg/[0.1]",
         className,
       )}
     >
@@ -123,7 +123,7 @@ export default function ContactModal({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={spring}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#1e293b]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-fg px-5 text-[14px] font-medium text-on-fg transition-opacity hover:opacity-90"
           >
             <Mail size={15} aria-hidden /> Write an email
           </motion.a>

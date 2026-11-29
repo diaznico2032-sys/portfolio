@@ -1,8 +1,11 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { cn, spring } from "@/lib/utils";
+
+/** The project's live widget, which SiteShell hands to whichever case study its drawer is showing. */
+export const LiveWidget = createContext<ReactNode>(null);
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } };
 const rise: Variants = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: spring } };
@@ -24,13 +27,23 @@ export function Block({ children, className }: { children: ReactNode; className?
   );
 }
 
+/** Title and intro, then the project's live widget (when there is one), before the rest of the case study. */
 export function CaseHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: ReactNode }) {
+  const live = useContext(LiveWidget);
   return (
-    <Block>
-      <p className="text-[13px] font-medium text-slate">{eyebrow}</p>
-      <h2 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">{title}</h2>
-      <p className="mt-4 text-[17px] leading-relaxed text-slate sm:text-lg">{intro}</p>
-    </Block>
+    <>
+      <Block>
+        <p className="text-[13px] font-medium text-slate">{eyebrow}</p>
+        <h2 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">{title}</h2>
+        <p className="mt-4 text-[17px] leading-relaxed text-slate sm:text-lg">{intro}</p>
+      </Block>
+      {live && (
+        <Block className="mt-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">Try it</p>
+          <div className="@container mt-3 rounded-[24px] border border-hairline bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">{live}</div>
+        </Block>
+      )}
+    </>
   );
 }
 

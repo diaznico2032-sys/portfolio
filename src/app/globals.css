@@ -1,34 +1,95 @@
 @import "tailwindcss";
 
 /*
- * Liquid Glass palette over a cool iridescent field.
- *   canvas  #F4F6FA  page, with a faint dot grid       ink   #0F172A  primary text
- *   slate   #475569  secondary text (7.5:1 on white)   mute  #64748B  tertiary (4.8:1 on white)
- *   frame / frame-2  translucent white panels that sit on glass tiles
- *   pass / fail are text-safe on white (AA).
+ * Mixed-contrast bento on an alabaster canvas.
+ *   canvas    #FBFBFD  the page                 obsidian  #111113  anchor compartments
+ *   White compartments sit on the canvas; obsidian ones anchor the grid and give the glass nav something to refract.
+ * Text and control colours are surface-aware: every compartment sets --fg, --line, --accent… for its own finish,
+ * so one widget renders correctly on white or on obsidian.
  */
 @theme {
-  --color-canvas: #f4f6fa;
-  --color-frame: rgba(255, 255, 255, 0.72);
-  --color-frame-2: rgba(255, 255, 255, 0.5);
-  --color-ink: #0f172a;
-  --color-slate: #475569;
-  --color-mute: #64748b;
-  --color-link: #0066cc;
-  --color-blue: #0071e3;
-  --color-pass: #1d8a3a;
-  --color-fail: #d70015;
-  --color-amber: #b25000;
-  --color-hairline: rgba(15, 23, 42, 0.07);
-  --color-hairline-strong: rgba(15, 23, 42, 0.12);
+  --color-canvas: #fbfbfd;
+  --color-obsidian: #111113;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* The hero's type, site-wide (src/lib/fonts.ts) */
+  --font-sans: var(--font-ea-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-ea-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ea-plex), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --shadow-stage: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-lift: 0 24px 50px -12px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
-  --shadow-thumb: 0 1px 3px rgba(15, 23, 42, 0.2), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
-  --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 16px 36px -12px rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.04), 0 22px 44px -14px rgba(0, 0, 0, 0.11);
+  --shadow-obsidian: 0 20px 40px -15px rgba(0, 0, 0, 0.22);
+  --shadow-stage: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-lift: 0 24px 50px -12px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+}
+
+/* Resolved at the element, so they follow the nearest .surface-* ancestor. */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-well: var(--well);
+  --color-raised: var(--raised);
+  --color-track: var(--track);
+  --color-accent: var(--accent);
+  --color-pass: var(--pass);
+  --color-fail: var(--fail);
+  --color-warn: var(--warn);
+  --color-on-fg: var(--on-fg);
+  --color-surface: var(--surface);
+
+  /* Older names, still used inside the case-study drawers. */
+  --color-ink: var(--fg);
+  --color-slate: var(--fg-2);
+  --color-mute: var(--fg-3);
+  --color-hairline: var(--line);
+  --color-hairline-strong: var(--line-2);
+  --color-frame-2: var(--well);
+  --color-blue: var(--accent);
+  --color-link: var(--accent);
+  --color-amber: var(--warn);
+}
+
+/* Light finish. fg-2 is 5.1:1 on white, fg-3 4.6:1 (both AA). */
+:root,
+.surface-light {
+  --fg: #1d1d1f;
+  --fg-2: #6e6e73;
+  --fg-3: #737378;
+  --line: rgba(0, 0, 0, 0.07);
+  --line-2: rgba(0, 0, 0, 0.12);
+  --well: #f5f5f7;
+  --raised: #ffffff;
+  --track: rgba(0, 0, 0, 0.08);
+  --accent: #0066cc;
+  --pass: #1d8a3a;
+  --fail: #d70015;
+  --warn: #b25000;
+  --on-fg: #ffffff;
+  --surface: #ffffff;
+}
+
+/* Obsidian finish. fg-2 is 7.3:1 on #111113, fg-3 5.7:1. */
+.surface-dark {
+  --fg: #f5f5f7;
+  --fg-2: #a1a1a6;
+  --fg-3: #8e8e93;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --well: rgba(255, 255, 255, 0.05);
+  --raised: rgba(255, 255, 255, 0.14);
+  --track: rgba(255, 255, 255, 0.14);
+  --accent: #2997ff;
+  --pass: #30d158;
+  --fail: #ff453a;
+  --warn: #ff9f0a;
+  --on-fg: #111113;
+  --surface: #111113;
+  color: var(--fg);
+  color-scheme: dark;
 }
 
 :root {
@@ -39,12 +100,13 @@ html {
   background: var(--color-canvas);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Every number on the page lines up: readouts, sliders, chart axes. */
+  font-variant-numeric: tabular-nums;
 }
 
-/* Transparent so the fixed ambient field (z-index -10) shows through; html carries the canvas colour. */
 body {
-  background: transparent;
-  color: var(--color-ink);
+  background: var(--color-canvas);
+  color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -53,12 +115,12 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 113, 227, 0.18);
+  background: rgba(0, 102, 204, 0.18);
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-blue);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -77,6 +139,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* The hero's container: a 16, 24 then 40px gutter, up to 1440px wide, so every section lines up with the giant name */
+.site-wrap {
+  width: min(100% - 32px, 1440px);
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  .site-wrap {
+    width: min(100% - 48px, 1440px);
+  }
+}
+@media (min-width: 1024px) {
+  .site-wrap {
+    width: min(100% - 80px, 1440px);
+  }
+}
+
 .quiet-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
@@ -89,125 +167,199 @@ body {
   display: none;
 }
 
-/* Hero entrance. CSS, not JavaScript, so the copy paints on the first frame.
-   Slide only, never fade: text that starts at opacity 0 delays Largest Contentful Paint.
-   The easing is a sampled spring (stiffness 110, damping 19, mass 1), so it settles like the Framer springs. */
-@keyframes rise {
+/* ------------------------------------------------------------------ glass nav */
+
+/* The glass itself is components/ui/liquid-glass. */
+
+/*
+ * The rim light, always on. A 1px ring (the padding box is masked out): a top-lit base that runs round the whole
+ * edge, plus a brighter, faintly prismatic glint centred on --fx/--fy, which the nav moves with the pointer.
+ */
+.nav-shine {
+  padding: 1.5px;
+  background:
+    radial-gradient(
+      200px 104px at var(--fx, 30%) var(--fy, 0%),
+      rgba(255, 255, 255, 1),
+      rgba(105, 165, 255, 1) 20%,
+      rgba(170, 135, 255, 0.95) 36%,
+      rgba(255, 145, 200, 0.8) 52%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(140, 150, 175, 0.45) 55%, rgba(100, 110, 135, 0.55));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.nav-tone[data-tone="dark"] .nav-shine {
+  background:
+    radial-gradient(
+      200px 104px at var(--fx, 30%) var(--fy, 0%),
+      rgba(255, 255, 255, 1),
+      rgba(140, 190, 255, 0.85) 22%,
+      rgba(200, 160, 255, 0.6) 38%,
+      rgba(255, 170, 220, 0.5) 50%,
+      rgba(255, 255, 255, 0) 76%
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 45%, rgba(255, 255, 255, 0.22));
+}
+
+/* Each light layer is its own composited, fully contained layer: repainting it touches nothing else */
+.nav-layer {
+  pointer-events: none;
+  contain: strict;
+  will-change: transform;
+}
+
+/* The sheen on the glass surface under the pointer: a clear highlight, not a haze */
+.nav-glint {
+  background: radial-gradient(
+    200px 110px at var(--fx, 30%) var(--fy, 0%),
+    rgba(255, 255, 255, 0.55),
+    rgba(160, 190, 255, 0.16) 40%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+.nav-tone[data-tone="dark"] .nav-glint {
+  background: radial-gradient(
+    240px 130px at var(--fx, 30%) var(--fy, 0%),
+    rgba(255, 255, 255, 0.2),
+    rgba(150, 185, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+/* On clear glass the text brings its own contrast: a soft light halo behind dark text, a dark one behind white. */
+.nav-halo {
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(255, 255, 255, 0.85),
+    0 0 16px rgba(255, 255, 255, 0.6);
+  transition: text-shadow 0.3s;
+}
+.nav-tone[data-tone="dark"] .nav-halo {
+  text-shadow:
+    0 0 1px rgba(0, 0, 0, 0.6),
+    0 0 8px rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Nav text follows the surface under the bar. */
+.nav-tone {
+  --nav-fg: #1d1d1f;
+  --nav-fg-2: #424245;
+  --nav-pill: rgba(0, 0, 0, 0.06);
+  --nav-hover: rgba(0, 0, 0, 0.05);
+  --nav-cta: #1d1d1f;
+  --nav-cta-hover: #333336;
+  --nav-cta-fg: #ffffff;
+}
+.nav-tone[data-tone="dark"] {
+  --nav-fg: #f5f5f7;
+  --nav-fg-2: #d2d2d7;
+  --nav-pill: rgba(255, 255, 255, 0.16);
+  --nav-hover: rgba(255, 255, 255, 0.1);
+  --nav-cta: #f5f5f7;
+  --nav-cta-hover: #ffffff;
+  --nav-cta-fg: #1d1d1f;
+}
+
+/* Transform only. Animating opacity would make the nav a backdrop root, and the glass inside would stop seeing the page. */
+@keyframes nav-in {
   from {
-    transform: translate3d(0, 28px, 0);
+    transform: translate3d(0, -96px, 0);
   }
   to {
     transform: none;
   }
-}
-@keyframes cue-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise {
-  animation: rise 0.57s
-    linear(
-      0,
-      0.0201,
-      0.0704,
-      0.1403,
-      0.2194,
-      0.3024,
-      0.3849,
-      0.464,
-      0.5387,
-      0.6061,
-      0.6666,
-      0.7203,
-      0.7677,
-      0.8083,
-      0.843,
-      0.8725,
-      0.8973,
-      0.9182,
-      0.9353,
-      0.9494,
-      0.9608,
-      0.9701,
-      0.9776,
-      0.9834,
-      0.988,
-      0.9916,
-      0.9944,
-      0.9965,
-      1
-    )
-    both;
-  animation-delay: calc(var(--d, 0) * 90ms + 80ms);
-}
-.cue-in {
-  animation: cue-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
 }
 .nav-in {
-  animation: cue-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  animation: nav-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
-/* Scroll cue: a dot travelling down a capsule. */
-@keyframes cue-dot {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, 12px, 0);
-    opacity: 0;
-  }
-}
-.cue-dot {
-  animation: cue-dot 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
+/* ------------------------------------------------------------------ typed headline (components/Hero) */
 
-/* NarrateIQ data packets moving along the pipeline connectors. */
-@keyframes packet-x {
-  0% {
-    left: 0%;
-    opacity: 0;
-  }
-  12%,
-  88% {
-    opacity: 1;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
+/* Each letter shows at --t0 + --i × --step; its caret shows for that one step, then the next letter's takes over */
+.type-ch {
+  position: relative;
+  visibility: hidden;
+  animation: type-in 0s calc(var(--t0) + var(--i) * var(--step)) forwards;
+}
+@keyframes type-in {
+  to {
+    visibility: visible;
   }
 }
-@keyframes packet-y {
-  0% {
-    top: 0%;
-    opacity: 0;
-  }
-  12%,
-  88% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-.packet {
+.type-ch::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 0.03em);
+  top: 0.06em;
+  bottom: 0.02em;
+  width: 0.07em;
+  border-radius: 1px;
+  background: var(--color-accent, #0066cc);
   opacity: 0;
-  animation: packet-y 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-delay: var(--delay, 0s);
+  animation: type-caret var(--step) steps(1) calc(var(--t0) + var(--i) * var(--step));
 }
+.type-ch.type-last::after {
+  animation: type-blink 1.06s steps(1) calc(var(--t0) + var(--i) * var(--step)) infinite;
+}
+@keyframes type-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes type-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.type-sub {
+  opacity: 0;
+  animation: type-sub 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--t) forwards;
+}
+@keyframes type-sub {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-ch,
+  .type-sub {
+    visibility: visible;
+    opacity: 1;
+    animation: none;
+  }
+  .type-ch::after {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ visual slots */
+
+.slot-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* ------------------------------------------------------------------ range input */
 
 /* Native range input stretched over a custom track: keyboard and screen readers get the real control. */
 .range-input {
@@ -234,81 +386,6 @@ body {
 }
 .range-input::-moz-range-track {
   background: transparent;
-}
-
-
-/* ---------------------------------------------------------------- ambient iridescent field */
-.dot-grid {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-}
-.orb {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-  animation: orb-drift 42s ease-in-out infinite alternate;
-}
-.orb-sapphire {
-  width: 52vw;
-  height: 52vw;
-  left: -10vw;
-  top: -14vw;
-  background: rgba(96, 165, 250, 0.25);
-  filter: blur(150px);
-}
-.orb-cyan {
-  width: 44vw;
-  height: 44vw;
-  right: -12vw;
-  top: 18vh;
-  background: rgba(34, 211, 238, 0.2);
-  filter: blur(140px);
-  animation-duration: 36s;
-  animation-delay: -12s;
-}
-.orb-mint {
-  width: 46vw;
-  height: 46vw;
-  left: 22vw;
-  bottom: -18vw;
-  background: rgba(52, 211, 153, 0.18);
-  filter: blur(160px);
-  animation-duration: 48s;
-  animation-delay: -20s;
-}
-.orb-indigo {
-  width: 40vw;
-  height: 40vw;
-  left: -8vw;
-  top: 48vh;
-  background: rgba(129, 140, 248, 0.2);
-  filter: blur(130px);
-  animation-duration: 40s;
-  animation-delay: -6s;
-}
-@keyframes orb-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6vw, 4vh, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-4vw, 8vh, 0) scale(0.95);
-  }
-}
-/* Phones: keep the colour, skip the drift, so the glass blur isn't recomputed every frame. */
-@media (max-width: 767px) {
-  .orb {
-    animation: none;
-  }
-}
-
-/* NarrateIQ packets switch to horizontal travel when the widget itself is wide enough. */
-@container (min-width: 36rem) {
-  .packet {
-    animation-name: packet-x;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

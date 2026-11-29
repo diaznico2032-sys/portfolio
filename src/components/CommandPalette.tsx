@@ -5,7 +5,8 @@ import { ArrowRight, Copy, CornerDownLeft, FileText, Mail, MessageCircleQuestion
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
-import { answers, projects, site, type ProjectId } from "@/lib/content";
+import type { CaseId } from "@/components/SiteShell";
+import { answers, projects, site } from "@/lib/content";
 import { cn, spring } from "@/lib/utils";
 
 type Item = {
@@ -22,9 +23,7 @@ const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 
 const SECTIONS = [
   ...projects.map((p) => ({ id: p.id as string, label: p.title })),
-  { id: "experience", label: "Experience" },
-  { id: "toolkit", label: "Toolkit and side builds" },
-  { id: "availability", label: "Availability" },
+  { id: "about", label: "About: education, leadership and toolkit" },
 ];
 
 export default function CommandPalette({
@@ -36,7 +35,7 @@ export default function CommandPalette({
 }: {
   open: boolean;
   onClose: () => void;
-  openCase: (id: ProjectId) => void;
+  openCase: (id: CaseId) => void;
   openContact: () => void;
   resumeHref: string | null;
 }) {
@@ -57,6 +56,7 @@ export default function CommandPalette({
     return [
       ...SECTIONS.map((s) => ({ key: `go-${s.id}`, group: "Go to", label: s.label, icon: <ArrowRight size={15} />, run: jump(s.id) })),
       ...projects.map((p) => ({ key: `case-${p.id}`, group: "Case studies", label: `${p.nav} case study`, icon: <Plus size={15} />, run: close(() => openCase(p.id)) })),
+      { key: "case-background", group: "Case studies", label: "Experience, toolkit and availability", icon: <Plus size={15} />, run: close(() => openCase("background")) },
       {
         key: "copy",
         group: "Contact",
@@ -134,7 +134,7 @@ export default function CommandPalette({
       {open && (
         <motion.div
           key="palette"
-          className="fixed inset-0 z-[110] bg-slate-900/10 backdrop-blur-sm"
+          className="fixed inset-0 z-[110] bg-[#111113]/15 backdrop-blur-[6px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -152,7 +152,7 @@ export default function CommandPalette({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={spring}
-            className="mx-auto mt-[10vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-[24px] border border-white/80 bg-white/80 shadow-[inset_0_1px_1px_white,var(--shadow-lift)] backdrop-blur-2xl backdrop-saturate-[180%]"
+            className="mx-auto mt-[10vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-[24px] border border-black/[0.07] bg-[#fbfbfd]/85 shadow-[inset_0_1px_0_white,var(--shadow-lift)] backdrop-blur-2xl backdrop-saturate-[180%]"
           >
             <div className="flex items-center gap-3 border-b border-hairline px-4">
               <Search size={17} className="shrink-0 text-mute" aria-hidden />
@@ -172,7 +172,7 @@ export default function CommandPalette({
                 aria-expanded="true"
                 className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-ink placeholder:text-mute focus:outline-none"
               />
-              <kbd className="hidden rounded-md border border-hairline-strong px-1.5 py-0.5 font-mono text-[11px] text-mute sm:block">Esc</kbd>
+              <kbd className="hidden rounded-md border border-hairline-strong px-1.5 py-0.5 text-[11px] text-mute sm:block">Esc</kbd>
             </div>
             <ul id="cmd-list" role="listbox" aria-label="Commands" className="quiet-scroll max-h-[min(60vh,460px)] overflow-y-auto p-2">
               {filtered.map((it, i) => {
@@ -193,10 +193,10 @@ export default function CommandPalette({
                         <motion.span
                           layoutId="cmd-active"
                           transition={spring}
-                          className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[inset_0_1px_1px_white,0_2px_8px_-2px_rgba(15,23,42,0.12)]"
+                          className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08),0_0_0_0.5px_rgba(0,0,0,0.04)]"
                         />
                       )}
-                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-slate-900/[0.05] text-slate" aria-hidden>
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-black/[0.05] text-slate" aria-hidden>
                         {it.icon}
                       </span>
                       <span className="min-w-0 flex-1 truncate">{it.label}</span>

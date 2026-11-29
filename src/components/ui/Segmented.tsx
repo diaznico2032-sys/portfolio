@@ -49,7 +49,7 @@ export default function Segmented<T extends string>({
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        "relative isolate inline-flex max-w-full rounded-full bg-black/[0.045] p-1",
+        "relative isolate inline-flex max-w-full rounded-full bg-fg/[0.06] p-1",
         stretch && "flex w-full",
         className,
       )}
@@ -73,14 +73,14 @@ export default function Segmented<T extends string>({
               "relative shrink-0 whitespace-nowrap rounded-full font-medium transition-colors duration-200",
               size === "sm" ? "px-2.5 py-1.5 text-[12px] sm:px-3" : "px-4 py-2 text-[13px]",
               stretch && "flex-1",
-              active ? "text-ink" : "text-slate hover:text-ink",
+              active ? "text-fg" : "text-fg-2 hover:text-fg",
             )}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
                 transition={spring}
-                className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.1),0_0_0_0.5px_rgba(0,0,0,0.04)]"
+                className="absolute inset-0 -z-10 rounded-full bg-raised shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]"
               />
             )}
             {o.label}

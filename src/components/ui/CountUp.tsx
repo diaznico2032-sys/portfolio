@@ -14,7 +14,7 @@ export function formatStat({ decimals = 0, prefix = "", suffix = "" }: Pick<Stat
 export default function CountUp({ stat, className }: { stat: Stat; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, { once: true, margin: "-40px 0px" });
-  // RollingNumber needs a stable formatter; the stat's shape never changes for a given tile.
+  // RollingNumber needs a stable formatter; a stat's shape never changes.
   const format = useMemo(
     () => formatStat({ decimals: stat.decimals, prefix: stat.prefix, suffix: stat.suffix }),
     [stat.decimals, stat.prefix, stat.suffix],

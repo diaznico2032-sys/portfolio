@@ -26,5 +26,5 @@ export default function RollingNumber({
   }, [value, reduce, mv]);
 
   const text = useTransform(mv, format);
-  return <motion.span className={cn("font-mono tabular", className)}>{text}</motion.span>;
+  return <motion.span className={cn("tabular-nums", className)}>{text}</motion.span>;
 }

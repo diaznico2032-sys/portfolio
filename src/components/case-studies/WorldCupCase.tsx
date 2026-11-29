@@ -2,12 +2,13 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { forecaster } from "@/lib/content";
 import { cn, spring } from "@/lib/utils";
 import { Block, Bullets, CaseBody, CaseHeader, Chips, Section, Stats, Steps } from "./parts";
 
-// Source: LARPING/soccer_forecast.py, run.log, usa_australia_prediction.png (June 2026).
+// Source: LARPING/soccer_forecast.py, run.log, usa_australia_prediction.png (June 2026), and the walk-forward re-run over the
+// whole 2026 World Cup in src/lib/data/worldcup-2026.json (results: martj42/international_results, Nov 2026).
 
 const figure = "rounded-2xl border border-hairline bg-white p-4";
 
@@ -162,10 +163,116 @@ function ScorelineHeatmap() {
             USA {hover[0]}–{hover[1]} Australia: <span className="font-mono text-ink">{cell.toFixed(1)}%</span>
           </>
         ) : (
-          "Most likely: 1–1 at 12.9%."
+          "Most likely: 1–1 at 12.9%. The real result, USA 2–0, had 4.8%."
         )}
       </p>
     </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ the whole tournament */
+
+type WcMatch = { d: string; st: string; h: string; a: string; hs: number; as: number; pens: string | null; b: [number, number, number] };
+type WcData = {
+  summary: { matches: number; brier_blend: number; brier_poisson: number; brier_naive: number; favourite_hits: number };
+  matches: WcMatch[];
+};
+
+const result = (m: WcMatch) => (m.hs > m.as ? 0 : m.hs === m.as ? 1 : 2);
+const said = (m: WcMatch, i: number) => (i === 0 ? `${m.h} win` : i === 1 ? "a draw" : `${m.a} win`);
+const short = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+type Graded = { m: WcMatch; p: number; fav: number };
+
+function Row({ g }: { g: Graded }) {
+  return (
+    <li className="flex items-baseline justify-between gap-3 border-b border-hairline py-2 text-[13px] last:border-0">
+      <span className="min-w-0">
+        <span className="text-ink">
+          {g.m.h} {g.m.hs}–{g.m.as} {g.m.a}
+        </span>
+        <span className="block text-[11.5px] text-mute">
+          {g.m.st} · {short(g.m.d)} · model favored {said(g.m, g.fav)}
+        </span>
+      </span>
+      <span className="shrink-0 font-mono text-[12.5px] text-ink">{(g.p * 100).toFixed(0)}%</span>
+    </li>
+  );
+}
+
+function Tournament() {
+  const [data, setData] = useState<WcData | null>(null);
+  useEffect(() => {
+    let live = true;
+    import("@/lib/data/worldcup-2026.json").then((mod) => live && setData(mod.default as unknown as WcData));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!data) return <p className="text-[13px] text-mute">Loading the 104 forecasts…</p>;
+
+  const s = data.summary;
+  // Upsets: what actually happened had the smallest pre-match probability. Calls: the most confident favorites that won.
+  const graded: Graded[] = data.matches.map((m) => ({ m, p: m.b[result(m)], fav: m.b.indexOf(Math.max(...m.b)) }));
+  const upsets = [...graded].sort((x, y) => x.p - y.p).slice(0, 5);
+  const calls = graded.filter((g) => g.fav === result(g.m)).sort((x, y) => y.p - x.p).slice(0, 5);
+  const bars = [
+    { name: "Naive base rate", v: s.brier_naive },
+    { name: "Poisson ratings", v: s.brier_poisson },
+    { name: "Blended", v: s.brier_blend },
+  ];
+  const MIN = 0.45;
+  const MAX = Math.max(0.7, ...bars.map((b) => b.v));
+
+  return (
+    <>
+      <p>
+        I re-ran the same pipeline before every match day of the 2026 World Cup, each time training only on results from before that day, and
+        compared all {s.matches} forecasts with what happened. The favorite came through {s.favourite_hits} times.
+      </p>
+      <figure className={figure}>
+        <figcaption className="text-[14px] font-medium text-ink">Brier score over the tournament (lower is better)</figcaption>
+        <ul className="mt-4 space-y-3">
+          {bars.map((b, i) => (
+            <li key={b.name}>
+              <div className="flex items-baseline justify-between text-[13px]">
+                <span className={i === 2 ? "font-medium text-ink" : "text-slate"}>{b.name}</span>
+                <span className="font-mono text-ink">{b.v.toFixed(3)}</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-slate-900/[0.06]">
+                <motion.div
+                  className={cn("h-full rounded-full", i === 2 ? "bg-blue" : i === 0 ? "bg-slate-400" : "bg-[#5E5CE6]/60")}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${((b.v - MIN) / (MAX - MIN)) * 100}%` }}
+                  transition={{ ...spring, delay: 0.2 + i * 0.06 }}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-[11.5px] text-mute">Axis starts at 0.45. Knockout scores include extra time; a shootout counts as a draw.</p>
+      </figure>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <figure className={figure}>
+          <figcaption className="text-[14px] font-medium text-ink">Biggest misses</figcaption>
+          <p className="text-[12px] text-mute">The result, and the chance the model gave it</p>
+          <ul className="mt-2">
+            {upsets.map((g) => (
+              <Row key={`${g.m.d}${g.m.h}`} g={g} />
+            ))}
+          </ul>
+        </figure>
+        <figure className={figure}>
+          <figcaption className="text-[14px] font-medium text-ink">Most confident correct calls</figcaption>
+          <p className="text-[12px] text-mute">Favorites that won, by pre-match probability</p>
+          <ul className="mt-2">
+            {calls.map((g) => (
+              <Row key={`${g.m.d}${g.m.h}`} g={g} />
+            ))}
+          </ul>
+        </figure>
+      </div>
+    </>
   );
 }
 
@@ -217,6 +324,9 @@ export default function WorldCupCase() {
           <CalibrationChart />
         </div>
         <ScorelineHeatmap />
+      </Section>
+      <Section title="The whole 2026 World Cup">
+        <Tournament />
       </Section>
       <Section title="The honest miss">
         <Bullets

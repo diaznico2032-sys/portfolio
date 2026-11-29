@@ -50,17 +50,17 @@ export default function Slider({
   return (
     <div className={className}>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[13px] text-slate">
+        <label htmlFor={id} className="text-[13px] text-fg-2">
           {label}
         </label>
-        <RollingNumber value={value} format={format} className="text-[13px] font-medium text-ink" />
+        <RollingNumber value={value} format={format} className="text-[13px] font-medium text-fg" />
       </div>
       <div className="relative mt-2.5 h-7">
-        <div className="absolute inset-x-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full bg-black/[0.08]" />
+        <div className="absolute inset-x-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full bg-track" />
         <motion.div
           className={cn(
             "absolute left-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full",
-            tone === "blue" ? "bg-blue" : "bg-ink",
+            tone === "blue" ? "bg-accent" : "bg-fg",
           )}
           style={{ width: pos }}
         />
@@ -81,7 +81,7 @@ export default function Slider({
         />
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute top-1/2 -ml-3 -mt-3 size-6 rounded-full bg-white shadow-[var(--shadow-thumb)] ring-blue/40 peer-focus-visible:ring-4"
+          className="pointer-events-none absolute top-1/2 -ml-3 -mt-3 size-6 rounded-full bg-white shadow-[var(--shadow-thumb)] ring-accent/40 peer-focus-visible:ring-4"
           style={{ left: pos }}
           animate={{ scale: pressed ? 1.14 : 1 }}
           transition={spring}
