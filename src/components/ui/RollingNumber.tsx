@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useSpring, useTransform } from "framer-motion";
 import { useEffect } from "react";
 import { cn, springValue } from "@/lib/utils";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
  * A number that springs to its new value, so readouts roll instead of jumping.

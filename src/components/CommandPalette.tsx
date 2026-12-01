@@ -6,7 +6,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type Keyboa
 import { createPortal } from "react-dom";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import type { CaseId } from "@/components/SiteShell";
-import { answers, projects, site } from "@/lib/content";
+import { projects, site } from "@/lib/content";
+import { answers } from "@/lib/answers";
 import { cn, spring } from "@/lib/utils";
 
 type Item = {
@@ -55,8 +56,8 @@ export default function CommandPalette({
     const link = (href: string) => close(() => window.open(href, "_blank", "noopener,noreferrer"));
     return [
       ...SECTIONS.map((s) => ({ key: `go-${s.id}`, group: "Go to", label: s.label, icon: <ArrowRight size={15} />, run: jump(s.id) })),
-      ...projects.map((p) => ({ key: `case-${p.id}`, group: "Case studies", label: `${p.nav} case study`, icon: <Plus size={15} />, run: close(() => openCase(p.id)) })),
-      { key: "case-background", group: "Case studies", label: "Experience, toolkit and availability", icon: <Plus size={15} />, run: close(() => openCase("background")) },
+      ...projects.map((p) => ({ key: `case-${p.id}`, group: "Projects", label: `${p.nav}: try it and read the details`, icon: <Plus size={15} />, run: close(() => openCase(p.id)) })),
+      { key: "case-background", group: "Projects", label: "About: experience and interests", icon: <Plus size={15} />, run: close(() => openCase("background")) },
       {
         key: "copy",
         group: "Contact",
@@ -164,7 +165,7 @@ export default function CommandPalette({
                   setActive(0);
                   setAnswer(null);
                 }}
-                placeholder="Jump to a project, open a case study, ask a question"
+                placeholder="Open a project, find a section, ask a question"
                 aria-label="Search commands"
                 aria-controls="cmd-list"
                 aria-activedescendant={filtered.length ? `cmd-${active}` : undefined}

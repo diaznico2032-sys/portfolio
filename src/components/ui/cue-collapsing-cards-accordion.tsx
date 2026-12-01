@@ -8,8 +8,8 @@
  *
  * Adapted for this site:
  *  - The cards come from props (wordmark, colour, art, content) instead of the five demo images.
- *  - Widths are lengths, not flex ratios: a closed card is --cc-c wide and the open one takes the rest of the row.
- *    The open card's art and content are laid out once at that final width, so nothing reflows while it grows.
+ *  - Desktop cards keep their final width: transforms position them and clipping reveals the open panel.
+ *    This avoids resizing the row and laying out its children on every animation frame.
  *  - Styles are scoped to .cc-*: no page-level rules and no font import (the site's Inter and Plex are used).
  *  - Keyboard and screen readers: each card's header is a button (focus or click opens it), and a closed card's
  *    content is inert, so Tab never lands on something you can't see.
@@ -69,12 +69,13 @@ export default function CollapsingCards({
               key={c.id}
               className="cc-card"
               data-active={open || undefined}
-              style={{ "--cc-color": c.color } as CSSProperties}
+              style={{ "--cc-color": c.color, "--cc-i": i, "--cc-after": i > activeIdx ? 1 : 0 } as CSSProperties}
               onMouseEnter={() => setActiveIdx(i)}
             >
               {c.art && (
                 <div aria-hidden className="cc-art">
                   {c.art}
+                  <span className="cc-tone" />
                 </div>
               )}
               <button
@@ -103,6 +104,8 @@ export default function CollapsingCards({
 
 const CSS = `
 .cc-cards {
+  position: relative;
+  overflow: clip;
   --cc-gap: 10px;
   --cc-h: clamp(540px, 80svh, 700px);
   display: flex;
@@ -116,23 +119,35 @@ const CSS = `
 
 /* --cc-c: a closed card's width. --cc-open: the open card's, the rest of the row. --cc-art-h: the art's height, for art that sizes itself to it. */
 .cc-card {
-  --cc-c: clamp(84px, 10cqw, 148px);
+  --cc-c: clamp(60px, 8cqw, 120px);
   --cc-open: calc(100cqw - var(--cc-n) * (var(--cc-c) + var(--cc-gap)));
   --cc-open-h: 100%;
   --cc-art-h: var(--cc-h);
-  position: relative;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--cc-open);
   flex: 0 0 var(--cc-c);
   min-width: 0;
   border-radius: 18px;
   overflow: hidden;
   isolation: isolate;
+  contain: layout paint;
   background: var(--cc-color);
   color: #fff;
   cursor: pointer;
-  transition: flex-basis 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+  transform: translateX(calc(var(--cc-i) * (var(--cc-c) + var(--cc-gap)) + var(--cc-after) * (var(--cc-open) - var(--cc-c))));
+  clip-path: inset(0 calc(100% - var(--cc-c)) 0 0 round 18px);
+  transition: transform 0.65s cubic-bezier(0.2, 1, 0.3, 1), clip-path 0.65s cubic-bezier(0.2, 1, 0.3, 1);
+  animation: cc-arrive 850ms cubic-bezier(.22,1,.36,1) calc(var(--work-delay, 0s) + var(--cc-i) * 65ms) both;
 }
+@keyframes cc-arrive {
+  0% { visibility: hidden; opacity: 0; translate: 0 42px; scale: .96; }
+  65% { visibility: visible; opacity: 1; translate: 0 -4px; scale: 1.006; }
+  100% { visibility: visible; opacity: 1; translate: 0 0; scale: 1; }
+}
+:root:has(.after-intro:target) .cc-card { animation: none; }
 .cc-card[data-active] {
-  flex-basis: var(--cc-open);
+  clip-path: inset(0 0 0 0 round 18px);
   cursor: default;
 }
 
@@ -156,16 +171,17 @@ const CSS = `
   transform: scale(1);
 }
 
-/* The card's own colour, deepening toward the bottom so the content always sits on it */
-.cc-card::after {
-  content: '';
+/* Closed, the art takes the card's colour (its light and shade kept); open, it shows in its own colours */
+.cc-tone {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  background: var(--cc-color);
+  mix-blend-mode: color;
   pointer-events: none;
-  background:
-    linear-gradient(to top, var(--cc-color) 0%, color-mix(in srgb, var(--cc-color) 88%, transparent) 24%, transparent 52%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--cc-color) 80%, transparent) 0%, transparent 18%);
+  transition: opacity 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.cc-card[data-active] .cc-tone {
+  opacity: 0;
 }
 
 /* The whole closed card is its button; an open card lets clicks through to its content */
@@ -239,7 +255,13 @@ const CSS = `
   pointer-events: auto;
 }
 
+/* Fills the content box (so anything the content pins with position: absolute stays put while this slides) */
 .cc-reveal {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   opacity: 0;
   transform: translateY(8px);
   transition:
@@ -263,9 +285,15 @@ const CSS = `
     container-type: normal;
   }
   .cc-card {
+    position: relative;
+    inset: auto;
+    width: auto;
+    transform: none;
+    clip-path: none;
+    transition: flex-basis 0.55s cubic-bezier(0.2, 1, 0.3, 1);
     --cc-c: 72px;
     --cc-open: 100%;
-    --cc-open-h: 440px;
+    --cc-open-h: 470px;
     --cc-art-h: var(--cc-open-h);
     border-radius: 16px;
   }
@@ -288,11 +316,17 @@ const CSS = `
   .cc-content {
     padding: 20px;
   }
+  /* A closed bar is only its colour and name */
+  .cc-card:not([data-active]) .cc-art {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cc-card { animation: none; }
   .cc-card,
   .cc-art,
+  .cc-tone,
   .cc-reveal,
   .cc-v-title {
     transition-duration: 0.15s !important;

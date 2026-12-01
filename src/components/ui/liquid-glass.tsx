@@ -71,10 +71,9 @@ export function LiquidGlass({
       const box = entry.borderBoxSize?.[0];
       const width = box?.inlineSize ?? entry.contentRect.width;
       const height = box?.blockSize ?? entry.contentRect.height;
-      setSize({
-        w: Math.max(1, Math.round(width)),
-        h: Math.max(1, Math.round(height)),
-      });
+      const w = Math.max(1, Math.round(width));
+      const h = Math.max(1, Math.round(height));
+      setSize(previous => previous.w === w && previous.h === h ? previous : { w, h });
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -149,7 +148,7 @@ export function LiquidGlass({
       : mode === "simple"
         ? "blur(6px) saturate(1.8) brightness(1.05)"
         : filter
-          ? `url(#${filter.id}) blur(0.5px) saturate(1.85) brightness(1.02)`
+          ? `url(#${filter.id})`
           : "blur(10px) saturate(1.6) brightness(1.04)";
 
   return (
@@ -223,7 +222,7 @@ function isSafariLike() {
 
 /* ---------------------------------------------------------------------------
  * Displacement map
- * R = horizontal bend, G = vertical bend, B = rim specular, A = shape mask.
+ * R = horizontal bend, G = vertical bend, B = unused, A = shape mask.
  * Neutral grey (128) means zero displacement.
  * ------------------------------------------------------------------------- */
 
@@ -233,7 +232,6 @@ type DisplacementOptions = {
   radius: number;
   bevelDepth: number;
   gain?: number;
-  light?: { x: number; y: number };
   dpr?: number;
 };
 
@@ -283,10 +281,6 @@ function samplePhi(phi: Float32Array, depth: number) {
 function computeDisplacementData(opts: DisplacementOptions) {
   const dpr = opts.dpr ?? 1;
   const gain = opts.gain ?? 1.35;
-  const light = opts.light ?? { x: -0.55, y: -0.85 };
-  const lightLen = Math.hypot(light.x, light.y) || 1;
-  const lx = light.x / lightLen;
-  const ly = light.y / lightLen;
 
   const W = Math.max(1, Math.round(opts.width * dpr));
   const H = Math.max(1, Math.round(opts.height * dpr));
@@ -331,23 +325,9 @@ function computeDisplacementData(opts: DisplacementOptions) {
       const dx = Math.max(-1, Math.min(1, dPhiX * gain));
       const dy = Math.max(-1, Math.min(1, dPhiY * gain));
 
-      let specular = 0;
-      if (d >= -bevel) {
-        const gx =
-          sdRoundedBox(px + 1, py, halfW, halfH, r) -
-          sdRoundedBox(px - 1, py, halfW, halfH, r);
-        const gy =
-          sdRoundedBox(px, py + 1, halfW, halfH, r) -
-          sdRoundedBox(px, py - 1, halfW, halfH, r);
-        const len = Math.hypot(gx, gy) || 1;
-        const dot = (gx / len) * lx + (gy / len) * ly;
-        const rim = 1 - Math.min(1, -d / bevel);
-        specular = (Math.max(0, dot) + Math.max(0, -dot) * 0.35) * rim;
-      }
-
       data[i] = 128 + dx * 127;
       data[i + 1] = 128 + dy * 127;
-      data[i + 2] = Math.round(specular * 255);
+      data[i + 2] = 0; // The filter samples only R/G; no specular map is consumed.
       data[i + 3] = 255;
     }
   }
@@ -422,7 +402,7 @@ function buildFilterSvg({
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="${id}" color-interpolation-filters="sRGB" ${region}>
   ${map}
   ${body}
-  <feGaussianBlur in="rgb" stdDeviation="${frost}"/>
+  ${frost > 0 ? `<feGaussianBlur in="rgb" stdDeviation="${frost}"/>` : ""}
 </filter></svg>`;
 }
 

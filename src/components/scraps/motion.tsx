@@ -107,30 +107,34 @@ export function Count({ prefix = "", value, decimals = 0, suffix = "" }: { prefi
   const reduced = useReducedMotion();
   const mounted = useMounted();
   const [ref, seen] = useInViewOnce<HTMLSpanElement>(0.4);
-  const [shown, setShown] = useState(0);
+  const liveRef = useRef<HTMLSpanElement>(null);
   // Server HTML and reduced-motion visitors see the final value. Everyone else starts from 0 once hydrated.
   const armed = mounted && !reduced;
 
   useEffect(() => {
     if (reduced || !armed || !seen) return;
+    const el = liveRef.current;
+    if (!el) return;
     let raf = 0;
+    let lastText = el.textContent;
     const t0 = performance.now();
     const dur = 1500;
     const tick = (now: number) => {
       const t = Math.min(1, (now - t0) / dur);
       const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-      setShown(value * eased);
+      const text = `${prefix}${fmtNum(value * eased, decimals)}${suffix}`;
+      if (text !== lastText) { el.textContent = text; lastText = text; }
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [reduced, armed, seen, value]);
+  }, [reduced, armed, seen, value, prefix, decimals, suffix]);
 
   const final = `${prefix}${fmtNum(value, decimals)}${suffix}`;
-  const live = `${prefix}${fmtNum(armed ? shown : value, decimals)}${suffix}`;
+  const live = `${prefix}${fmtNum(armed ? 0 : value, decimals)}${suffix}`;
   return (
     <span ref={ref} className={`sc-count${armed ? " is-ready" : ""}`}>
-      <span aria-hidden>{live}</span>
+      <span ref={liveRef} aria-hidden>{live}</span>
       <span className="sc-sr">{final}</span>
     </span>
   );

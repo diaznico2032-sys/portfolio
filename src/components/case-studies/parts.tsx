@@ -1,11 +1,10 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { createContext, useContext, type ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { cn, spring } from "@/lib/utils";
 
-/** The project's live widget, which SiteShell hands to whichever case study its drawer is showing. */
-export const LiveWidget = createContext<ReactNode>(null);
+import { LiveWidget } from "@/lib/LiveWidget";
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } };
 const rise: Variants = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: spring } };

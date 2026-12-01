@@ -25,10 +25,10 @@ export const site = {
 
 export const hero = {
   headline: "Hi, I'm Nick.",
-  sub: "I'm a Marketing and Economics student at James Madison University. I build automated reporting software, econometric models, and go-to-market systems.",
+  sub: "I'm a Marketing and Economics student at James Madison University. I'm currently looking for internships in brand management, marketing analytics, or commercial strategy for summer 2027.",
 };
 
-export type ProjectId = "narrateiq" | "beam" | "scraps" | "dis" | "worldcup";
+export type ProjectId = "narrateiq" | "beam" | "scraps" | "dis" | "worldcup" | "reelforge";
 
 /** A number that rolls up when its tile scrolls into view. */
 export type Stat = { to: number; decimals?: number; prefix?: string; suffix?: string; label: string };
@@ -45,12 +45,20 @@ export type ProjectMeta = {
 
 export const projects: ProjectMeta[] = [
   {
+    id: "reelforge",
+    nav: "ReelForge",
+    eyebrow: "Passion project · Just starting",
+    title: "ReelForge",
+    summary: "A little passion project I'm starting: a tool for making short vertical videos with voiceovers and captions. I'll update this as it progresses.",
+    stats: [],
+  },
+  {
     id: "narrateiq",
     nav: "NarrateIQ",
-    eyebrow: "B2B SaaS & Data Pipeline",
+    eyebrow: "My startup · Pre-launch",
     title: "NarrateIQ",
     summary:
-      "An automated client-reporting platform built for marketing agencies. It connects to ad APIs, normalizes every metric in a deterministic Python engine, and delivers white-labeled reports.",
+      "A reporting tool I'm building for small marketing agencies. It pulls Google and Meta ad data, recomputes every metric in Python, and has Claude write the weekly client report from those numbers. Pre-launch: it has only run on sample data.",
     stats: [
       { to: 337, label: "Tests passing" },
       { to: 149, prefix: "$", suffix: "/mo", label: "Starter plan; Growth is $249" },
@@ -61,10 +69,10 @@ export const projects: ProjectMeta[] = [
   {
     id: "beam",
     nav: "BEAM",
-    eyebrow: "Sports & Brand Valuation",
+    eyebrow: "Personal project · Sports analytics",
     title: "BEAM: Brand Equity Acquisition Model",
     summary:
-      "Evaluates soccer transfers like customer acquisition: the transfer fee is the cost, and the return is the lift in the buying club's brand equity, graded across 4,965 signings.",
+      "My own model for grading soccer transfers on what they did for the buying club's brand, not on the pitch: the fee is the cost, and the return is the lift in attention and attendance. 4,965 signings graded since 2016.",
     stats: [
       { to: 4965, label: "Signings graded since 2016" },
       { to: 12800, suffix: "+", label: "Club × window observations" },
@@ -74,24 +82,24 @@ export const projects: ProjectMeta[] = [
   {
     id: "scraps",
     nav: "Scraps",
-    eyebrow: "D2C Go-To-Market & Unit Economics",
+    eyebrow: "COB 300 plan, continued · Go-to-market",
     title: "Scraps",
     summary:
-      "Rebuilt the launch of a $24.99 clip-on kitchen scrap bin against 2026 ad and creator benchmarks, replacing a $3.72M Year-1 course forecast with a creator-led plan that reaches $1.41M by Year 3.",
+      "Scraps, a $24.99 clip-on kitchen scrap bin, started as my COB 300 team's business plan (JMU, Fall 2026). I kept going on my own: I revised the plan, rebuilt its financial model on 2026 benchmarks, and wrote a 0-to-1 go-to-market strategy. Nothing has launched; every figure is a modeled projection.",
     stats: [
-      { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "Year-3 revenue, rebuilt" },
-      { to: 353, prefix: "$", suffix: "K", label: "Year-3 marketing profit" },
-      { to: 325, prefix: "$", suffix: "K", label: "Raise, down from $1.4M" },
+      { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "Modeled Year-3 revenue" },
+      { to: 353, prefix: "$", suffix: "K", label: "Modeled Year-3 marketing profit" },
+      { to: 325, prefix: "$", suffix: "K", label: "Funding the plan needs, down from $1.4M" },
     ],
-    live: { href: "/scraps", label: "Full case study", external: false },
+    live: { href: "/scraps", label: "Full write-up", external: false },
   },
   {
     id: "dis",
     nav: "$DIS",
-    eyebrow: "Econometrics",
+    eyebrow: "Class project · Econometrics",
     title: "The Walt Disney Company ($DIS)",
     summary:
-      "An ordinary least squares regression of five years of Disney's daily share price on the S&P 500, the 10-year Treasury yield and Netflix, its streaming rival. Adjusted R² 0.844.",
+      "A regression I built for class: five years of Disney's daily share price against the S&P 500, the 10-year Treasury yield and Netflix, fit by ordinary least squares. Adjusted R² 0.844.",
     stats: [
       { to: 0.844, decimals: 3, label: "Adjusted R²" },
       { to: 1256, label: "Trading days" },
@@ -101,14 +109,14 @@ export const projects: ProjectMeta[] = [
   {
     id: "worldcup",
     nav: "World Cup",
-    eyebrow: "Sports Forecasting",
+    eyebrow: "Personal project · Forecasting",
     title: "World Cup Match Forecaster",
     summary:
-      "A Poisson rating model blended with a Random Forest, re-run before every match of the 2026 World Cup using only earlier results. Pick a game, simulate it, and compare the forecast with what happened.",
-    // The 2026 World Cup walk-forward (src/lib/data/worldcup-2026.json): every match forecast before kickoff.
+      "My forecasting model for international soccer: a Poisson rating model blended with a Random Forest. I tested it on all 104 matches of the 2026 World Cup, refitting it for each match day on earlier results only. Pick a game, simulate it, and compare the forecast with what happened.",
+    // The walk-forward test (src/lib/data/worldcup-2026.json), run after the tournament on pre-match data only
     stats: [
-      { to: 104, label: "World Cup games forecast before kickoff" },
-      { to: 69, label: "Where the favorite came through" },
+      { to: 104, label: "2026 World Cup matches tested" },
+      { to: 69, label: "Where the model's pick came true" },
       { to: 0.482, decimals: 3, label: "Brier score, vs. 0.636 naive" },
     ],
   },
@@ -117,30 +125,75 @@ export const projects: ProjectMeta[] = [
 export const projectById = (id: ProjectId) => projects.find((p) => p.id === id)!;
 
 /*
- * The Work cards (components/work/WorkCards), in nav order: each project in its own colour, its name, one line
- * saying what it is, and one number. Everything else is in its drawer: the live widget, then the case study.
+ * The Work cards (components/work/WorkCards), in nav order. Each says plainly what the project is (type), what it
+ * does (line), one number, and what its picture is (caption). The live widget and the write-up are in its drawer.
  * White text passes AA on every colour (4.9:1 on the green, the lowest); Scraps' number is in turmeric.
  */
-export type WorkCard = { id: ProjectId; title: string; kicker: string; color: string; accent?: string; stat: Stat };
+export type WorkCard = {
+  id: ProjectId;
+  title: string;
+  type: string;
+  line: string;
+  caption: string;
+  color: string;
+  accent?: string;
+  stat?: Stat;
+};
 
 export const workCards: WorkCard[] = [
-  { id: "narrateiq", title: "NarrateIQ", kicker: "B2B SaaS & Data Pipeline", color: "#0066CC", stat: { to: 337, label: "tests passing" } },
-  { id: "beam", title: "BEAM", kicker: "Brand Equity Acquisition Model", color: "#12824F", stat: { to: 4965, label: "signings graded since 2016" } },
+  {
+    id: "narrateiq",
+    title: "NarrateIQ",
+    type: "My startup · Pre-launch",
+    line: "Weekly ad reports for small agencies, written from numbers Python checks first. Sample data only so far.",
+    caption: "Sample report · narrate-iq.com",
+    color: "#0066CC",
+    stat: { to: 337, label: "tests passing" },
+  },
+  {
+    id: "beam",
+    title: "BEAM",
+    type: "Personal project",
+    line: "Grades soccer transfers on what they did for the buying club's brand, not on the pitch.",
+    caption: "The BEAM dashboard",
+    color: "#12824F",
+    stat: { to: 4965, label: "signings graded since 2016" },
+  },
   {
     id: "scraps",
     title: "Scraps",
-    kicker: "D2C Go-To-Market & Unit Economics",
+    type: "COB 300 plan, continued",
+    line: "A clip-on counter bin. I revised my team's course plan, rebuilt its model, and wrote the go-to-market.",
+    caption: "AI render from the team's CAD",
     color: "#245430",
     accent: "#E3A33B",
-    stat: { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "Year-3 revenue, rebuilt" },
+    stat: { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "modeled Year-3 revenue" },
   },
-  { id: "dis", title: "$DIS", kicker: "Econometric Model", color: "#4B2A8C", stat: { to: 0.844, decimals: 3, label: "adjusted R²" } },
+  {
+    id: "dis",
+    title: "$DIS",
+    type: "Class project",
+    line: "Disney's share price regressed on the S&P 500, Netflix and the 10-year Treasury yield.",
+    caption: "My Colab output · Feb 2026",
+    color: "#4B2A8C",
+    stat: { to: 0.844, decimals: 3, label: "adjusted R²" },
+  },
   {
     id: "worldcup",
     title: "World Cup",
-    kicker: "Match Forecaster",
+    type: "Personal project",
+    line: "Forecasts international matches. Tested on all 104 games of the 2026 World Cup.",
+    caption: "Model output · USA vs. Australia",
     color: "#C8102E",
-    stat: { to: 69, suffix: " of 104", label: "favorites called before kickoff" },
+    stat: { to: 69, suffix: " of 104", label: "picks that came true" },
+  },
+  {
+    id: "reelforge",
+    title: "ReelForge",
+    type: "Passion project · Just starting",
+    line: "A tool for making short vertical videos with voiceovers and captions. I'll update this as it progresses.",
+    caption: "Work in progress",
+    color: "#85431E",
   },
 ];
 
@@ -174,110 +227,6 @@ export const forecaster = {
   ],
   figureHref: "/work/usa-australia-prediction.png",
 };
-
-/* -------------------------------------------------------------------- experience (resume) */
-
-export const experience = [
-  {
-    id: "narrateiq",
-    tab: "NarrateIQ",
-    period: "May 2026 – now",
-    role: "Founder",
-    org: "NarrateIQ",
-    points: [
-      "Built the product with Claude Code: a Python pipeline backed by 337 passing tests.",
-      "Priced three subscription tiers ($149, $249, custom) and built a free-audit offer, a sales call script and an objection-handling guide.",
-      "Formed Diaz Strategic Enterprises LLC to run it, and set up the entity, EIN and banking myself.",
-    ],
-  },
-  {
-    id: "jmu",
-    tab: "JMU Athletics",
-    period: "Aug 2024 – now",
-    role: "Strategic Marketing & Fan Engagement Intern",
-    org: "JMU Athletics",
-    points: [
-      "Run fan engagement at 20+ home events across 4 varsity sports, in venues up to the 8,500-seat Atlantic Union Bank Center. Staffed giveaway tables that handed out 5,000+ items.",
-      "Coordinate live promotions over headset with staff in the press box, sidelines and rafters. When a halftime contestant backed out, I reordered two promotions so both still ran.",
-      "Design home-game flyers and graphics in Canva to JMU's brand guidelines.",
-    ],
-  },
-  {
-    id: "dicks",
-    tab: "Dick's",
-    period: "Jul 2023 – now",
-    role: "Footwear Sales Associate & Cashier",
-    org: "Dick's Sporting Goods",
-    points: [
-      "Average 1.5x the daily footwear sales goal per shift through one-on-one fittings and product recommendations.",
-      "Process high-volume sales, returns and loyalty sign-ups with 100% transaction accuracy.",
-      "Build merchandising displays for the footwear department.",
-    ],
-  },
-  {
-    id: "ka",
-    tab: "Kappa Alpha",
-    period: "Now",
-    role: "Community Service Chair",
-    org: "Kappa Alpha Order",
-    points: ["Run the chapter's community service programming.", "Captain my intramural soccer team."],
-  },
-];
-
-/* ------------------------------------------------------------------------------- toolkit */
-
-export const toolkit = [
-  { name: "Data & modeling", items: ["Python", "pandas", "NumPy", "scikit-learn", "scipy", "Monte Carlo simulation"] },
-  { name: "Econometrics", items: ["statsmodels", "R", "OLS regression", "Poisson models", "Excel Solver"] },
-  { name: "Data storage", items: ["SQL", "DuckDB", "Parquet"] },
-  { name: "Marketing", items: ["Google Analytics (GA4)", "Canva", "Gamma", "CPA · CTR · ROAS"] },
-  { name: "Product & AI", items: ["Claude Code", "Claude API", "Next.js", "TypeScript", "Git / GitHub", "pytest"] },
-];
-
-export const sideBuilds = [
-  { name: "ReelForge", body: "Command-line tool that renders 9:16 reels." },
-  { name: "FlowScribe", body: "AI voice-dictation Chrome extension." },
-];
-
-/* ------------------------------------------------------------------- approach + availability */
-
-export const approach = [
-  { label: "Marketing", title: "Start with the customer", body: "Who's the customer, what do they care about, and what is that worth?" },
-  { label: "Economics", title: "Test it properly", body: "Regressions, Poisson models and placebo tests separate a real effect from noise." },
-  { label: "Building", title: "Ship something usable", body: "I build with Claude Code and make the calls on what counts as a real change." },
-];
-
-export const lookingFor = {
-  roles: [
-    { title: "Brand management", body: "Positioning and go-to-market, ideally in sports, entertainment or consumer brands." },
-    { title: "Marketing analytics", body: "Measurement that tells a team what's working and where the next dollar goes." },
-    { title: "Commercial strategy", body: "Pricing, partnerships and growth questions with real numbers behind them." },
-  ],
-  details: ["Summer 2027", "Open to relocating", "Remote works too", "Fluent in Spanish"],
-};
-
-/* --------------------------------------------------------------- ⌘K command palette answers */
-
-export const answers = [
-  {
-    q: "What roles are you looking for?",
-    a: "A Summer 2027 internship in brand management, marketing analytics or commercial strategy. Sports, entertainment and consumer brands are my favorite fit.",
-  },
-  { q: "Are you open to relocating?", a: "Yes. I'll relocate anywhere, and remote works too." },
-  {
-    q: "What's NarrateIQ's status?",
-    a: "Pre-launch. It works end to end on sample data, the marketing site is live at narrate-iq.com, and pricing and a sales kit are built. It hasn't run on a live client account yet.",
-  },
-  {
-    q: "How much of your code is AI-written?",
-    a: "A lot of it. I build with Claude Code. I design the rules myself (what counts as a real change, what a report may claim, how a grade is built) and I can walk through every module.",
-  },
-  {
-    q: "What's a miss you learned from?",
-    a: "My World Cup model had Paraguay favored against the USA. The USA won 4–1. I kept the miss on the site, because calibration across hundreds of matches matters more than any one call.",
-  },
-  { q: "Do you speak Spanish?", a: "Yes, fluently." },
-];
 
 export const footer = {
   education: "James Madison University ’28 · B.B.A. Marketing, B.S. Economics",

@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { spring } from "@/lib/utils";
+import GlassFrame from "@/components/ui/GlassFrame";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -34,8 +35,9 @@ export default function Drawer({
     restoreRef.current = document.activeElement as HTMLElement | null;
     const root = document.documentElement;
     const prevOverflow = root.style.overflow;
-    const scrollbar = window.innerWidth - root.clientWidth;
+    const previousWidth = root.clientWidth;
     root.style.overflow = "hidden";
+    const scrollbar = root.clientWidth - previousWidth;
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
 
     const t = window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 40);
@@ -79,24 +81,24 @@ export default function Drawer({
         <div key="drawer" className="fixed inset-0 z-[100]">
           <motion.div
             aria-hidden
-            className="absolute inset-0 bg-[#111113]/20 backdrop-blur-[6px]"
+            className="absolute inset-0 bg-[#111113]/20"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
             onClick={onClose}
           />
-          <motion.div
+          <GlassFrame
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label={label}
             tabIndex={-1}
-            initial={{ x: "8%", opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: "6%", opacity: 0 }}
-            transition={{ ...spring, opacity: { duration: 0.2 } }}
-            className="surface-light absolute inset-y-2 right-2 flex w-[min(780px,calc(100vw-1rem))] flex-col overflow-hidden rounded-[28px] border border-white/70 bg-[#fbfbfd]/80 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] outline-none backdrop-blur-2xl backdrop-saturate-[180%]"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "105%" }}
+            transition={{ type: "tween", duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="surface-light absolute inset-y-2 right-2 flex w-[min(780px,calc(100vw-1rem))] flex-col overflow-hidden border border-white/60 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] outline-none"
           >
             <div className="quiet-scroll relative flex-1 overflow-y-auto overscroll-contain px-5 pb-20 pt-16 sm:px-10 sm:pt-16">
               {children}
@@ -114,7 +116,7 @@ export default function Drawer({
             >
               <X size={18} strokeWidth={2} aria-hidden />
             </motion.button>
-          </motion.div>
+          </GlassFrame>
         </div>
       )}
     </AnimatePresence>,

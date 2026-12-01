@@ -8,7 +8,7 @@ export default function DisCase() {
   return (
     <CaseBody>
       <CaseHeader
-        eyebrow="Econometrics · Coursework"
+        eyebrow="Class project · Econometrics"
         title="The Walt Disney Company ($DIS)"
         intro="A three-factor regression built for class: how much of Disney's share price can the broad market, a streaming rival and interest rates explain?"
       />

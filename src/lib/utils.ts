@@ -10,5 +10,3 @@ export const spring = { type: "spring", stiffness: 380, damping: 32 } as const;
 
 /** The same physics, as options for useSpring (rolling numbers, slider thumbs, nav tint). */
 export const springValue = { stiffness: 380, damping: 32 } as const;
-
-export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));

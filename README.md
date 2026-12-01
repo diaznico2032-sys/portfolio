@@ -1,6 +1,6 @@
 # Nick Diaz: portfolio
 
-Next.js 16 · React 19 · Tailwind 4 · Framer Motion. Dark theme, reactive ASCII canvas, hash-routed case studies.
+Next.js 16 · React 19 · Tailwind 4 · Framer Motion. Typed introduction, project cards, glass navigation, and on-demand project viewers.
 
 ```bash
 npm install
@@ -11,8 +11,9 @@ npm run typecheck && npm run lint
 
 ## Updating content
 
-Everything on the page comes from **`src/lib/content.ts`**: copy, numbers, links, the ⌘K answers. The header comment
-lists where each number comes from. Update it there and nowhere else.
+Homepage copy, numbers, and links live in **`src/lib/content.ts`**. About copy lives in `src/lib/about.ts`,
+and command-menu answers in `src/lib/answers.ts`, so those sections load only when opened.
+The content header lists the sources for project numbers.
 
 | To change | Edit |
 |---|---|
@@ -32,6 +33,6 @@ The resume PDF is served with `noindex` and disallowed in `robots.txt`, but anyo
 ## How it stays fast
 
 - The hero entrance is pure CSS, so the headline paints on the first frame.
-- Sections below the hero hydrate on first scroll, tap, key press or deep link, or after eight idle seconds (`src/lib/lazyHydrate.ts`).
+- Navigation and project cards follow the typed introduction; scrolling unlocks when their entrance finishes.
 - Case studies, charts, the signing lookup and the ⌘K palette load on demand.
-- The canvas starts after first paint, samples its own frame rate and steps down quality on slow devices.
+- Navigation uses one refraction pass; moving highlights and the selector use transforms.

@@ -72,7 +72,7 @@ export default function Footer() {
     <footer className="sc-section sc-forest sc-footer">
       <div className="sc-wrap">
         <p className="sc-credit">
-          Started as an 8-person course plan (Fall 2026). The rebuild of its go-to-market and unit economics is independent work. All financials are
+          Started as my 8-person COB 300 team&apos;s business plan (JMU, Fall 2026). The revision, the financial model and the go-to-market strategy are my own follow-up work. All financials are
           modeled projections, not operating results. Product images are AI-generated from the team&apos;s CAD renders.
         </p>
         <div className="sc-footer-cta">

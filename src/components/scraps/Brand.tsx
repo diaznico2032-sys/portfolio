@@ -9,7 +9,7 @@ const SWATCHES = [
 ];
 
 const TYPE = [
-  { style: "H1 (case study title)", font: "Fraunces", spec: "600 · 48 / 52 px", cls: "sc-spec-h1", sample: "Keep Cooking." },
+  { style: "H1 (page title)", font: "Fraunces", spec: "600 · 48 / 52 px", cls: "sc-spec-h1", sample: "Keep Cooking." },
   { style: "H2 (module titles)", font: "Fraunces", spec: "600 · 32 / 38 px", cls: "sc-spec-h2", sample: "Brand identity system" },
   { style: "Pull quote / campaign line", font: "Fraunces Italic", spec: "400 · 24 / 32 px", cls: "sc-spec-quote", sample: "A Little Less Clutter. A Lot More Counter." },
   { style: "H3", font: "Instrument Sans", spec: "600 · 20 / 28 px", cls: "sc-spec-h3", sample: "Per-order economics" },
@@ -33,7 +33,7 @@ export default function Brand() {
       tone="forest"
       kicker="02 · Brand"
       title="Brand identity system"
-      lede="The identity keeps the plan's dark-green logo and two campaign lines. It adds one warm accent, a serif-and-sans type pairing, and a technical diagram style so the case study reads as product work, not a template."
+      lede="The identity keeps the plan's dark-green logo and two campaign lines. It adds one warm accent, a serif-and-sans type pairing, and a technical diagram style so the plan reads as product work, not a template."
     >
       <Sub>Name, logo, lines</Sub>
       <div className="sc-brand-top">

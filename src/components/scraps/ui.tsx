@@ -12,9 +12,6 @@ export const IMG = {
   logo: "/scraps/scraps-logo.png",
 } as const;
 
-export const money = (n: number, decimals = 2) =>
-  n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-
 /** Section wrapper. Alternates Linen and Forest; the tone is the only thing that changes colors. */
 export function Section({
   id,
@@ -67,7 +64,7 @@ export function Code({ children }: { children: ReactNode }) {
   return <span className="sc-code">{children}</span>;
 }
 
-export function PdfButton({ label = "Download the full case study (PDF)" }: { label?: string }) {
+export function PdfButton({ label = "Download the full write-up (PDF)" }: { label?: string }) {
   return (
     <a className="sc-btn" href={PDF_HREF} download>
       <Download aria-hidden size={20} strokeWidth={2.25} />

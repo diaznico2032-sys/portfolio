@@ -83,7 +83,7 @@ export default function Personas() {
       </div>
       <p className="sc-fine" data-reveal>
         Segment facts come from the original plan. Names, ages, quotes and day-to-day details are illustrations built on those facts. The plan&apos;s media
-        habits include radio and addressable TV for young families, but the rebuilt budget funds only digital channels, so the acquisition channels list
+        habits include radio and addressable TV for young families, but the revised budget funds only digital channels, so the acquisition channels list
         those.
       </p>
 

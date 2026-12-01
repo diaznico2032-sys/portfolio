@@ -30,13 +30,13 @@ export default function Rebuild() {
       id="rebuild"
       tone="forest"
       kicker="The story"
-      title="The rebuild: original plan → what broke → what changed"
-      lede="The course plan projected $3.72M of revenue in Year 1 on a $4.05 acquisition cost. Rebuilt on 2026 benchmarks, the same product reaches $1.41M by Year 3, and only if creators, not ads, do the selling."
+      title="From the course plan to my revision: what I found, what I changed"
+      lede="The course plan projected $3.72M of revenue in Year 1 on a $4.05 acquisition cost. Remodeled on 2026 benchmarks, the same product reaches $1.41M by Year 3, and only if creators, not ads, do the selling."
       className="sc-rebuild"
     >
       <div className="sc-split" data-reveal>
         <div>
-          <Sub>The original plan</Sub>
+          <Sub>The course plan</Sub>
           <p className="sc-body">
             Built in a team course on a prescribed demand model: 70 survey answers (24.29% trial, 18.57% intent) × modeled media reach gave a
             2.71% share of target households. That produced 106,351 units in Year 1, an 86% gross margin and $1.49M of operating profit, funded by
@@ -52,7 +52,7 @@ export default function Rebuild() {
       </div>
 
       <PinSteps
-        heading={<Sub>What broke</Sub>}
+        heading={<Sub>What I found</Sub>}
         steps={BROKE.map((b, i) => (
           <div key={b.title} className="sc-broke">
             <span className="sc-broke-n" aria-hidden>
@@ -64,10 +64,10 @@ export default function Rebuild() {
         ))}
       />
 
-      <Sub>What the rebuild changes</Sub>
+      <Sub>What I changed</Sub>
       <Table
         className="sc-on-forest"
-        head={["Area", "Original", "Rebuild", "Why"]}
+        head={["Area", "Course plan", "My revision", "Why"]}
         rows={[
           ["Demand model", "Survey share × media reach", "Bottom-up funnel per channel: spend → CPM → click → purchase", "Each input is sourced in the model: benchmarks, plan figures and labeled estimates"],
           ["Growth engine", "Paid social", "TikTok Shop creator affiliates; paid ads only amplify proven creator videos", "Paid ads cost 2–2.5× what a customer is worth; screened creators cost $2.57"],
@@ -82,7 +82,7 @@ export default function Rebuild() {
       <Sub>The result</Sub>
       <Table
         className="sc-on-forest sc-numeric"
-        head={["", "Original plan", "Rebuild"]}
+        head={["", "Course plan", "My revision"]}
         rows={[
           ["Year-1 customers", "106,351", "7,432"],
           ["Year-1 revenue", "$3,720,158", "$276,660"],
@@ -95,13 +95,13 @@ export default function Rebuild() {
       />
       <p className="sc-fine" data-reveal>
         <strong>Marketing profit</strong> is what&apos;s left after product, shipping and marketing, before salaries and overhead. It&apos;s the number
-        this case study is judged on, because it measures the strategy and nothing else. The original&apos;s figure is calculated the same way from its
-        income statement. Rebuild figures are the Plan scenario <Note>modeled</Note>. Company-level results, after salaries, are in section 03&apos;s
+        this plan is judged on, because it measures the strategy and nothing else. The course plan&apos;s figure is calculated the same way from its
+        income statement. My figures are the Plan scenario <Note>modeled</Note>. Company-level results, after salaries, are in section 03&apos;s
         company view.
       </p>
 
       <p className="sc-pull" data-reveal>
-        The rebuild is smaller and slower. Two creator numbers, post rate and videos per creator, decide most of the outcome, and both can be measured
+        My version is smaller and slower. Two creator numbers, post rate and videos per creator, decide most of the outcome, and both can be measured
         in the first 90 days. The other risks are in section 03.
       </p>
     </Section>

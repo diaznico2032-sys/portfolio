@@ -47,7 +47,7 @@ export default function Creative() {
       tone="linen"
       kicker="05 · Launch creative"
       title="Go-to-market launch creative & KPIs"
-      lede="The creative follows the original plan's two campaigns as written: their names, slogans, target segments and message for each segment. The rebuild changes who carries them (creators first, paid ads only after they pass the gate) and how much is spent. It doesn't change what the campaigns say."
+      lede="The creative follows the original plan's two campaigns as written: their names, slogans, target segments and message for each segment. My revision changes who carries them (creators first, paid ads only after they pass the gate) and how much is spent. It doesn't change what the campaigns say."
     >
       <Table
         head={["", "Campaign 1: “The Kitchen Detour”", "Campaign 2: “Reclaim Your Counter”"]}
@@ -72,7 +72,7 @@ export default function Creative() {
         ]}
       />
       <p className="sc-body" data-reveal>
-        Why creators carry it: the plan already called for influencer partnerships and product demonstrations, and the rebuilt numbers favor them.
+        Why creators carry it: the plan already called for influencer partnerships and product demonstrations, and the remodeled numbers favor them.
         Screened creators win a customer for $2.57, vs. $29–$36 for paid ads <Note>modeled</Note>. That&apos;s why every piece below is a demonstration.
       </p>
 

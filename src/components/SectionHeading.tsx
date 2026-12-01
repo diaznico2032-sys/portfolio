@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
  */
 export default function SectionHeading({ id, title, facts, children }: { id: string; title: string; facts: string[]; children?: ReactNode }) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <header className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h2 id={id} className="font-display text-[22px] font-black uppercase leading-none tracking-[0.02em] text-fg sm:text-[26px]">
           {title}

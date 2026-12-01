@@ -227,8 +227,9 @@ function Tournament() {
   return (
     <>
       <p>
-        I re-ran the same pipeline before every match day of the 2026 World Cup, each time training only on results from before that day, and
-        compared all {s.matches} forecasts with what happened. The favorite came through {s.favourite_hits} times.
+        After the tournament I tested the pipeline walk-forward: for each match day of the 2026 World Cup it was refit on results from before
+        that day only, then forecast that day&apos;s games. Here are all {s.matches} forecasts against what happened. The model&apos;s pick came
+        true {s.favourite_hits} times.
       </p>
       <figure className={figure}>
         <figcaption className="text-[14px] font-medium text-ink">Brier score over the tournament (lower is better)</figcaption>
@@ -280,7 +281,7 @@ export default function WorldCupCase() {
   return (
     <CaseBody>
       <CaseHeader
-        eyebrow="Sports Forecasting"
+        eyebrow="Personal project · Forecasting"
         title="World Cup Match Forecaster"
         intro="A forecaster for international soccer that blends a Poisson rating model with a Random Forest, then simulates each match 500,000 times."
       />

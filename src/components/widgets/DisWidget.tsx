@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
-import { useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import RollingNumber from "@/components/ui/RollingNumber";
 import Slider from "@/components/ui/Slider";
 import { cn, spring } from "@/lib/utils";
@@ -65,6 +65,39 @@ const COEFS = [
 const fmtDate = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
+const PricePlot = memo(function PricePlot({ changed, predPath }: { changed: boolean; predPath: string }) {
+  return (
+            <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
+              {TICKS.map((t) => (
+                <line key={t} x1={0} x2={VB_W} y1={yOf(t)} y2={yOf(t)} className="stroke-line" vectorEffect="non-scaling-stroke" />
+              ))}
+              <motion.path
+                d={BASE_PATH}
+                fill="none"
+                className="stroke-accent"
+                strokeOpacity={0.5}
+                strokeWidth={1.25}
+                strokeDasharray="4 4"
+                vectorEffect="non-scaling-stroke"
+                initial={false}
+                animate={{ opacity: changed ? 1 : 0 }}
+                transition={spring}
+              />
+              <path d={ACTUAL_PATH} fill="none" className="stroke-fg" strokeOpacity={0.7} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <motion.path
+                fill="none"
+                className="stroke-accent"
+                strokeWidth={1.5}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                initial={false}
+                animate={{ d: predPath }}
+                transition={spring}
+              />
+            </svg>
+  );
+});
+
 export default function DisWidget() {
   const [s, setS] = useState<Scenario>(BASE);
   const [hover, setHover] = useState<number | null>(null);
@@ -77,17 +110,36 @@ export default function DisWidget() {
   const row = ROWS[idx];
   const delta = pred[idx] - BASE_PRED[idx];
 
-  // Magnetic scrubber: snaps to the nearest week under the pointer.
+  const scrubFrame = useRef(0);
+  const pointer = useRef<{ element: HTMLDivElement; x: number } | null>(null);
+  useEffect(() => () => cancelAnimationFrame(scrubFrame.current), []);
+  const stopScrub = () => {
+    cancelAnimationFrame(scrubFrame.current);
+    scrubFrame.current = 0;
+    pointer.current = null;
+    setHover(null);
+  };
+
+  // Read layout once per frame, then update only when the nearest week changes.
   const scrub = (e: PointerEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const frac = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    setHover(Math.round(frac * (N - 1)));
+    pointer.current = { element: e.currentTarget, x: e.clientX };
+    if (scrubFrame.current) return;
+    scrubFrame.current = requestAnimationFrame(() => {
+      scrubFrame.current = 0;
+      const current = pointer.current;
+      if (!current) return;
+      const rect = current.element.getBoundingClientRect();
+      const frac = Math.min(1, Math.max(0, (current.x - rect.left) / rect.width));
+      setHover(Math.round(frac * (N - 1)));
+    });
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
+    cancelAnimationFrame(scrubFrame.current);
+    scrubFrame.current = 0;
     setHover((h) => Math.min(N - 1, Math.max(0, (h ?? N - 1) + step * (e.shiftKey ? 10 : 1))));
   };
 
@@ -153,45 +205,19 @@ export default function DisWidget() {
             aria-label={`Actual versus modeled Disney share price, February 2021 to February 2026. ${fmtDate(row[0])}: actual ${usd(row[1])}, modeled ${usd(pred[idx])}. Use the arrow keys to move through the weeks.`}
             onPointerMove={scrub}
             onPointerDown={scrub}
-            onPointerLeave={() => setHover(null)}
+            onPointerLeave={stopScrub}
             onKeyDown={onKey}
-            onBlur={() => setHover(null)}
+            onBlur={stopScrub}
+            style={{ containerType: "size" }}
             className="relative h-[220px] cursor-crosshair touch-pan-y overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-[260px]"
           >
-            <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-              {TICKS.map((t) => (
-                <line key={t} x1={0} x2={VB_W} y1={yOf(t)} y2={yOf(t)} className="stroke-line" vectorEffect="non-scaling-stroke" />
-              ))}
-              <motion.path
-                d={BASE_PATH}
-                fill="none"
-                className="stroke-accent"
-                strokeOpacity={0.5}
-                strokeWidth={1.25}
-                strokeDasharray="4 4"
-                vectorEffect="non-scaling-stroke"
-                initial={false}
-                animate={{ opacity: changed ? 1 : 0 }}
-                transition={spring}
-              />
-              <path d={ACTUAL_PATH} fill="none" className="stroke-fg" strokeOpacity={0.7} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              <motion.path
-                fill="none"
-                className="stroke-accent"
-                strokeWidth={1.5}
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-                initial={false}
-                animate={{ d: predPath }}
-                transition={spring}
-              />
-            </svg>
+            <PricePlot changed={changed} predPath={predPath} />
 
             <motion.div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 w-px bg-fg/30"
+              className="pointer-events-none absolute inset-y-0 left-0 w-px bg-fg/30"
               initial={false}
-              animate={{ left: `${pctX(idx)}%`, opacity: hover === null ? 0 : 1 }}
+              animate={{ x: `${pctX(idx)}cqw`, opacity: hover === null ? 0 : 1 }}
               transition={spring}
             />
             {[
@@ -201,9 +227,9 @@ export default function DisWidget() {
               <motion.span
                 key={i}
                 aria-hidden
-                className={cn("pointer-events-none absolute -ml-[4.5px] -mt-[4.5px] size-[9px] rounded-full ring-2 ring-surface", d.cls)}
+                className={cn("pointer-events-none absolute left-0 top-0 -ml-[4.5px] -mt-[4.5px] size-[9px] rounded-full ring-2 ring-surface", d.cls)}
                 initial={false}
-                animate={{ left: `${pctX(idx)}%`, top: `${pctY(d.v)}%`, opacity: hover === null ? 0 : 1, scale: hover === null ? 0.5 : 1 }}
+                animate={{ x: `${pctX(idx)}cqw`, y: `${pctY(d.v)}cqh`, opacity: hover === null ? 0 : 1, scale: hover === null ? 0.5 : 1 }}
                 transition={spring}
               />
             ))}

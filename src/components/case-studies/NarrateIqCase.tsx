@@ -27,7 +27,7 @@ export default function NarrateIqCase() {
   return (
     <CaseBody>
       <CaseHeader
-        eyebrow="B2B SaaS & Data Pipeline · Pre-launch"
+        eyebrow="My startup · Pre-launch"
         title="NarrateIQ"
         intro="Small agencies that run Google and Meta ads for local businesses rebuild the same client report by hand every week. NarrateIQ automates it end to end, and every core metric is computed in Python before the language model writes a word."
       />

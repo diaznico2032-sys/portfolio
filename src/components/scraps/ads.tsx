@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Ad, Frame } from "./adData";
 import { useReducedMotion } from "./motion";
 import { IMG } from "./ui";
@@ -58,7 +58,14 @@ export function AdPhone({ ad }: { ad: Ad }) {
   const reduced = useReducedMotion();
   const phoneRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const elapsed = useRef(0);
   const [t, setT] = useState(0);
+  const frameRef = useRef(0);
+  const mediaRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const wipeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const progressRefs = useRef<(HTMLElement | null)[]>([]);
+  const lastProgress = useRef<number[]>([]);
   const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(0);
 
@@ -73,6 +80,22 @@ export function AdPhone({ ad }: { ad: Ad }) {
     return () => io.disconnect();
   }, []);
 
+  const renderTime = useCallback((time: number) => {
+    ad.frames.forEach((f, i) => {
+      const p = clamp01((time - f.from) / (f.to - f.from));
+      if (p === lastProgress.current[i]) return;
+      lastProgress.current[i] = p;
+      const media = mediaRefs.current[i];
+      const wipe = wipeRefs.current[i];
+      const line = lineRefs.current[i];
+      const progress = progressRefs.current[i];
+      if (f.zoom && media) media.style.transform = 'scale(' + (1 + (f.zoom.scale - 1) * p) + ')';
+      if (wipe) wipe.style.clipPath = 'inset(0 ' + (100 - p * 100) + '% 0 0)';
+      if (line) line.style.transform = 'translateX(' + (p * 100) + '%)';
+      if (progress) progress.style.transform = 'scaleX(' + p + ')';
+    });
+  }, [ad.frames]);
+
   useEffect(() => {
     if (!running) return;
     let raf = 0;
@@ -80,15 +103,32 @@ export function AdPhone({ ad }: { ad: Ad }) {
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      setT((p) => Math.min(ad.length, p + dt));
+      const time = Math.min(ad.length, elapsed.current + dt);
+      elapsed.current = time;
+      renderTime(time);
+      const next = frameAt(ad.frames, time >= ad.length ? ad.length - 0.001 : time);
+      if (next !== frameRef.current) { frameRef.current = next; setT(time); }
+      if (time >= ad.length) { setT(ad.length); return; }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [running, ad.length]);
+    const visibility = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    };
+    visibility();
+    document.addEventListener('visibilitychange', visibility);
+    return () => { cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', visibility); };
+  }, [running, ad.length, ad.frames, renderTime]);
+
+  useEffect(() => {
+    if (!reduced) { lastProgress.current = []; renderTime(elapsed.current); }
+  }, [reduced, renderTime]);
 
   const cur = reduced ? step : frameAt(ad.frames, ended ? ad.length - 0.001 : t);
   const replay = () => {
+    elapsed.current = 0;
+    frameRef.current = 0;
+    renderTime(0);
     setT(0);
     setPaused(false);
     setStep(0);
@@ -106,15 +146,16 @@ export function AdPhone({ ad }: { ad: Ad }) {
                 {f.img && (
                   <div
                     className="sc-frame-media"
+                    ref={el => { mediaRefs.current[i] = el; }}
                     style={f.zoom ? { transform: `scale(${zoomScale})`, transformOrigin: `${f.zoom.x}% ${f.zoom.y}%` } : undefined}
                   >
                     <Image src={f.img} alt={ALT[f.img] ?? ""} fill sizes="360px" />
                     {f.wipeTo && (
                       <>
-                        <div className="sc-wipe" style={{ clipPath: `inset(0 ${100 - p * 100}% 0 0)` }}>
+                        <div className="sc-wipe" ref={el => { wipeRefs.current[i] = el; }} style={{ clipPath: `inset(0 ${100 - p * 100}% 0 0)` }}>
                           <Image src={f.wipeTo} alt={ALT[f.wipeTo] ?? ""} fill sizes="360px" />
                         </div>
-                        <span className="sc-wipe-line" style={{ left: `${p * 100}%` }} />
+                        <div ref={el => { lineRefs.current[i] = el; }} className="pointer-events-none absolute inset-0" style={{ transform: `translateX(${p * 100}%)` }}><span className="sc-wipe-line left-0" /></div>
                       </>
                     )}
                   </div>
@@ -143,7 +184,7 @@ export function AdPhone({ ad }: { ad: Ad }) {
             const fill = reduced ? (i <= step ? 1 : 0) : clamp01((t - f.from) / (f.to - f.from));
             return (
               <span key={i} className="sc-seg-bar" style={{ flexGrow: f.to - f.from }}>
-                <i style={{ width: `${fill * 100}%` }} />
+                <i ref={el => { progressRefs.current[i] = el; }} style={{ width: "100%", transformOrigin: "left", transform: `scaleX(${fill})` }} />
               </span>
             );
           })}

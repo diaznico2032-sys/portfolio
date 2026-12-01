@@ -17,20 +17,20 @@ export default function ScrapsCase() {
   return (
     <CaseBody>
       <CaseHeader
-        eyebrow="Brand & GTM Strategy"
+        eyebrow="COB 300 plan, continued · Go-to-market"
         title="Scraps"
-        intro="Scraps is a $24.99 clip-on counter bin sold direct to consumers. The original plan, from a team course project, projected $3.72M of Year-1 revenue on a $4.05 acquisition cost. My rebuild on 2026 benchmarks reaches $1.41M by Year 3, and only if creators, not ads, do the selling."
+        intro="Scraps is a $24.99 clip-on counter bin. It started as my COB 300 team's business plan (JMU, Fall 2026), and I kept working on it on my own: I revised and edited the plan, rebuilt its financial model on 2026 benchmarks, and wrote a 0-to-1 go-to-market strategy. Nothing has launched; every figure here is a modeled projection."
       />
       <Stats
         items={[
-          { value: "$3.72M", label: "Original Year-1 revenue forecast" },
-          { value: "$1.41M", label: "Rebuilt Year-3 revenue" },
-          { value: "$353K", label: "Rebuilt Year-3 marketing profit" },
-          { value: "$325K", label: "Raise, down from $1.4M" },
+          { value: "$3.72M", label: "The course plan's Year-1 forecast" },
+          { value: "$1.41M", label: "My model: Year-3 revenue" },
+          { value: "$353K", label: "My model: Year-3 marketing profit" },
+          { value: "$325K", label: "Funding it needs, down from $1.4M" },
         ]}
       />
 
-      <Section title="What broke in the original plan">
+      <Section title="What I found in the course plan">
         <Bullets
           items={[
             "Acquisition cost: the plan implies $4.05 per customer. Meta's median cost per purchase for home & garden brands is $47.93, about 12× higher.",
@@ -42,9 +42,9 @@ export default function ScrapsCase() {
         />
       </Section>
 
-      <Section title="Original plan vs. rebuild">
+      <Section title="The course plan vs. my revision">
         <Table
-          head={["Area", "Original", "Rebuild"]}
+          head={["Area", "Course plan", "My revision"]}
           rows={[
             ["Demand model", "Survey share × media reach", "Bottom-up funnel per channel: spend → CPM → click → purchase"],
             ["Growth engine", "Paid social", "TikTok Shop creator affiliates; paid ads only amplify proven creator videos"],
@@ -57,7 +57,7 @@ export default function ScrapsCase() {
         />
         <Table
           numeric
-          head={["", "Original plan", "Rebuild"]}
+          head={["", "Course plan", "My revision"]}
           rows={[
             ["Year-1 customers", "106,351", "7,432"],
             ["Year-1 revenue", "$3,720,158", "$276,660"],
@@ -150,7 +150,7 @@ export default function ScrapsCase() {
 
       <LinkRow>
         <PillLink href="/scraps" variant="primary">
-          Open the full case study <ArrowRight size={15} aria-hidden />
+          Read the full write-up <ArrowRight size={15} aria-hidden />
         </PillLink>
         <PillLink href="/scraps/Scraps-Case-Study-Nick-Diaz.pdf" external>
           <FileText size={15} aria-hidden /> PDF

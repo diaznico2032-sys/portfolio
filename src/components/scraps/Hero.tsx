@@ -7,14 +7,14 @@ import { Metric } from "./motion";
 const SUMMARY: { lead: string; body: string }[] = [
   {
     lead: "What it is",
-    body: "an audit and rebuild of an 8-person course plan for Scraps, a $24.99 clip-on counter bin, on 2026 channel benchmarks.",
+    body: "Scraps, a $24.99 clip-on counter bin, started as my 8-person COB 300 team's business plan (JMU, Fall 2026). I kept working on it on my own: I revised and edited the plan, rebuilt its financial model on 2026 channel benchmarks, and wrote a 0-to-1 go-to-market strategy. Nothing has launched.",
   },
   {
-    lead: "What broke",
+    lead: "What I found",
     body: "the plan implied $4.05 to win a customer; the 2026 median for home & garden brands on Meta is $47.93. It also put $195K into a molding line before a single sale was proven.",
   },
   {
-    lead: "What changed",
+    lead: "What I changed",
     body: "creator-led growth on TikTok Shop, with paid ads gated behind two passing months; US contract tooling ($15.5K) and a 3PL warehouse; a $325K raise instead of $1.4M.",
   },
   {
@@ -31,11 +31,11 @@ export default function Hero() {
   return (
     <section id="top" aria-labelledby="scraps-title" className="sc-section sc-linen sc-hero">
       <div className="sc-wrap">
-        <nav className="sc-topbar" aria-label="Case study">
-          <Link href="/#scraps" className="sc-back">
+        <nav className="sc-topbar" aria-label="Scraps">
+          <Link href="/#work" className="sc-back">
             <ArrowLeft aria-hidden size={18} /> Back to Nick&apos;s portfolio
           </Link>
-          <span className="sc-topbar-meta">Case study · Summer 2027 internship portfolio</span>
+          <span className="sc-topbar-meta">COB 300 business plan, continued</span>
         </nav>
 
         <div className="sc-hero-grid">
@@ -49,7 +49,7 @@ export default function Hero() {
               className="sc-hero-logo"
             />
             <h1 id="scraps-title" className="sc-h1">
-              Scraps: rebuilding a launch plan that didn&apos;t add up
+              Scraps: my COB 300 business plan, continued
             </h1>
             <p className="sc-hook">A clip-on counter bin that turns food prep into one motion: sweep, flip, done.</p>
 

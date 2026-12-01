@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useSpring, useTransform } from "framer-motion";
 import { useEffect, useId, useState } from "react";
 import { cn, spring, springValue } from "@/lib/utils";
 import RollingNumber from "./RollingNumber";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
  * A native range input stretched over a custom track. The input handles pointer, keyboard and screen readers;
@@ -57,13 +58,15 @@ export default function Slider({
       </div>
       <div className="relative mt-2.5 h-7">
         <div className="absolute inset-x-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full bg-track" />
-        <motion.div
+        <div
           className={cn(
-            "absolute left-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full",
+            "absolute left-0 top-1/2 h-[5px] w-3 -translate-y-1/2 rounded-l-full",
             tone === "blue" ? "bg-accent" : "bg-fg",
           )}
-          style={{ width: pos }}
         />
+        <div className="pointer-events-none absolute inset-x-3 top-1/2 h-[5px] -translate-y-1/2">
+          <motion.div className={cn("h-full w-full origin-left rounded-r-full", tone === "blue" ? "bg-accent" : "bg-fg")} style={{ scaleX: p }} />
+        </div>
         <input
           id={id}
           type="range"
@@ -79,13 +82,9 @@ export default function Slider({
           onBlur={() => setPressed(false)}
           className="range-input peer absolute inset-0 h-full w-full touch-none"
         />
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 -ml-3 -mt-3 size-6 rounded-full bg-white shadow-[var(--shadow-thumb)] ring-accent/40 peer-focus-visible:ring-4"
-          style={{ left: pos }}
-          animate={{ scale: pressed ? 1.14 : 1 }}
-          transition={spring}
-        />
+        <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 peer-focus-visible:[&>span]:ring-4" style={{ x: pos }}>
+          <motion.span className="absolute left-0 -ml-3 -mt-3 size-6 rounded-full bg-white shadow-[var(--shadow-thumb)] ring-accent/40" animate={{ scale: pressed ? 1.14 : 1 }} transition={spring} />
+        </motion.div>
       </div>
     </div>
   );

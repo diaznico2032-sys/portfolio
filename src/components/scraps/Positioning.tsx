@@ -13,7 +13,7 @@ export default function Positioning() {
       tone="linen"
       kicker="01 · Positioning"
       title="Executive overview & brand positioning"
-      lede="Scraps is a $24.99 clip-on counter bin sold direct to consumers. The rebuilt plan grows it creator-first to about 38,000 customers a year and $1.41M of revenue by Year 3."
+      lede="Scraps is a $24.99 clip-on counter bin sold direct to consumers. My revised plan grows it creator-first to about 38,000 customers a year and $1.41M of revenue by Year 3."
     >
       <Sub>Problem and market gap</Sub>
       <p className="sc-body" data-reveal>

@@ -8,7 +8,7 @@ import Segmented from "@/components/ui/Segmented";
 import { cn, spring } from "@/lib/utils";
 
 /*
- * Every 2026 World Cup match, forecast by the model before kickoff and set against the real result.
+ * Every 2026 World Cup match, forecast by the model from pre-match data only (a walk-forward test) and set against the real result.
  * src/lib/data/worldcup-2026.json comes from re-running soccer_forecast.py walk-forward: before each match day the
  * full blended pipeline (time-decayed Poisson ratings + Dixon-Coles + Random Forest) is refit on results from before
  * that day only, then that day's matches are forecast. Results: martj42/international_results (Nov 2026).

@@ -1,80 +1,26 @@
 "use client";
 
-import { Block, CaseBody, CaseHeader, Chips, Section, Steps } from "./parts";
-import { approach, experience, footer, lookingFor, sideBuilds, toolkit } from "@/lib/content";
-
-// Source: the November 2026 resume. Everything the v1 site carried: roles, approach, toolkit, side builds, availability.
+import AboutDetails from "@/components/AboutDetails";
+import AboutLinks from "@/components/AboutLinks";
+import Image from "next/image";
 
 export default function BackgroundCase() {
   return (
-    <CaseBody>
-      <CaseHeader
-        eyebrow="Background"
-        title="Experience, toolkit and availability"
-        intro={footer.education}
-      />
-
-      <Section title="Experience">
-        <ol className="space-y-3">
-          {experience.map((r) => (
-            <li key={r.id} className="rounded-2xl border border-hairline bg-white p-4 sm:p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="text-[16px] font-medium text-ink">{r.role}</p>
-                <p className="text-[12px] text-mute">{r.period}</p>
-              </div>
-              <p className="text-[13.5px] text-slate">{r.org}</p>
-              <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-slate">
-                {r.points.map((pt) => (
-                  <li key={pt} className="flex gap-3">
-                    <span aria-hidden className="mt-[9px] size-1.5 shrink-0 rounded-full bg-black/30" />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section title="How I work">
-        <Steps steps={approach.map((a) => ({ label: a.label.toUpperCase(), title: a.title, body: a.body }))} />
-      </Section>
-
-      <Section title="Toolkit">
-        <div className="space-y-4">
-          {toolkit.map((g) => (
-            <div key={g.name}>
-              <p className="mb-2 text-[13px] font-medium text-ink">{g.name}</p>
-              <Chips items={g.items} />
-            </div>
-          ))}
+    <article className="text-fg">
+      <header className="flex items-end justify-between gap-5 border-b border-line pb-8">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-2">A little about me</p>
+          <h2 className="mt-3 font-display text-[42px] font-black leading-[0.95] tracking-tight sm:text-[64px]">Nick<br />Diaz.</h2>
+          <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-fg-2">Marketing &amp; Economics at James Madison University. Class of 2028.</p>
         </div>
-      </Section>
-
-      <Section title="Side builds">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {sideBuilds.map((b) => (
-            <div key={b.name} className="rounded-2xl border border-hairline bg-white p-4">
-              <p className="text-[15px] font-medium text-ink">{b.name}</p>
-              <p className="mt-1 text-[14px]">{b.body}</p>
-            </div>
-          ))}
+        <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-[20px] bg-[#e9edf2] sm:h-52 sm:w-40">
+          <Image src="/images/nick-portrait.png" alt="Nick Diaz" fill sizes="160px" className="object-cover object-top" />
         </div>
-      </Section>
-
-      <Section title="What I'm looking for">
-        <div className="grid gap-3 sm:grid-cols-3">
-          {lookingFor.roles.map((r) => (
-            <div key={r.title} className="rounded-2xl border border-hairline bg-white p-4">
-              <p className="text-[15px] font-medium text-ink">{r.title}</p>
-              <p className="mt-1 text-[13.5px] leading-relaxed">{r.body}</p>
-            </div>
-          ))}
-        </div>
-        <Block>
-          <Chips items={lookingFor.details} />
-        </Block>
-      </Section>
-    </CaseBody>
+      </header>
+      <div className="mt-9">
+        <AboutDetails />
+      </div>
+      <footer className="mt-10 border-t border-line pt-6"><AboutLinks /></footer>
+    </article>
   );
 }

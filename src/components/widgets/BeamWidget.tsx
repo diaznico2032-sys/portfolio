@@ -99,24 +99,24 @@ function Distribution({ bins, pct, median }: { bins: number[] | null; pct: numbe
   const max = bins ? Math.max(...bins, 1) : 1;
   const hit = Math.min(BINS - 1, Math.floor(pct / (100 / BINS)));
   return (
-    <div>
+    <div className="@container">
       <div className="relative h-24">
         <div className="absolute inset-0 flex items-end gap-[3px]">
           {Array.from({ length: BINS }, (_, i) => (
             <motion.div
               key={i}
-              className={cn("flex-1 rounded-t-[3px]", i === hit ? "bg-accent" : "bg-fg/[0.14]")}
+              className={cn("h-full flex-1 origin-bottom rounded-t-[3px]", i === hit ? "bg-accent" : "bg-fg/[0.14]")}
               initial={false}
-              animate={{ height: `${bins ? Math.max((bins[i] / max) * 100, 2) : 2}%` }}
+              animate={{ scaleY: (bins ? Math.max((bins[i] / max) * 100, 2) : 2) / 100 }}
               transition={spring}
             />
           ))}
         </div>
         <span aria-hidden className="absolute inset-y-0 w-0 border-l border-dotted border-fg-3" style={{ left: `${ALL_MEDIAN}%` }} />
         {median !== null && (
-          <motion.span aria-hidden className="absolute inset-y-0 w-0 border-l border-dashed border-fg" initial={false} animate={{ left: `${median}%` }} transition={spring} />
+          <motion.span aria-hidden className="absolute inset-y-0 left-0 w-0 border-l border-dashed border-fg" initial={false} animate={{ x: `${median}cqw` }} transition={spring} />
         )}
-        <motion.span aria-hidden className="absolute -top-1 bottom-0 -ml-px w-[2px] rounded-full bg-accent" initial={false} animate={{ left: `${pct}%` }} transition={spring}>
+        <motion.span aria-hidden className="absolute -top-1 bottom-0 left-0 -ml-px w-[2px] rounded-full bg-accent" initial={false} animate={{ x: `${pct}cqw` }} transition={spring}>
           <span className="absolute -left-[3px] -top-1 size-2 rounded-full bg-accent ring-2 ring-surface" />
         </motion.span>
       </div>

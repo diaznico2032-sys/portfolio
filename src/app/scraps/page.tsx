@@ -9,9 +9,9 @@ import Positioning from "@/components/scraps/Positioning";
 import Rebuild from "@/components/scraps/Rebuild";
 import { ScrapsMotion } from "@/components/scraps/motion";
 
-const TITLE = "Scraps: rebuilding a launch plan that didn't add up";
+const TITLE = "Scraps: my COB 300 business plan, continued";
 const DESCRIPTION =
-  "Audited a team course plan's launch strategy, found its acquisition math was off by 12×, and rebuilt it creator-first with a model, brand system and launch creative.";
+  "Scraps started as my COB 300 team's business plan (JMU, Fall 2026). I kept going on my own: revised the plan, rebuilt its financial model on 2026 benchmarks, and wrote a 0-to-1 go-to-market strategy with a brand system and launch creative. Every figure is a modeled projection.";
 
 export const metadata: Metadata = {
   title: TITLE,

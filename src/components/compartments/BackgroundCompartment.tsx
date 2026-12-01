@@ -1,82 +1,38 @@
 "use client";
 
-import { FileText } from "lucide-react";
-import type { ReactNode } from "react";
-import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
-import Compartment from "@/components/compartments/Compartment";
-import { CopyEmailButton } from "@/components/ContactModal";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { useSite } from "@/components/SiteShell";
-import { PillButton, PillLink } from "@/components/ui/Pill";
-import { site } from "@/lib/content";
 
-// Everything here is on the resume (Nov 2026). The "+" opens the full version: every role, toolkit and availability.
-
-function Cell({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-3">{term}</dt>
-      <dd className="mt-2 space-y-2 text-[14px] leading-snug text-fg">{children}</dd>
-    </div>
-  );
-}
-
-function Line({ title, sub }: { title: ReactNode; sub?: ReactNode }) {
-  return (
-    <div>
-      <p className="font-medium">{title}</p>
-      {sub && <p className="mt-0.5 text-[12.5px] text-fg-2">{sub}</p>}
-    </div>
-  );
-}
-
-/** Resume, GitHub, LinkedIn and the email, for the About label's right side. */
-export function AboutLinks() {
-  const { resumeHref, openContact } = useSite();
-  return (
-    <div className="flex flex-wrap gap-2">
-      {resumeHref ? (
-        <PillLink href={resumeHref} external variant="primary" className="h-9 px-4 text-[13px]">
-          <FileText size={14} aria-hidden /> Resume PDF
-        </PillLink>
-      ) : (
-        <PillButton variant="primary" onClick={() => openContact("resume")} className="h-9 px-4 text-[13px]">
-          <FileText size={14} aria-hidden /> Resume PDF
-        </PillButton>
-      )}
-      <PillLink href={site.githubHref} external className="h-9 px-4 text-[13px]">
-        <GithubIcon className="size-[14px]" /> GitHub
-      </PillLink>
-      <PillLink href={site.linkedinHref} external className="h-9 px-4 text-[13px]">
-        <LinkedinIcon className="size-[14px]" /> LinkedIn
-      </PillLink>
-      <CopyEmailButton className="h-9 px-4 text-[13px]" />
-    </div>
-  );
-}
-
-/** The About card: the resume in five short cells, all in one row on a desktop. Labelled by the section's heading. */
+/** Opens the same drawer used by the project cards. */
 export default function BackgroundCompartment({ labelledBy, className }: { labelledBy: string; className?: string }) {
+  const { openCase } = useSite();
   return (
-    <Compartment id="background" caseId="background" caseName="background" labelledBy={labelledBy} className={className}>
-      <dl className="grid grid-cols-1 gap-x-8 gap-y-6 p-6 pr-16 sm:grid-cols-2 sm:p-7 sm:pr-16 lg:grid-cols-5 lg:pr-20">
-        <Cell term="Education">
-          <Line title="James Madison University ’28" sub="B.B.A. Marketing, B.S. Economics" />
-        </Cell>
-        <Cell term="Experience">
-          <Line title="JMU Athletics" sub="Strategic Marketing & Fan Engagement Intern" />
-          <Line title="Dick’s Sporting Goods" sub="Footwear Sales Associate" />
-        </Cell>
-        <Cell term="Leadership">
-          <Line title="NarrateIQ" sub="Founder" />
-          <Line title="Kappa Alpha Order" sub="Community Service Chair" />
-        </Cell>
-        <Cell term="Languages">
-          <Line title="English, Spanish" sub="Bilingual" />
-        </Cell>
-        <Cell term="Available">
-          <Line title="Summer 2027 internships" sub="Open to relocating" />
-        </Cell>
-      </dl>
-    </Compartment>
+    <div className={className}>
+      <button
+        type="button"
+        aria-labelledby={labelledBy}
+        aria-label="About me: experience and life outside class"
+        aria-haspopup="dialog"
+        onClick={() => openCase("background")}
+        className="group relative flex w-full items-center justify-between gap-6 rounded-[24px] border border-black/[0.08] px-6 py-6 text-left shadow-[0_8px_30px_-16px_rgba(0,0,0,0.18)] transition-shadow hover:shadow-[0_12px_34px_-16px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:px-8"
+      >
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] bg-linear-to-br from-white/80 to-[#e1edfb]/60 shadow-[inset_0_1px_2px_white]" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] border border-white/70 bg-linear-to-br from-white/35 via-transparent to-white/10" />
+        <span className="relative flex items-center gap-5 sm:gap-7">
+          <span className="relative hidden h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-[#e9edf2] sm:block">
+            <Image src="/images/nick-portrait.png" alt="" fill sizes="80px" className="object-cover object-top" />
+          </span>
+          <span>
+          <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-2">JMU ’28 · Marketing &amp; Economics</span>
+          <span id={labelledBy} className="block font-display text-xl font-black uppercase tracking-tight sm:text-2xl">About me</span>
+          <span className="mt-2 block text-sm text-fg-2">Experience, a few interests, and the person behind the projects.</span>
+          </span>
+        </span>
+        <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/50 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none">
+          <ArrowUpRight size={20} aria-hidden />
+        </span>
+      </button>
+    </div>
   );
 }

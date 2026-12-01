@@ -2,10 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { LiveWidget } from "@/components/case-studies/parts";
-import ContactModal from "@/components/ContactModal";
+import { LiveWidget } from "@/lib/LiveWidget";
 import Drawer from "@/components/ui/Drawer";
 import { projectById, type ProjectId } from "@/lib/content";
+const ContactModal = dynamic(() => import("@/components/ContactModal"));
 
 // Case studies and the command menu are code-split: they only download when someone opens one.
 const CASES = {
@@ -15,6 +15,7 @@ const CASES = {
   dis: dynamic(() => import("@/components/case-studies/DisCase")),
   worldcup: dynamic(() => import("@/components/case-studies/WorldCupCase")),
   background: dynamic(() => import("@/components/case-studies/BackgroundCase")),
+  reelforge: dynamic(() => import("@/components/case-studies/ReelForgeCase")),
 } satisfies Record<CaseId, unknown>;
 
 // Each project's live widget, shown at the top of its drawer (the Work cards only show a name and a number).
@@ -24,18 +25,20 @@ const LIVE = {
   scraps: dynamic(() => import("@/components/widgets/ScrapsWidget")),
   dis: dynamic(() => import("@/components/widgets/DisWidget")),
   worldcup: dynamic(() => import("@/components/widgets/WorldCupWidget")),
+  reelforge: null,
 } satisfies Record<ProjectId, unknown>;
 
 /** Every drawer: one per project, plus background (experience, toolkit, availability). */
 export type CaseId = ProjectId | "background";
 
-const caseLabel = (id: CaseId) => (id === "background" ? "Background, experience and toolkit" : `${projectById(id).title} case study`);
+const caseLabel = (id: CaseId) => (id === "background" ? "About Nick: experience and interests" : `${projectById(id).title}: details`);
 
 const CommandPalette = dynamic(() => import("@/components/CommandPalette"));
 
 type ContactReason = "contact" | "resume";
 
 type SiteCtx = {
+  overlayOpen: boolean;
   resumeHref: string | null;
   openContact: (reason?: ContactReason) => void;
   openCase: (id: CaseId) => void;
@@ -51,13 +54,13 @@ export function useSite() {
 }
 
 export default function SiteShell({ resumeHref, children }: { resumeHref: string | null; children: ReactNode }) {
-  const [contact, setContact] = useState<{ open: boolean; reason: ContactReason }>({ open: false, reason: "contact" });
+  const [contact, setContact] = useState<{ open: boolean; reason: ContactReason; loaded: boolean }>({ open: false, reason: "contact", loaded: false });
   // The id outlives `open` so the closing animation still has content to show.
   const [caseState, setCaseState] = useState<{ open: boolean; id: CaseId }>({ open: false, id: "narrateiq" });
   const [palette, setPalette] = useState(false);
   const [paletteLoaded, setPaletteLoaded] = useState(false);
 
-  const openContact = useCallback((reason: ContactReason = "contact") => setContact({ open: true, reason }), []);
+  const openContact = useCallback((reason: ContactReason = "contact") => setContact({ open: true, reason, loaded: true }), []);
   const closeContact = useCallback(() => setContact((c) => ({ ...c, open: false })), []);
   const openCase = useCallback((id: CaseId) => setCaseState({ open: true, id }), []);
   const closeCase = useCallback(() => setCaseState((c) => ({ ...c, open: false })), []);
@@ -94,7 +97,8 @@ export default function SiteShell({ resumeHref, children }: { resumeHref: string
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const value = useMemo(() => ({ resumeHref, openContact, openCase, openPalette }), [resumeHref, openContact, openCase, openPalette]);
+  const overlayOpen = contact.open || caseState.open || palette;
+  const value = useMemo(() => ({ resumeHref, openContact, openCase, openPalette, overlayOpen }), [resumeHref, openContact, openCase, openPalette, overlayOpen]);
   const CaseBody = CASES[caseState.id];
   const Live = caseState.id === "background" ? null : LIVE[caseState.id];
 
@@ -106,7 +110,7 @@ export default function SiteShell({ resumeHref, children }: { resumeHref: string
           <CaseBody />
         </LiveWidget.Provider>
       </Drawer>
-      <ContactModal open={contact.open} reason={contact.reason} onClose={closeContact} resumeHref={resumeHref} />
+      {contact.loaded && <ContactModal open={contact.open} reason={contact.reason} onClose={closeContact} resumeHref={resumeHref} />}
       {paletteLoaded && (
         <CommandPalette
           open={palette}

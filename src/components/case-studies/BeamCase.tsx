@@ -9,7 +9,7 @@ export default function BeamCase() {
   return (
     <CaseBody>
       <CaseHeader
-        eyebrow="Sports & Brand Valuation"
+        eyebrow="Personal project · Sports analytics"
         title="BEAM: Brand Equity Acquisition Model"
         intro="Clubs judge signings on the pitch. BEAM measures the commercial half: did a signing get more people paying attention to the club and filling its seats, and was that worth the fee?"
       />
