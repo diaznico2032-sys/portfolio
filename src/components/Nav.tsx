@@ -12,8 +12,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 const pill =
   "relative inline-flex h-9 items-center rounded-full px-4 text-[13px] font-medium whitespace-nowrap transition-colors duration-300";
 
-// Exactly what the bar carries: the name, these three, and the Resume button. Contact opens the contact card
-// (SiteShell turns any #contact link into that), so it has no section to track.
+// Contact opens the contact card, so it has no section to track.
 const ITEMS: { label: string; href: string; section?: string }[] = [
   { label: "Work", href: "#work", section: "work" },
   { label: "About", href: "#about", section: "about" },
@@ -346,6 +345,10 @@ export default function Nav({ hideOver }: { hideOver?: string } = {}) {
                   }}
                   data-nav-index={i + 1}
                   href={it.href}
+                  onClick={it.href === "#contact" ? (event) => {
+                    event.preventDefault();
+                    openContact();
+                  } : undefined}
                   aria-current={isOn ? "true" : undefined}
                   aria-haspopup={it.section ? undefined : "dialog"}
                   className={cn(

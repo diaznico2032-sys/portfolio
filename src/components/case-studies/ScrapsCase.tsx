@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { PillLink } from "@/components/ui/Pill";
 import { Bullets, CaseBody, CaseHeader, LinkRow, Section, Stats, Table } from "./parts";
 
@@ -149,11 +149,8 @@ export default function ScrapsCase() {
       </Section>
 
       <LinkRow>
-        <PillLink href="/scraps" variant="primary">
-          Read the full write-up <ArrowRight size={15} aria-hidden />
-        </PillLink>
-        <PillLink href="/scraps/Scraps-Case-Study-Nick-Diaz.pdf" external>
-          <FileText size={15} aria-hidden /> PDF
+        <PillLink href="/scraps/Scraps-Case-Study-Nick-Diaz.pdf" variant="primary" download>
+          <FileText size={15} aria-hidden /> Read the full case study
         </PillLink>
       </LinkRow>
     </CaseBody>

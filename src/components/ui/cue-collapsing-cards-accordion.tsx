@@ -137,15 +137,15 @@ const CSS = `
   cursor: pointer;
   transform: translateX(calc(var(--cc-i) * (var(--cc-c) + var(--cc-gap)) + var(--cc-after) * (var(--cc-open) - var(--cc-c))));
   clip-path: inset(0 calc(100% - var(--cc-c)) 0 0 round 18px);
-  transition: transform 0.65s cubic-bezier(0.2, 1, 0.3, 1), clip-path 0.65s cubic-bezier(0.2, 1, 0.3, 1);
-  animation: cc-arrive 850ms cubic-bezier(.22,1,.36,1) calc(var(--work-delay, 0s) + var(--cc-i) * 65ms) both;
+  /* Keep the six clipped surfaces ready for compositing during rapid switching. */
+  will-change: transform, clip-path;
+  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), clip-path 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+  animation: cc-arrive 520ms cubic-bezier(.22,1,.36,1) calc(var(--work-delay, 0s) + var(--cc-i) * 45ms) both;
 }
 @keyframes cc-arrive {
-  0% { visibility: hidden; opacity: 0; translate: 0 42px; scale: .96; }
-  65% { visibility: visible; opacity: 1; translate: 0 -4px; scale: 1.006; }
-  100% { visibility: visible; opacity: 1; translate: 0 0; scale: 1; }
+  from { visibility: hidden; opacity: 0; translate: 0 24px; }
+  to { visibility: visible; opacity: 1; translate: 0 0; }
 }
-:root:has(.after-intro:target) .cc-card { animation: none; }
 .cc-card[data-active] {
   clip-path: inset(0 0 0 0 round 18px);
   cursor: default;
@@ -162,9 +162,10 @@ const CSS = `
   translate: -50% -50%;
   opacity: 0.5;
   transform: scale(1.04);
+  will-change: transform, opacity;
   transition:
-    transform 0.9s cubic-bezier(0.2, 1, 0.3, 1),
-    opacity 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+    transform 0.4s cubic-bezier(0.2, 1, 0.3, 1),
+    opacity 0.3s cubic-bezier(0.2, 1, 0.3, 1);
 }
 .cc-card[data-active] .cc-art {
   opacity: 1;
@@ -178,7 +179,7 @@ const CSS = `
   background: var(--cc-color);
   mix-blend-mode: color;
   pointer-events: none;
-  transition: opacity 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+  transition: opacity 0.3s cubic-bezier(0.2, 1, 0.3, 1);
 }
 .cc-card[data-active] .cc-tone {
   opacity: 0;
@@ -232,7 +233,7 @@ const CSS = `
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 .cc-card[data-active] .cc-v-title {
   opacity: 0;
@@ -265,8 +266,8 @@ const CSS = `
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 0.35s ease 0.15s,
-    transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.15s;
+    opacity 0.22s ease 0.06s,
+    transform 0.32s cubic-bezier(0.2, 1, 0.3, 1) 0.06s;
 }
 .cc-card:not([data-active]) .cc-reveal {
   transition-delay: 0s;
@@ -290,7 +291,8 @@ const CSS = `
     width: auto;
     transform: none;
     clip-path: none;
-    transition: flex-basis 0.55s cubic-bezier(0.2, 1, 0.3, 1);
+    will-change: auto;
+    transition: flex-basis 0.36s cubic-bezier(0.2, 1, 0.3, 1);
     --cc-c: 72px;
     --cc-open: 100%;
     --cc-open-h: 470px;
@@ -323,7 +325,8 @@ const CSS = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cc-card { animation: none; }
+  .cc-card { animation: none; will-change: auto; }
+  .cc-art { will-change: auto; }
   .cc-card,
   .cc-art,
   .cc-tone,

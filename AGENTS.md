@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Quick session handoff
+
+When Nick says `/handoff`, create a fresh chat in this saved project using the same local checkout. Carry over a concise summary of the current state, decisions, constraints, checks, and next action; do not fork the full conversation or create a worktree. Keep the confirmation brief. Do not commit, push, or deploy as part of a handoff.

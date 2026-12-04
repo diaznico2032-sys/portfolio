@@ -91,7 +91,7 @@ export const projects: ProjectMeta[] = [
       { to: 353, prefix: "$", suffix: "K", label: "Modeled Year-3 marketing profit" },
       { to: 325, prefix: "$", suffix: "K", label: "Funding the plan needs, down from $1.4M" },
     ],
-    live: { href: "/scraps", label: "Full write-up", external: false },
+    live: { href: "/scraps/Scraps-Case-Study-Nick-Diaz.pdf", label: "Read the full case study", external: true },
   },
   {
     id: "dis",
