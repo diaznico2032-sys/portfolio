@@ -32,14 +32,17 @@ export default function WorkCards({ art, className }: { art: Record<ProjectId, R
         </p>
         <div className="@min-[1100px]:max-w-[46%]">
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em]">{c.type}</p>
-          <h3 className="mt-2.5 font-display text-[clamp(36px,3.8cqw,56px)] font-black uppercase leading-[0.8] tracking-[0.02em]">{c.title}</h3>
-          <p className="mt-3 max-w-[44ch] text-[14px] font-medium leading-snug">{c.line}</p>
+          <h3 className="mt-2.5 font-display text-[clamp(36px,3.8cqw,56px)] font-black uppercase leading-[0.92] tracking-[-0.015em]">{c.title}</h3>
+          <p className="mt-3 max-w-[42ch] text-[15px] font-medium leading-[1.45]">{c.line}</p>
           <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-4">
             {c.stat && <p className="flex min-w-0 items-baseline gap-2.5">
               <span className="whitespace-nowrap font-display text-[30px] font-black leading-none" style={c.accent ? { color: c.accent } : undefined}>
                 <span className="sr-only">{FORMATS[c.id]!(c.stat.to)}</span>
-                <span aria-hidden>
-                  <RollingNumber value={open ? c.stat.to : 0} format={FORMATS[c.id]!} />
+                <span aria-hidden className="relative inline-block">
+                  <span className="invisible">{FORMATS[c.id]!(c.stat.to)}</span>
+                  <span className="absolute inset-0 [contain:strict]">
+                    <RollingNumber value={open ? c.stat.to : 0} format={FORMATS[c.id]!} delay={open ? 580 : 240} animate={open} />
+                  </span>
                 </span>
               </span>
               <span className="text-[13px] font-medium leading-snug">{c.stat.label}</span>

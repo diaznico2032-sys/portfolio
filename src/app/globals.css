@@ -94,6 +94,26 @@
   .glass-viewer :is(button, a):active { scale: 1; }
 }
 
+.hero-scene { position: relative; isolation: isolate; }
+.hero-light {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -70px;
+  left: -100px;
+  width: min(900px, 110vw);
+  height: 440px;
+  background: radial-gradient(ellipse at 40% 45%, rgb(184 215 255 / .22), rgb(210 225 255 / .1) 40%, transparent 70%);
+  animation: daylight-drift 18s ease-in-out infinite alternate;
+}
+@keyframes daylight-drift {
+  from { transform: translate3d(-16px, -8px, 0) scale(.98); opacity: .65; }
+  to { transform: translate3d(28px, 10px, 0) scale(1.04); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-light { animation: none; }
+}
+
 /* Keep the first view focused on the typed introduction. Hidden items cannot receive focus.
    The glass About card uses visibility/translate only; ancestor opacity would break its refraction. */
 .after-intro {
@@ -103,6 +123,9 @@
   animation: intro-nav-visible 0s step-end var(--work-delay, 0s) both;
 }
 .work-heading-entrance { animation: after-intro-enter 650ms cubic-bezier(.16,1,.3,1) var(--work-delay, 0s) both; }
+/* Finished intro motion becomes ordinary, visible content instead of retained animation layers. */
+.type-ch[data-typed] { animation: none; visibility: visible; }
+:root:has([data-intro-sequence]) :is(.after-intro, .work-heading-entrance, .cc-card, .nav-in)[data-arrived] { animation: none; }
 @keyframes after-intro-enter {
   0% { visibility: hidden; transform: translateY(28px); }
   75% { visibility: visible; transform: translateY(-2px); }

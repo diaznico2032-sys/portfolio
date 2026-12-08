@@ -73,7 +73,8 @@ export default function Hero() {
   });
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="site-wrap pt-[92px] sm:pt-[100px]">
+    <section id="top" aria-labelledby="hero-title" className="hero-scene site-wrap pt-[92px] sm:pt-[100px]">
+      <span aria-hidden className="hero-light" />
       <h1 id="hero-title" className="font-display text-[clamp(52px,7.2vw,104px)] font-black leading-[0.95] tracking-[-0.015em] text-fg">
         <span className="sr-only">{headText}</span>
         <span aria-hidden>{head.letters.map((l, j) => letter(l, j, nameAt >= 0 && j >= nameAt ? " text-accent" : ""))}</span>

@@ -8,8 +8,8 @@
  *
  * Adapted for this site:
  *  - The cards come from props (wordmark, colour, art, content) instead of the five demo images.
- *  - Desktop cards keep their final width: transforms position them and clipping reveals the open panel.
- *    This avoids resizing the row and laying out its children on every animation frame.
+ *  - Desktop card shells resize independently; their contents keep a fixed width.
+ *    Native rounded overflow avoids animated cutout masks and repeated text layout.
  *  - Styles are scoped to .cc-*: no page-level rules and no font import (the site's Inter and Plex are used).
  *  - Keyboard and screen readers: each card's header is a button (focus or click opens it), and a closed card's
  *    content is inert, so Tab never lands on something you can't see.
@@ -17,8 +17,9 @@
  * ────────────────────────────────────────────
  */
 
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export type CollapsingCard = {
   id: string;
@@ -50,12 +51,92 @@ export default function CollapsingCards({
 }) {
   const [activeIdx, setActiveIdx] = useState(defaultIndex);
   const uid = useId();
+  const rowRef = useRef<HTMLUListElement>(null);
+  const shellRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const weights = useRef<number[]>(cards.map((_, i) => i === defaultIndex ? 1 : 0));
+  const velocities = useRef(cards.map(() => 0));
+  const reduce = useReducedMotion();
+  const [geometry, setGeometry] = useState<{ closed: number; open: number; desktop: boolean } | null>(null);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const media = window.matchMedia("(min-width: 768px)");
+    const measure = () => {
+      const width = row.getBoundingClientRect().width;
+      const closed = Math.min(120, Math.max(60, width * 0.08));
+      const open = width - (cards.length - 1) * (closed + 12);
+      setGeometry(previous => previous?.closed === closed && previous.open === open && previous.desktop === media.matches
+        ? previous : { closed, open, desktop: media.matches });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    media.addEventListener("change", measure);
+    return () => { observer.disconnect(); media.removeEventListener("change", measure); };
+  }, [cards.length]);
+
+  useLayoutEffect(() => {
+    if (!geometry) return;
+    const targets = Array.from({ length: cards.length }, (_, i) => i === activeIdx ? 1 : 0);
+    if (weights.current.length !== cards.length) {
+      weights.current = [...targets];
+      velocities.current = Array<number>(cards.length).fill(0);
+    }
+    if (!geometry.desktop) {
+      weights.current = [...targets];
+      velocities.current.fill(0);
+      shellRefs.current.forEach(el => { if (el) { el.style.width = ""; el.style.transform = ""; } });
+      return;
+    }
+    const draw = () => {
+      let left = 0;
+      shellRefs.current.forEach((el, i) => {
+        const width = geometry.closed + (geometry.open - geometry.closed) * weights.current[i];
+        if (el) {
+          el.style.width = `${width}px`;
+          el.style.transform = `translate3d(${left}px,0,0)`;
+        }
+        left += width + 12;
+      });
+    };
+    const snap = () => { weights.current = [...targets]; velocities.current.fill(0); draw(); };
+    if (reduce) { snap(); return; }
+    draw();
+    let frame = 0;
+    let previous = performance.now();
+    const step = (now: number) => {
+      if (document.hidden) { snap(); return; }
+      const dt = Math.min((now - previous) / 1000, 0.05);
+      previous = now;
+      const omega = 18;
+      const decay = Math.exp(-omega * dt);
+      // One critically damped solver; retargeting preserves each panel's velocity.
+      weights.current = weights.current.map((weight, i) => {
+        const offset = weight - targets[i];
+        const c = velocities.current[i] + omega * offset;
+        const next = targets[i] + (offset + c * dt) * decay;
+        velocities.current[i] = (velocities.current[i] - omega * c * dt) * decay;
+        if (next < 0 || next > 1) velocities.current[i] = 0;
+        return Math.min(1, Math.max(0, next));
+      });
+      const total = weights.current.reduce((sum, value) => sum + value, 0);
+      if (total > 0) weights.current = weights.current.map(value => value / total);
+      // Positions derive from widths in this same frame, so gaps cannot drift.
+      draw();
+      const settled = weights.current.every((value, i) => Math.abs(value - targets[i]) < 0.0001 && Math.abs(velocities.current[i]) < 0.003);
+      if (settled) snap();
+      else frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [activeIdx, geometry, reduce, cards.length]);
 
   return (
     <>
       <style>{CSS}</style>
       {/* data-surface: the glass nav switches to white text while it is over the cards */}
       <ul
+        ref={rowRef}
         aria-label={label}
         data-surface="dark"
         className={cn("cc-cards", className)}
@@ -66,12 +147,18 @@ export default function CollapsingCards({
           const panel = `${uid}-${c.id}`;
           return (
             <li
+              ref={el => { shellRefs.current[i] = el; }}
               key={c.id}
               className="cc-card"
               data-active={open || undefined}
+              data-spring={geometry?.desktop || undefined}
               style={{ "--cc-color": c.color, "--cc-i": i, "--cc-after": i > activeIdx ? 1 : 0 } as CSSProperties}
-              onMouseEnter={() => setActiveIdx(i)}
+              onPointerMove={(event) => {
+                // Moving panels must not select themselves beneath a stationary pointer.
+                if (event.pointerType === "mouse") setActiveIdx(i);
+              }}
             >
+              <div className="cc-panel">
               {c.art && (
                 <div aria-hidden className="cc-art">
                   {c.art}
@@ -94,6 +181,7 @@ export default function CollapsingCards({
               <div id={panel} className="cc-content" inert={!open}>
                 <div className="cc-reveal">{c.content(open)}</div>
               </div>
+              </div>
             </li>
           );
         })}
@@ -106,12 +194,12 @@ const CSS = `
 .cc-cards {
   position: relative;
   overflow: clip;
-  --cc-gap: 10px;
+  --cc-gap: 12px;
+  --cc-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --cc-h: clamp(540px, 80svh, 700px);
   display: flex;
   gap: var(--cc-gap);
   height: var(--cc-h);
-  margin: 0;
   padding: 0;
   list-style: none;
   container-type: inline-size;
@@ -125,29 +213,37 @@ const CSS = `
   --cc-art-h: var(--cc-h);
   position: absolute;
   inset: 0 auto 0 0;
-  width: var(--cc-open);
+  width: var(--cc-c);
   flex: 0 0 var(--cc-c);
   min-width: 0;
-  border-radius: 18px;
+  /* Each card owns its rounded edge, including throughout staggered entrances. */
   overflow: hidden;
-  isolation: isolate;
+  border-radius: 24px;
   contain: layout paint;
-  background: var(--cc-color);
+  isolation: isolate;
   color: #fff;
   cursor: pointer;
   transform: translateX(calc(var(--cc-i) * (var(--cc-c) + var(--cc-gap)) + var(--cc-after) * (var(--cc-open) - var(--cc-c))));
-  clip-path: inset(0 calc(100% - var(--cc-c)) 0 0 round 18px);
-  /* Keep the six clipped surfaces ready for compositing during rapid switching. */
-  will-change: transform, clip-path;
-  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), clip-path 0.4s cubic-bezier(0.2, 1, 0.3, 1);
-  animation: cc-arrive 520ms cubic-bezier(.22,1,.36,1) calc(var(--work-delay, 0s) + var(--cc-i) * 45ms) both;
+  will-change: transform;
+  transition: transform 0.56s var(--cc-ease), width 0.56s var(--cc-ease);
+  animation: cc-arrive 720ms var(--cc-ease) calc(var(--work-delay, 0s) + var(--cc-i) * 55ms) both;
 }
+.cc-panel {
+  position: absolute;
+  inset: 0;
+  width: var(--cc-open);
+  /* Reuse the content surface while the outer shell reveals it. */
+  transform: translateZ(0);
+  contain: layout paint;
+  background: var(--cc-color);
+}
+.cc-card[data-spring] { transition: none; }
 @keyframes cc-arrive {
-  from { visibility: hidden; opacity: 0; translate: 0 24px; }
+  from { visibility: hidden; opacity: 0; translate: 0 30px; }
   to { visibility: visible; opacity: 1; translate: 0 0; }
 }
 .cc-card[data-active] {
-  clip-path: inset(0 0 0 0 round 18px);
+  width: var(--cc-open);
   cursor: default;
 }
 
@@ -161,15 +257,12 @@ const CSS = `
   height: var(--cc-open-h);
   translate: -50% -50%;
   opacity: 0.5;
-  transform: scale(1.04);
-  will-change: transform, opacity;
-  transition:
-    transform 0.4s cubic-bezier(0.2, 1, 0.3, 1),
-    opacity 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+  transform: translateY(5px);
+  transition: opacity 0.4s ease-out, transform 0.8s var(--cc-ease);
 }
 .cc-card[data-active] .cc-art {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(-3px);
 }
 
 /* Closed, the art takes the card's colour (its light and shade kept); open, it shows in its own colours */
@@ -177,7 +270,7 @@ const CSS = `
   position: absolute;
   inset: 0;
   background: var(--cc-color);
-  mix-blend-mode: color;
+  opacity: 0.35;
   pointer-events: none;
   transition: opacity 0.3s cubic-bezier(0.2, 1, 0.3, 1);
 }
@@ -281,6 +374,7 @@ const CSS = `
 @media (max-width: 767px) {
   .cc-cards {
     --cc-gap: 8px;
+    border-radius: 0;
     flex-direction: column;
     height: auto;
     container-type: normal;
@@ -297,8 +391,9 @@ const CSS = `
     --cc-open: 100%;
     --cc-open-h: 470px;
     --cc-art-h: var(--cc-open-h);
-    border-radius: 16px;
   }
+  .cc-card { border-radius: 20px; }
+  .cc-card[data-active] { width: auto; }
   .cc-card[data-active] {
     flex-basis: var(--cc-open-h);
   }

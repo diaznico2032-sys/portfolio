@@ -13,18 +13,27 @@ export default function RollingNumber({
   value,
   format,
   className,
+  delay = 0,
+  animate = true,
 }: {
   value: number;
   format: (v: number) => string;
   className?: string;
+  delay?: number;
+  animate?: boolean;
 }) {
   const reduce = useReducedMotion();
   const mv = useSpring(value, springValue);
 
   useEffect(() => {
-    if (reduce) mv.jump(value);
-    else mv.set(value);
-  }, [value, reduce, mv]);
+    const update = () => {
+      if (reduce || !animate) mv.jump(value);
+      else mv.set(value);
+    };
+    if (reduce || delay === 0) { update(); return; }
+    const timer = window.setTimeout(update, delay);
+    return () => window.clearTimeout(timer);
+  }, [value, reduce, mv, delay, animate]);
 
   const text = useTransform(mv, format);
   return <motion.span className={cn("tabular-nums", className)}>{text}</motion.span>;

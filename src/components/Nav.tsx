@@ -45,6 +45,12 @@ export default function Nav({ hideOver }: { hideOver?: string } = {}) {
   const surfaces = useRef<HTMLElement[]>([]);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const raf = useRef(0);
+  const geometry = useRef<{
+    nav: DOMRect;
+    surfaces: { left: number; right: number; top: number; bottom: number }[];
+    sections: { id: string; top: number; bottom: number }[];
+    heroBottom?: number;
+  } | null>(null);
 
   const [active, setActive] = useState("");
   const [tone, setTone] = useState<"light" | "dark">("light");
@@ -159,12 +165,29 @@ export default function Nav({ hideOver }: { hideOver?: string } = {}) {
     raf.current = 0;
     const nav = navRef.current;
     if (!nav) return;
-    const n = nav.getBoundingClientRect();
+    const y = window.scrollY;
+    // Read geometry only when layout changes, not after every animated DOM write.
+    if (!geometry.current) {
+      const rect = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, top: r.top + y, bottom: r.bottom + y };
+      };
+      const hero = hideOver ? document.getElementById(hideOver) : null;
+      geometry.current = {
+        nav: nav.getBoundingClientRect(),
+        surfaces: surfaces.current.map(rect),
+        sections: ITEMS.flatMap(it => {
+          const el = it.section ? document.getElementById(it.section) : null;
+          return el ? [{ id: it.section!, ...rect(el) }] : [];
+        }),
+        heroBottom: hero ? rect(hero).bottom : undefined,
+      };
+    }
+    const { nav: n, surfaces: darkSurfaces, sections, heroBottom } = geometry.current;
     let c = 0;
-    for (const el of surfaces.current) {
-      const r = el.getBoundingClientRect();
+    for (const r of darkSurfaces) {
       const ix = Math.max(0, Math.min(n.right, r.right) - Math.max(n.left, r.left));
-      const iy = Math.max(0, Math.min(n.bottom, r.bottom) - Math.max(n.top, r.top));
+      const iy = Math.max(0, Math.min(n.bottom, r.bottom - y) - Math.max(n.top, r.top - y));
       c = Math.max(c, (ix * iy) / (n.width * n.height));
     }
     // Tint follows the text tone, not raw coverage: a half-covered bar must still give its text full contrast.
@@ -172,19 +195,14 @@ export default function Nav({ hideOver }: { hideOver?: string } = {}) {
     cover.set(isDark ? 1 : 0);
     setTone(isDark ? "dark" : "light");
 
-    const line = window.innerHeight * 0.45;
-    const ids = ITEMS.filter((it) => {
-      if (!it.section) return false;
-      const r = document.getElementById(it.section)?.getBoundingClientRect();
-      return !!r && r.top <= line && r.bottom > line;
-    }).map((it) => it.section as string);
+    const line = y + window.innerHeight * 0.45;
+    const ids = sections.filter(r => r.top <= line && r.bottom > line).map(r => r.id);
     // About sits inside the Work area on the page, so when both cross the line, About wins.
     setActive(ids.includes("about") ? "about" : ids.join(","));
 
     // Stay out of the way until the hero (and its own navbar) has nearly scrolled off.
     if (hideOver) {
-      const hero = document.getElementById(hideOver)?.getBoundingClientRect();
-      setTucked(!!hero && hero.bottom > 120);
+      setTucked(heroBottom !== undefined && heroBottom - y > 120);
     }
   }, [cover, hideOver]);
 
@@ -195,14 +213,23 @@ export default function Nav({ hideOver }: { hideOver?: string } = {}) {
   useMotionValueEvent(scrollY, "change", schedule);
 
   useEffect(() => {
-    schedule();
-    window.addEventListener("resize", schedule);
+    const refresh = () => { geometry.current = null; schedule(); };
+    const entered = (event: AnimationEvent) => {
+      if (["nav-in", "after-intro-enter"].includes(event.animationName)) refresh();
+    };
+    const observer = new ResizeObserver(refresh);
+    observer.observe(document.body);
+    refresh();
+    window.addEventListener("resize", refresh);
+    document.addEventListener("animationend", entered);
     return () => {
-      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      window.removeEventListener("resize", refresh);
+      document.removeEventListener("animationend", entered);
       cancelAnimationFrame(raf.current);
       raf.current = 0;
     };
-  }, [schedule]);
+  }, [schedule, tucked]);
 
   // All five controls share the nav's coordinate space, including the name and Resume.
   useEffect(() => {
