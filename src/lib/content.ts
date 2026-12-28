@@ -28,7 +28,7 @@ export const hero = {
   sub: "I'm a Marketing and Economics student at James Madison University. I'm currently looking for internships in brand management, marketing analytics, or commercial strategy for summer 2027.",
 };
 
-export type ProjectId = "narrateiq" | "beam" | "scraps" | "dis" | "worldcup" | "reelforge";
+export type ProjectId = "narrateiq" | "beam" | "scraps" | "dis" | "worldcup" | "reelforge" | "onrunning";
 
 /** A number that rolls up when its tile scrolls into view. */
 export type Stat = { to: number; decimals?: number; prefix?: string; suffix?: string; label: string };
@@ -43,7 +43,18 @@ export type ProjectMeta = {
   live?: { href: string; label: string; external: boolean };
 };
 
+export const onRunning = {
+  id: "onrunning",
+  nav: "On Running",
+  eyebrow: "Brand Strategy · Retail Audit · 2026",
+  title: "On Running — Would you actually run in them?",
+  summary: "A 6-slide brand audit examining how On converts casual style buyers into everyday training runners.",
+  stats: [],
+  live: { href: "/case-studies/On-Running-Brand-Audit-Nicolas-Diaz-Bedregal.pdf", label: "Open / Download PDF", external: true },
+} satisfies ProjectMeta;
+
 export const projects: ProjectMeta[] = [
+  onRunning,
   {
     id: "reelforge",
     nav: "ReelForge",
@@ -168,6 +179,14 @@ export const workCards: WorkCard[] = [
     color: "#245430",
     accent: "#E3A33B",
     stat: { to: 1.41, decimals: 2, prefix: "$", suffix: "M", label: "modeled Year-3 revenue" },
+  },
+  {
+    id: onRunning.id,
+    title: onRunning.nav,
+    type: onRunning.eyebrow,
+    line: onRunning.summary,
+    caption: "Brand audit",
+    color: "#10151C",
   },
   {
     id: "dis",

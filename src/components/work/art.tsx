@@ -41,6 +41,10 @@ function Sheet({ src, width, height, position = "top", className }: { src: strin
 
 export function workArt(): Record<ProjectId, ReactNode> {
   return {
+    onrunning: (
+      <Image src="/case-studies/on-running-cover.webp" alt="" width={960} height={540} unoptimized
+        className="absolute left-1/2 top-14 max-h-[34%] w-[84%] -translate-x-1/2 rounded-xl object-contain @min-[1100px]:left-auto @min-[1100px]:right-[4%] @min-[1100px]:top-1/2 @min-[1100px]:max-h-none @min-[1100px]:w-[45%] @min-[1100px]:translate-x-0 @min-[1100px]:-translate-y-1/2" />
+    ),
     reelforge: (
       <div className="absolute left-1/2 top-16 grid h-24 w-16 -translate-x-1/2 place-items-center rounded-xl border-2 border-white/40 @min-[1100px]:left-auto @min-[1100px]:right-[14%] @min-[1100px]:top-1/4 @min-[1100px]:h-48 @min-[1100px]:w-28 @min-[1100px]:translate-x-0">
         <svg viewBox="0 0 32 32" className="size-10 text-white/70" fill="currentColor"><path d="M11 6 27 16 11 26Z" /></svg>

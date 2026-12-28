@@ -25,6 +25,7 @@ export type CollapsingCard = {
   id: string;
   /** The vertical label on a closed card. */
   wordmark: string;
+  onOpen?: () => void;
   /** The card's background. */
   color: string;
   /** Decorative art behind the content, laid out at the open card's size; closed cards show its middle. */
@@ -158,7 +159,11 @@ export default function CollapsingCards({
                 if (event.pointerType === "mouse") setActiveIdx(i);
               }}
             >
-              <div className="cc-panel">
+              <div
+                className="cc-panel"
+                style={c.onOpen ? { cursor: "pointer" } : undefined}
+                onClick={c.onOpen}
+              >
               {c.art && (
                 <div aria-hidden className="cc-art">
                   {c.art}
@@ -171,7 +176,9 @@ export default function CollapsingCards({
                 aria-expanded={open}
                 aria-controls={panel}
                 onClick={() => setActiveIdx(i)}
-                onFocus={() => setActiveIdx(i)}
+                onFocus={event => {
+                  if (!c.onOpen || event.currentTarget.matches(":focus-visible")) setActiveIdx(i);
+                }}
               >
                 <span className="cc-idx">
                   {pad(i + 1)} / {pad(cards.length)}

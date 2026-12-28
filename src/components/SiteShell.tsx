@@ -9,6 +9,7 @@ const ContactModal = dynamic(() => import("@/components/ContactModal"));
 
 // Case studies and the command menu are code-split: they only download when someone opens one.
 const CASES = {
+  onrunning: dynamic(() => import("@/components/case-studies/OnRunningCase")),
   narrateiq: dynamic(() => import("@/components/case-studies/NarrateIqCase")),
   beam: dynamic(() => import("@/components/case-studies/BeamCase")),
   scraps: dynamic(() => import("@/components/case-studies/ScrapsCase")),
@@ -20,6 +21,7 @@ const CASES = {
 
 // Each project's live widget, shown at the top of its drawer (the Work cards only show a name and a number).
 const LIVE = {
+  onrunning: null,
   narrateiq: dynamic(() => import("@/components/widgets/NarrateIqWidget")),
   beam: dynamic(() => import("@/components/widgets/BeamWidget")),
   scraps: dynamic(() => import("@/components/widgets/ScrapsWidget")),

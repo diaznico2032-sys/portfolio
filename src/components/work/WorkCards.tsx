@@ -22,6 +22,7 @@ export default function WorkCards({ art, className }: { art: Record<ProjectId, R
   const cards: CollapsingCard[] = workCards.map((c) => ({
     id: c.id,
     wordmark: c.title,
+    onOpen: c.id === "onrunning" ? () => openCase(c.id) : undefined,
     color: c.color,
     art: art[c.id],
     content: (open) => (
@@ -49,10 +50,10 @@ export default function WorkCards({ art, className }: { art: Record<ProjectId, R
             </p>}
             <button
               type="button"
-              onClick={() => openCase(c.id)}
+              onClick={c.id === "onrunning" ? undefined : () => openCase(c.id)}
               className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-[13.5px] font-semibold text-[var(--cc-color)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-white/90 active:scale-[0.97] focus-visible:outline-white"
             >
-              {c.id === "reelforge" ? "About the project" : "Try it · Details"} <ArrowUpRight size={15} strokeWidth={2.4} aria-hidden />
+              {c.id === "onrunning" ? "View audit" : c.id === "reelforge" ? "About the project" : "Try it · Details"} <ArrowUpRight size={15} strokeWidth={2.4} aria-hidden />
             </button>
           </div>
         </div>
