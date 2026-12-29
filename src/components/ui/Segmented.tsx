@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn, spring } from "@/lib/utils";
-import { useGlassReducedMotion } from "@/components/ui/GlassFrame";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export type SegmentOption<T extends string> = { value: T; label: ReactNode; ariaLabel?: string };
 
@@ -32,7 +32,7 @@ export default function Segmented<T extends string>({
   className?: string;
 }) {
   const layoutId = useId();
-  const reduce = useGlassReducedMotion();
+  const reduce = useReducedMotion();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const idx = options.findIndex((o) => o.value === value);
   const [preview, setPreview] = useState<T | null>(null);

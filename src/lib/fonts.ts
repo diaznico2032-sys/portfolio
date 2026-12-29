@@ -1,14 +1,17 @@
-import { Figtree, IBM_Plex_Mono, Inter } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 /*
- * One type system for the hero and the rest of the site, self-hosted at build time and applied on <html>:
- *   display  Inter 900, for the giant name, section labels and card titles
- *   sans     Figtree (one variable file, 300-900), for everything you read
- *   mono     IBM Plex Mono, for data labels and code
- * The variable names (--font-ea-*) date from the old editorial hero; globals.css maps the site's tokens to them.
+ * One family for everything you read (Switzer, a variable neo-grotesk from Fontshare, free for commercial use),
+ * plus JetBrains Mono for numbers, labels and code. Both self-hosted at build time.
  */
-export const display = Inter({ weight: "900", subsets: ["latin"], display: "swap", variable: "--font-ea-inter" });
-export const sans = Figtree({ weight: "variable", subsets: ["latin"], display: "swap", variable: "--font-ea-figtree" });
-export const mono = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-ea-plex" });
+export const switzer = localFont({
+  src: "../fonts/Switzer-Variable.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-switzer",
+});
 
-export const fontVariables = `${display.variable} ${sans.variable} ${mono.variable}`;
+export const mono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-jbmono" });
+
+export const fontVariables = `${switzer.variable} ${mono.variable}`;

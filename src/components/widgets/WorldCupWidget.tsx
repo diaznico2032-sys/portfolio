@@ -35,7 +35,7 @@ type Match = {
   /** Scoreline probabilities in basis points: rows = home goals 0-6, cols = away goals 0-6 */
   m: number[];
 };
-type Summary = { matches: number; brier_blend: number; brier_poisson: number; brier_naive: number; favourite_hits: number };
+type Summary = { matches: number; brier_blend: number; brier_poisson: number; brier_naive: number; favorite_hits: number };
 type Data = { summary: Summary; matches: Match[] };
 
 const TABS: { value: Tab; label: string; stages: Stage[] }[] = [

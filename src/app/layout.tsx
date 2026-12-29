@@ -1,28 +1,26 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import Providers from "@/components/Providers";
 import { fontVariables } from "@/lib/fonts";
 import { site } from "@/lib/content";
 import { SITE_URL } from "@/lib/siteUrl";
 import "./globals.css";
 
+const description =
+  "Nicolas Diaz, Marketing and Economics at James Madison University ('28). Brand and go-to-market strategy, backed by models and tools he builds himself. Open to summer 2027 internships.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  title: { default: "Nicolas Diaz | Marketing & Economics, JMU", template: "%s | Nicolas Diaz" },
+  description,
   alternates: { canonical: "/" },
-  title: "Nick Diaz | Marketing & Economics, JMU",
-  description:
-    "Nick Diaz (Nicolas Diaz-Bedregal), JMU '28 Marketing & Economics. Reporting software, statistical models and go-to-market plans. Open to Summer 2027 internships.",
-  openGraph: {
-    title: "Nick Diaz | Marketing & Economics, JMU",
-    description:
-      "NarrateIQ (my pre-launch startup), BEAM (4,965 graded soccer signings), a World Cup forecaster, the Scraps go-to-market plan, and a $DIS regression.",
-    type: "website",
-  },
+  openGraph: { title: "Nicolas Diaz | Marketing & Economics, JMU", description, type: "website", siteName: "Nicolas Diaz" },
+  // Paste the token from Google Search Console here (Settings → Ownership verification → HTML tag).
+  verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } : undefined,
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbfbfd",
+  themeColor: "#eef0f3",
   colorScheme: "light",
 };
 
@@ -30,42 +28,22 @@ export const viewport: Viewport = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: site.legalName,
-  alternateName: site.name,
+  name: site.name,
+  alternateName: [site.legalName, "Nick Diaz"],
   url: SITE_URL,
   jobTitle: "Founder, NarrateIQ",
   alumniOf: { "@type": "CollegeOrUniversity", name: "James Madison University" },
   knowsLanguage: ["English", "Spanish"],
-  sameAs: [site.linkedinHref, site.githubHref, site.narrateHref].filter(Boolean),
+  sameAs: [site.linkedinHref, site.githubHref, site.narrateHref],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={fontVariables}>
       <body className="min-h-screen antialiased">
-        <Script id="reset-scroll-on-refresh" strategy="beforeInteractive">{`
-          (() => {
-            const navigation = performance.getEntriesByType("navigation")[0];
-            if (!navigation || navigation.type !== "reload") return;
-            const previous = history.scrollRestoration;
-            history.scrollRestoration = "manual";
-            if (location.hash) {
-              const state = history.state;
-              const path = location.pathname + location.search;
-              location.replace(path + "#");
-              history.replaceState(state, "", path);
-            }
-            const top = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-            top();
-            window.addEventListener("pageshow", () => {
-              top();
-              requestAnimationFrame(() => {
-                top();
-                history.scrollRestoration = previous;
-              });
-            }, { once: true });
-          })();
-        `}</Script>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Providers>{children}</Providers>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {/* Only on Vercel: the script is served by their edge, so it would 404 on any other host. */}
