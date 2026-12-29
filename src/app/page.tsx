@@ -27,7 +27,7 @@ export default function Home() {
                 <h1 id="name" className="text-[clamp(52px,8.4vw,116px)] font-semibold leading-[0.9] tracking-[-0.05em]">
                   {site.name}
                 </h1>
-                <p className="mt-6 max-w-[30ch] text-balance text-[22px] leading-[1.3] tracking-[-0.015em] text-fg-2 sm:text-[26px]">{hero.intro}</p>
+                <p className="mt-6 max-w-[54ch] text-pretty text-[18px] leading-[1.55] text-fg-2 sm:text-[20px]">{hero.intro}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {resumeHref && (
                     <a
