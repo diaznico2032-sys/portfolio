@@ -24,13 +24,6 @@ const DECISIONS: [string, string, string][] = [
   ["Fulfillment", "Own warehouse, 6–12 staff", "3PL warehouse, team of 2"],
 ];
 
-const PALETTE = [
-  { name: "Forest", hex: "#245430", use: "Text" },
-  { name: "Moss", hex: "#3C6C48", use: "Subheads and icons" },
-  { name: "Linen", hex: "#F5F3EC", use: "Surface" },
-  { name: "Turmeric", hex: "#E3A33B", use: "Callouts" },
-];
-
 const RENDERS = [
   { src: "/scraps/scraps-img-01-hero.png", alt: "Scraps bin clipped to a kitchen counter" },
   { src: "/scraps/scraps-img-03-sweep.png", alt: "Sweeping vegetable scraps from a cutting board into the bin" },
@@ -62,7 +55,7 @@ function Redline({ rows, numeric }: { rows: [string, string, string][]; numeric?
 export default function ScrapsPage() {
   return (
     <>
-      <Section title="The course plan, redlined">
+      <Section title="Class plan vs. my revision">
         <Redline rows={NUMBERS} numeric />
         <p className="mt-3 text-[13px] text-fg-3">Marketing profit: revenue minus product, shipping and marketing, before overhead.</p>
         <div className="mt-6">
@@ -70,18 +63,18 @@ export default function ScrapsPage() {
         </div>
       </Section>
 
-      <Section title="What didn't add up">
+      <Section title="Issues in the class plan">
         <Numbered
           items={[
-            "Acquisition cost: $4.05 per customer, against Meta's $47.93 median for home & garden brands.",
-            "Order size: $34.98, 32% of the $110.41 home & garden average. Benchmark ad costs are paid back by orders three times larger.",
-            "The $9.99 shipping fee was counted as revenue, lifting gross margin from about 81% to 86%.",
-            "Two ending-cash figures and three different unit costs in one plan.",
+            "The plan assumed it would cost $4.05 to win a customer. Meta's median cost per purchase for home and garden brands is $47.93.",
+            "The average order was $34.98, about a third of the $110.41 home and garden average. Benchmark ad costs are usually paid back by orders about three times that size.",
+            "The plan counted the $9.99 shipping fee as revenue, which raised gross margin from about 81% to 86%.",
+            "It had two different ending-cash figures and three different unit costs.",
           ]}
         />
       </Section>
 
-      <Section title="The test that decides it">
+      <Section title="Channel comparison">
         <div className="grid gap-8 lg:grid-cols-12">
           <Panel className="@container lg:col-span-7">
             <ScrapsWidget />
@@ -89,15 +82,17 @@ export default function ScrapsPage() {
           <div className="lg:col-span-5">
             <Prose>
               <p>
-                Paid social: $29–$36 per customer, against a customer value of about $14. Screened TikTok Shop creators: $2.57.
+                At benchmark rates, a customer from paid social ads costs $29 to $36, and that customer is worth about $14. Screened
+                TikTok Shop creators bring the cost down to $2.57, so my plan sells through creators and uses paid ads to boost videos
+                that already work.
               </p>
             </Prose>
             <div className="mt-6">
               <Bullets
                 items={[
-                  "Two passing months before spend grows, since one good month can be a single viral video.",
-                  "Growth capped at 20% a month; bigger jumps restart the ad platforms' learning phase.",
-                  "$325K covers the $274K Year-1 cash need if no gate passes, plus two months to wind down.",
+                  "Spending only goes up after two months in a row hit the cost target, because one good month can come from a single viral video.",
+                  "Monthly increases are capped at 20%, since bigger jumps reset the ad platforms' learning phase.",
+                  "The $325K raise covers the $274K first-year cash need even if no month hits the target, plus two months to wind down.",
                 ]}
               />
             </div>
@@ -105,7 +100,7 @@ export default function ScrapsPage() {
         </div>
       </Section>
 
-      <Section title="Who it's for">
+      <Section title="Target customers">
         <div className="grid gap-4 md:grid-cols-2">
           {[
             {
@@ -135,22 +130,10 @@ export default function ScrapsPage() {
       <Section title="Brand">
         <Prose>
           <p>
-            Logo green and the brand line (<span className="text-fg">Keep Cooking. Skip the Trip.</span>) are the team&apos;s; I added
-            the Turmeric accent.
+            The logo and the brand line, <span className="text-fg">Keep Cooking. Skip the Trip.</span>, come from the team&apos;s
+            original plan.
           </p>
         </Prose>
-        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {PALETTE.map((c) => (
-            <div key={c.hex} className="overflow-hidden rounded-[14px] bg-white ring-1 ring-line">
-              <div className="h-20" style={{ background: c.hex }} />
-              <div className="px-4 py-3">
-                <p className="text-[14px] font-medium">{c.name}</p>
-                <p className="font-mono text-[12px] text-fg-3">{c.hex}</p>
-                <p className="mt-1 text-[13px] leading-snug text-fg-2">{c.use}</p>
-              </div>
-            </div>
-          ))}
-        </div>
         <div className="mt-8 grid gap-3 md:grid-cols-3">
           {RENDERS.map((r) => (
             <figure key={r.src} className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-white shadow-[var(--shadow-e2)]">

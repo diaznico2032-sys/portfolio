@@ -12,5 +12,7 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = projectBySlug(slug) ?? projects[0];
-  return ogImage({ kicker: p.kicker, title: p.title, line: p.line, edge: p.edge });
+  // The card text runs two sentences; the preview image has room for the first.
+  const firstSentence = p.line.split(/(?<=\.)\s+(?=[A-Z])/)[0];
+  return ogImage({ kicker: p.kicker, title: p.title, line: firstSentence, edge: p.edge });
 }

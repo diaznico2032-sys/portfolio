@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  return ogImage({ kicker: "Marketing & Economics · James Madison University", title: site.name, line: hero.line });
+  return ogImage({ kicker: "Marketing & Economics · James Madison University", title: site.name, line: hero.og });
 }

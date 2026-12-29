@@ -22,7 +22,7 @@ export default function BeamPage() {
         </Panel>
       </section>
 
-      <Section title="I threw out the first version">
+      <Section title="How v2 changed">
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel>
             <p className="font-mono text-[12px] text-fg-3">Version 1</p>
@@ -36,7 +36,7 @@ Score      = Brand lift / Book cost`}
               <Bullets
                 tone="fail"
                 items={[
-                  "It added people to euros: followers × engagement is a headcount, the tier bonus is money.",
+                  "It added a headcount (followers × engagement) to a euro amount (the tier bonus).",
                   "Nothing turned attention into revenue.",
                   "Every input was an LLM estimate, never checked against a real outcome.",
                 ]}
@@ -60,10 +60,14 @@ Score      = Brand lift / Book cost`}
         </div>
       </Section>
 
-      <Section title="Why the placebo matters">
+      <Section title="Placebo check">
         <div className="grid gap-8 lg:grid-cols-12">
           <Prose className="lg:col-span-5">
-            <p>Ambitious clubs buy big and grow anyway, so a naive model credits the signing.</p>
+            <p>
+              Clubs that spend big often grow anyway, so a simple model would credit the signing for growth that was already
+              happening. Signings made a year or two later can&apos;t have caused this year&apos;s lift, so whatever they seem to
+              explain gets subtracted.
+            </p>
           </Prose>
           <Panel className="lg:col-span-7">
             <svg viewBox="0 0 560 180" role="img" aria-label="Timeline: the real signing at year 0, placebo signings at years 1 and 2, all compared against the same lift in year 0" className="w-full">
@@ -90,7 +94,7 @@ Score      = Brand lift / Book cost`}
         </div>
       </Section>
 
-      <Section title="What the evidence shows">
+      <Section title="Evidence">
         <div className="grid gap-4 md:grid-cols-2">
           <Panel>
             <p className="font-mono text-[12px] text-fg-3">Supported</p>
@@ -108,10 +112,6 @@ Score      = Brand lift / Book cost`}
             </div>
           </Panel>
         </div>
-        <p className="mt-4 max-w-[68ch] text-[14px] leading-relaxed text-fg-3">
-          An F means a small lift, not harm. The weights beat a simple baseline by only 1.7%; the attention forecast beat its
-          baseline in all 8 test years.
-        </p>
         <div className="mt-8">
           <Table
             head={["Dimension", "Evidence", "Drives the grade"]}
@@ -123,22 +123,23 @@ Score      = Brand lift / Book cost`}
             ]}
           />
         </div>
+        <p className="mt-4 max-w-[68ch] text-[13px] leading-relaxed text-fg-3">
+          Method note: an F means a small lift, not harm. The weights beat a simple baseline by 1.7% on unseen seasons, and the
+          attention forecast beat its baseline in all 8 test years.
+        </p>
       </Section>
 
-      <Section title="What it means for clubs">
+      <Section title="Findings">
         <Bullets
           items={[
-            "A big fee doesn't guarantee a lift: 75 of 126 signings at €50M+ graded C or lower. Declan Rice (€116.6M) grades C; Messi's free move to Miami grades A.",
-            "Price still helps a little: 40% of €50M+ signings grade A or B, against 30% overall. Harry Kane (€95M) grades A.",
-            "Quality and brand are different assets: Bellingham and Rice grade A on quality, B and C on brand.",
+            "A high fee didn't guarantee a brand lift. 75 of the 126 signings that cost €50M or more graded C or lower. Declan Rice (€116.6M) grades C, while Messi's free move to Inter Miami grades A.",
+            "Price still helps a little. 40% of €50M+ signings grade A or B, compared with 30% of all signings. Harry Kane (€95M) grades A.",
+            "On-pitch quality and brand impact are separate. Bellingham and Rice both grade A on quality, but B and C on brand.",
           ]}
         />
       </Section>
 
-      <Section title="Every signing" id="signing-lookup">
-        <p className="mb-6 max-w-[68ch] text-[15px] text-fg-2">
-          853 of the 4,965 grades are provisional because the move is recent.
-        </p>
+      <Section title="All signings" id="signing-lookup">
         <Panel>
           <SigningLookup />
         </Panel>

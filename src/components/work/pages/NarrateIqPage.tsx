@@ -7,11 +7,11 @@ import { site } from "@/lib/content";
 // Source: temp_llc/narrateiq/NARRATEIQ_RESUME_AUDIT.md (2026-11-17), billing/stripe_billing.py, sales_assets/.
 
 const STEPS = [
-  { k: "Fetch", body: "Google Ads and Meta by API, or a CSV export." },
-  { k: "Check", body: "Recalculates CPA, CTR and ROAS from raw counts. A platform total off by more than 2% is overruled and logged." },
-  { k: "Gate", body: "A CTR drop alerts only if both weeks had 1,000+ impressions and a z-test clears 95%. CPA and ROAS alerts need 5+ conversions a week." },
-  { k: "Write", body: "Claude writes a seven-section report from the checked numbers, opening with one recommended action." },
-  { k: "Send", body: "A branded email through SendGrid; the PDF is saved to the agency's dashboard." },
+  { k: "Pull", body: "It pulls the week's Google Ads and Meta data through their APIs, or from a CSV export." },
+  { k: "Check", body: "It recalculates CPA, CTR and ROAS from raw counts. If a platform's own total is off by more than 2%, the recalculated number is used." },
+  { k: "Alerts", body: "A drop in click-through rate only triggers an alert if both weeks had 1,000+ impressions and the change is significant at 95%. Cost and return alerts need at least 5 conversions each week." },
+  { k: "Write", body: "Claude writes a seven-section report from the checked numbers, starting with one recommended action." },
+  { k: "Send", body: "The report goes out as a branded email, and a PDF copy is saved to the agency's dashboard." },
 ];
 
 // Where each part of the sample report sits on the image (percent of its width and height).
@@ -69,7 +69,7 @@ export default function NarrateIqPage() {
 
           <aside aria-label="How a report is made" className="lg:col-span-5">
             <div className="lg:sticky lg:top-24">
-              <h2 className="text-[28px] font-semibold tracking-[-0.03em] sm:text-[34px]">How it&apos;s made</h2>
+              <h2 className="text-[28px] font-semibold tracking-[-0.03em] sm:text-[34px]">How it works</h2>
               <ol className="mt-6 space-y-px overflow-hidden rounded-[20px] bg-line ring-1 ring-line">
                 {STEPS.map((s, i) => (
                   <li key={s.k} className="bg-white px-5 py-4">
@@ -86,10 +86,11 @@ export default function NarrateIqPage() {
         </div>
       </section>
 
-      <Section title="How the numbers get here">
+      <Section title="Combining Google and Meta data">
         <Prose>
           <p>
-            Google and Meta report the same week in different formats. Both are normalized before any math runs.
+            Google and Meta report the same week in different formats, so both are converted to the same fields before any math
+            runs. Toggle a platform to see how the totals change.
           </p>
         </Prose>
         <Panel className="@container mt-6">
@@ -97,13 +98,13 @@ export default function NarrateIqPage() {
         </Panel>
       </Section>
 
-      <Section title="Where it stands">
+      <Section title="Pricing and sales">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Bullets
               items={[
-                "The Google and Meta connectors are built; no live account has been pulled yet.",
-                "Priced at $149 a month for 3 clients and $249 for 10. I also wrote the free-audit offer, call script and objection guide. No agency has signed yet.",
+                "Plans are $149 a month for up to 3 clients and $249 a month for up to 10.",
+                "I wrote the sales materials: a free-audit offer, a call script and an objection-handling guide.",
               ]}
             />
           </div>

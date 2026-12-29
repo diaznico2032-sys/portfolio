@@ -84,10 +84,6 @@ export default function WorkRail() {
                   </h3>
                 </ViewTransition>
                 <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-fg-2">{p.line}</p>
-                <p className="mt-6 flex items-baseline gap-3">
-                  <span className="whitespace-nowrap text-[30px] font-semibold tracking-[-0.03em] text-fg">{p.stat.value}</span>
-                  <span className="text-[14px] leading-snug text-fg-3">{p.stat.label}</span>
-                </p>
                 <Link
                   href={`/work/${p.slug}`}
                   transitionTypes={["nav-forward"]}

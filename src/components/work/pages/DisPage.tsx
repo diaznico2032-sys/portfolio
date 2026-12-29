@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Bullets, Note, Panel, Section } from "@/components/work/prose";
+import { Bullets, Panel, Section } from "@/components/work/prose";
 import DisWidget from "@/components/widgets/DisWidget";
 
 // Source: Downloads/DIS_Linear_Regression_Model.pdf (statsmodels OLS summary, run Feb 16, 2026) and the Colab script.
@@ -64,10 +64,10 @@ export default function DisPage() {
               <span>n = 1,256</span>
             </div>
           </div>
-          <Note className="mt-3">
-            That R² is inflated: price levels that trend together can fit well by coincidence. Read the coefficients as associations,
-            not effects.
-          </Note>
+          <p className="mt-3 text-[13px] leading-relaxed text-fg-3">
+            The model uses price levels rather than daily returns, so shared trends inflate the R², and the coefficients show
+            associations rather than effects.
+          </p>
         </Cell>
         <Cell label="In [2]">
           <Panel className="@container">
@@ -76,7 +76,7 @@ export default function DisPage() {
         </Cell>
       </section>
 
-      <Section title="Reading it">
+      <Section title="Results">
         <div className="grid gap-8 lg:grid-cols-2">
           <Bullets
             items={[
@@ -87,13 +87,13 @@ export default function DisPage() {
           <Bullets
             items={[
               "The small negative S&P 500 term reflects overlap with rates and Netflix.",
-              "One possible reason for the rate link: parks, content and Disney+ pay off over years, so higher rates weigh on today's price. The regression can't prove it.",
+              "One possible explanation for the rate link: parks, content and Disney+ pay off over many years, so higher rates lower what those future earnings are worth today.",
             ]}
           />
         </div>
       </Section>
 
-      <Section title="What I'd do differently now">
+      <Section title="What I'd change">
         <ol className="grid gap-px overflow-hidden rounded-[20px] bg-line ring-1 ring-line md:grid-cols-3">
           {[
             ["Model returns", "Daily returns instead of price levels, which removes the shared trend that inflates R²."],

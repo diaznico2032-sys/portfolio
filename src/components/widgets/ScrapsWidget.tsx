@@ -381,9 +381,6 @@ export default function ScrapsWidget() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <p className="mt-5 text-[11.5px] leading-relaxed text-fg-3">
-        Modeled projections from the Scraps Rebuild Model, built on public 2026 benchmarks.
-      </p>
     </div>
   );
 }

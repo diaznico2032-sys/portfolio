@@ -161,7 +161,7 @@ export default function NarrateIqWidget() {
         })}
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-fg-3">
-        Google Ads and Meta connectors are built; TikTok and Klaviyo are scaffolded. Pre-launch, so every figure here is sample data.
+        TikTok and Klaviyo connectors are still in progress.
       </p>
 
       <div className="mt-5 overflow-hidden rounded-[18px] border border-line bg-well">

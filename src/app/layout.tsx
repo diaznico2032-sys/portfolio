@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/siteUrl";
 import "./globals.css";
 
 const description =
-  "Nicolas Diaz studies marketing and economics at JMU, class of 2028. Sports and entertainment marketing, checked against real data. Open to summer 2027 internships.";
+  "Nicolas Diaz is a marketing and economics student at James Madison University, class of 2028, looking for a summer 2027 marketing, strategy or analytics internship.";
 
 const title = "Nicolas Diaz | Marketing & Economics, James Madison University";
 

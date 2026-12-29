@@ -27,7 +27,7 @@ export default function Home() {
                 <h1 id="name" className="text-[clamp(52px,8.4vw,116px)] font-semibold leading-[0.9] tracking-[-0.05em]">
                   {site.name}
                 </h1>
-                <p className="mt-6 max-w-[30ch] text-balance text-[22px] leading-[1.3] tracking-[-0.015em] text-fg-2 sm:text-[26px]">{hero.line}</p>
+                <p className="mt-6 max-w-[30ch] text-balance text-[22px] leading-[1.3] tracking-[-0.015em] text-fg-2 sm:text-[26px]">{hero.intro}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {resumeHref && (
                     <a
@@ -43,7 +43,7 @@ export default function Home() {
                     href={`mailto:${site.email}`}
                     className="inline-flex h-11 items-center rounded-full bg-white px-5 text-[15px] font-medium text-fg shadow-[var(--shadow-e1)] ring-1 ring-line transition-shadow hover:shadow-[var(--shadow-e2)]"
                   >
-                    Email me
+                    Email
                   </a>
                   <a
                     href={site.linkedinHref}
@@ -55,14 +55,6 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-              <dl className="grid gap-5 border-t border-line pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                {hero.facts.map((f) => (
-                  <div key={f.k} className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
-                    <dt className="font-mono text-[12px] leading-6 text-fg-3">{f.k}</dt>
-                    <dd className="text-[15px] leading-6 text-fg">{f.v}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </section>
 
