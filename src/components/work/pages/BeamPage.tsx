@@ -16,10 +16,11 @@ const V2 = [
 export default function BeamPage() {
   return (
     <>
+      {/* Search-first: the lookup is a floating console, one tier above every other panel on the page. */}
       <section aria-label="Look up a signing" className="site-wrap py-8 sm:py-12">
-        <Panel className="@container">
+        <div className="@container card rounded-[28px] p-5 sm:p-8" style={{ boxShadow: "var(--elev-card), var(--elev-lift)" }}>
           <BeamWidget />
-        </Panel>
+        </div>
       </section>
 
       <Section title="How v2 changed">

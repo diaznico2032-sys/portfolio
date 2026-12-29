@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Bullets, Panel, Prose, Section } from "@/components/work/prose";
 import NarrateIqWidget from "@/components/widgets/NarrateIqWidget";
+import ReportPipeline from "@/components/work/PipelineRail";
 import { site } from "@/lib/content";
 
 // Source: temp_llc/narrateiq/NARRATEIQ_RESUME_AUDIT.md (2026-11-17), billing/stripe_billing.py, sales_assets/.
@@ -33,9 +34,10 @@ export default function NarrateIqPage() {
   return (
     <>
       <section aria-label="Sample report" className="site-wrap py-8 sm:py-12">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <figure className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-[20px] bg-white shadow-[var(--shadow-e4)] ring-1 ring-line">
+        <ReportPipeline steps={STEPS} title="How it works">
+          <figure>
+            {/* The report as a physical sheet: hairline, top highlight and a long contact shadow. */}
+            <div className="relative overflow-hidden rounded-[20px] bg-white shadow-[0_0_0_1px_rgb(12_13_16/0.07),inset_0_1px_0_#fff,0_2px_6px_rgb(12_13_16/0.06),0_48px_96px_-32px_rgb(12_13_16/0.36)]">
               <Image
                 src="/images/cards/narrateiq-report.webp"
                 alt="NarrateIQ sample weekly report for a dental practice: recommended action, platform grades, spend and cost per booking, and campaign notes"
@@ -66,24 +68,7 @@ export default function NarrateIqPage() {
               <span className="text-[13px] text-fg-3 sm:col-span-2">Sample client and sample data, from narrate-iq.com.</span>
             </figcaption>
           </figure>
-
-          <aside aria-label="How a report is made" className="lg:col-span-5">
-            <div className="lg:sticky lg:top-24">
-              <h2 className="text-[28px] font-semibold tracking-[-0.03em] sm:text-[34px]">How it works</h2>
-              <ol className="mt-6 space-y-px overflow-hidden rounded-[20px] bg-line ring-1 ring-line">
-                {STEPS.map((s, i) => (
-                  <li key={s.k} className="bg-white px-5 py-4">
-                    <p className="flex items-baseline gap-3">
-                      <span className="font-mono text-[12px] text-fg-3">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="text-[16px] font-semibold tracking-[-0.01em]">{s.k}</span>
-                    </p>
-                    <p className="mt-1 pl-8 text-[14px] leading-relaxed text-fg-2">{s.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </aside>
-        </div>
+        </ReportPipeline>
       </section>
 
       <Section title="Combining Google and Meta data">
@@ -113,7 +98,7 @@ export default function NarrateIqPage() {
               href={site.narrateHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-[15px] font-medium text-on-fg transition-colors hover:bg-fg/85"
+              className="press inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-[15px] font-medium text-on-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(12_13_16/0.2)] hover:bg-fg/85"
             >
               Visit narrate-iq.com <ArrowUpRight size={16} aria-hidden />
             </a>
@@ -122,8 +107,10 @@ export default function NarrateIqPage() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {SHOTS.map((s) => (
             <figure key={s.src}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-white shadow-[var(--shadow-e2)] ring-1 ring-line">
-                <Image src={s.src} alt={s.caption} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+              <div className="card rounded-[20px] p-1.5">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-white">
+                  <Image src={s.src} alt={s.caption} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+                </div>
               </div>
               <figcaption className="mt-2 text-[13px] text-fg-3">{s.caption}</figcaption>
             </figure>

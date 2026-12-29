@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { cn, spring } from "@/lib/utils";
+import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { cn, indicator } from "@/lib/utils";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export type SegmentOption<T extends string> = { value: T; label: ReactNode; ariaLabel?: string };
 
 /**
- * Segmented control with a shared-layout pill that slides to the active option.
+ * Segmented control with a shared-layout pill that slides to the active option (selection only, never hover).
  * Arrow keys move the selection (roving tabindex), like a native segmented control.
  */
 export default function Segmented<T extends string>({
@@ -35,7 +35,6 @@ export default function Segmented<T extends string>({
   const reduce = useReducedMotion();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const idx = options.findIndex((o) => o.value === value);
-  const [preview, setPreview] = useState<T | null>(null);
 
   const onKeyDown = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -51,10 +50,8 @@ export default function Segmented<T extends string>({
       role={kind === "tab" ? "tablist" : "radiogroup"}
       aria-label={label}
       onKeyDown={onKeyDown}
-      onPointerLeave={() => setPreview(null)}
-      onBlur={() => setPreview(null)}
       className={cn(
-        "relative isolate inline-flex max-w-full rounded-full bg-fg/[0.06] p-1",
+        "well relative isolate inline-flex max-w-full rounded-full p-1",
         stretch && "flex w-full",
         className,
       )}
@@ -74,20 +71,18 @@ export default function Segmented<T extends string>({
             aria-label={o.ariaLabel}
             tabIndex={active || (idx < 0 && i === 0) ? 0 : -1}
             onClick={() => onChange(o.value)}
-            onPointerEnter={(e) => { if (e.pointerType === "mouse") setPreview(o.value); }}
-            onFocus={() => setPreview(o.value)}
             className={cn(
-              "relative shrink-0 whitespace-nowrap rounded-full font-medium transition-colors duration-200",
+              "press relative shrink-0 whitespace-nowrap rounded-full font-medium",
               size === "sm" ? "px-2.5 py-1.5 text-[12px] sm:px-3" : "px-4 py-2 text-[13px]",
               stretch && "flex-1",
               active ? "text-fg" : "text-fg-2 hover:text-fg",
             )}
           >
-            {(preview ? preview === o.value : active) && (
+            {active && (
               <motion.span
                 layoutId={layoutId}
-                transition={reduce ? { duration: 0 } : spring}
-                className="viewer-selector absolute inset-0 -z-10 rounded-full bg-raised shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]"
+                transition={reduce ? { duration: 0 } : indicator}
+                className="absolute inset-0 -z-10 rounded-full bg-[var(--pill)] shadow-[var(--elev-pill)]"
               />
             )}
             {o.label}

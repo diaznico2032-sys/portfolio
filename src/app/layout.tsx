@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef0f3",
+  themeColor: "#e8eaee",
   colorScheme: "light",
 };
 
@@ -43,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={fontVariables}>
       <body className="min-h-screen antialiased">
+        <div aria-hidden className="ambient" />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -276,23 +276,33 @@ _1 One recommended action, first 2 A grade per platform 3 Spend and cost per boo
 
 #### How it works
 
-01 Pull
+- 01
+
+Pull
 
 It pulls the week's Google Ads and Meta data through their APIs, or from a CSV export.
 
-02 Check
+- 02
+
+Check
 
 It recalculates CPA, CTR and ROAS from raw counts. If a platform's own total is off by more than 2%, the recalculated number is used.
 
-03 Alerts
+- 03
+
+Alerts
 
 A drop in click-through rate only triggers an alert if both weeks had 1,000+ impressions and the change is significant at 95%. Cost and return alerts need at least 5 conversions each week.
 
-04 Write
+- 04
+
+Write
 
 Claude writes a seven-section report from the checked numbers, starting with one recommended action.
 
-05 Send
+- 05
+
+Send
 
 The report goes out as a branded email, and a PDF copy is saved to the agency's dashboard.
 
@@ -398,12 +408,6 @@ Independent concept
 
 [Image: Slide 2: Why I reached for another shoe]
 
-[Image: Slide 3: HOKA is the competitor to worry about]
-
-[Image: Slide 4: Make the Cloudmonster 3 easy to recommend]
-
-[Image: Slide 5: The first run is free]
-
 [Image: Slide 6: Judge it by who buys a second pair]
 
 1 / 6
@@ -459,7 +463,9 @@ Modeled, not launched
 
 #### Class plan vs. my revision
 
-Course plan My revision
+Course plan
+
+My revision
 
 Year-1 customers 106,351 7,432
 
@@ -477,7 +483,9 @@ Funding needed $1.4M $325K
 
 Marketing profit: revenue minus product, shipping and marketing, before overhead.
 
-Course plan My revision
+Course plan
+
+My revision
 
 Demand model Survey share × media reach Bottom-up funnel per channel: spend → CPM → click → purchase
 

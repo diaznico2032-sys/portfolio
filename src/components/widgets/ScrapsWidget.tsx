@@ -6,7 +6,7 @@ import { PanelLabel } from "@/components/compartments/parts";
 import RollingNumber from "@/components/ui/RollingNumber";
 import Segmented from "@/components/ui/Segmented";
 import Slider from "@/components/ui/Slider";
-import { cn, spring } from "@/lib/utils";
+import { cn, indicator, spring } from "@/lib/utils";
 import data from "../../../content/scraps/chart-data.json";
 
 /*
@@ -130,17 +130,19 @@ function GateView() {
               onClick={() => loadPreset(c)}
               className="group relative isolate block w-full rounded-xl px-3 py-2.5 text-left"
             >
-              {on && <motion.span layoutId="scraps-channel" transition={spring} className="absolute inset-0 -z-10 rounded-xl bg-well" />}
+              {on && <motion.span layoutId="scraps-channel" transition={indicator} className="well absolute inset-0 -z-10 rounded-xl" />}
               <span className="flex items-center gap-3">
                 <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-fg">{c.name}</span>
                 <span className={cn("text-[13.5px]", c.passes ? "text-pass" : "text-fail")}>{usd(c.cost)}</span>
                 <Badge pass={c.passes} />
               </span>
               <span className="relative mt-2 block h-1 rounded-full bg-track">
+                {/* Width is fixed; only scaleX animates, so the bar grows on the compositor. */}
                 <motion.span
-                  className={cn("absolute inset-y-0 left-0 rounded-full", c.passes ? "bg-pass" : "bg-fail")}
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${(c.cost / SCALE) * 100}%` }}
+                  className={cn("absolute inset-y-0 left-0 origin-left rounded-full", c.passes ? "bg-pass" : "bg-fail")}
+                  style={{ width: `${(c.cost / SCALE) * 100}%` }}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={spring}
                 />
@@ -153,7 +155,7 @@ function GateView() {
       <p className="mt-1 px-3 text-[11.5px] text-fg-3">Black tick: what that customer is worth. Bars run to $40.</p>
 
       {/* Creator simulator */}
-      <div className="mt-5 rounded-[18px] border border-line bg-well p-4">
+      <div className="well mt-5 rounded-[16px] p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[14px] font-medium text-fg">Creator sensitivity</p>
@@ -223,7 +225,7 @@ function GateView() {
             const on = i === reached;
             return (
               <li key={c.name} className="relative isolate grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 rounded-lg px-2.5 py-1.5 text-[12px]">
-                {on && <motion.span layoutId="scraps-case" transition={spring} className="absolute inset-0 -z-10 rounded-lg bg-raised shadow-[0_1px_3px_rgba(0,0,0,0.08)]" />}
+                {on && <motion.span layoutId="scraps-case" transition={indicator} className="absolute inset-0 -z-10 rounded-lg bg-[var(--pill)] shadow-[var(--elev-pill)]" />}
                 <span className={cn(on ? "text-fg" : "text-fg-3")}>{two(c.at)}</span>
                 <span className={cn("min-w-0", on ? "text-fg" : "text-fg-2")}>
                   <span className="font-medium">{c.name}</span>
@@ -314,13 +316,19 @@ function WaterfallView() {
                 aria-pressed={on}
                 className="relative flex-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
+                {/* Laid out at its final size; scaleY grows it (totals up from the axis, costs down from where they hang). */}
                 <motion.span
-                  className={cn("absolute inset-x-0 rounded-[6px]", b.kind === "total" ? "bg-fg" : b.kind === "kept" ? "bg-pass" : "bg-fail/80")}
-                  initial={{ height: 0, bottom: `${b.kind === "cost" ? (b.to / TOP) * 100 : 0}%` }}
-                  whileInView={{ height: `${((b.to - b.from) / TOP) * 100}%`, bottom: `${(b.from / TOP) * 100}%` }}
+                  className={cn(
+                    "absolute inset-x-0 rounded-[6px]",
+                    b.kind === "cost" ? "origin-top" : "origin-bottom",
+                    b.kind === "total" ? "bg-fg" : b.kind === "kept" ? "bg-pass" : "bg-fail/80",
+                  )}
+                  style={{ height: `${((b.to - b.from) / TOP) * 100}%`, bottom: `${(b.from / TOP) * 100}%` }}
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
                   viewport={{ once: true, amount: 0.4 }}
                   animate={{ opacity: active === null || on ? 1 : 0.35 }}
-                  transition={{ ...spring, height: { ...spring, delay: i * 0.05 }, bottom: { ...spring, delay: i * 0.05 } }}
+                  transition={{ ...spring, scaleY: { ...spring, delay: i * 0.05 } }}
                 />
                 <span className="absolute inset-x-0 text-center text-[10px] font-medium text-fg sm:text-[11px]" style={{ bottom: `calc(${(b.to / TOP) * 100}% + 4px)` }}>
                   {b.kind === "cost" ? `−${Math.abs(b.value).toFixed(2)}` : b.value.toFixed(2)}
@@ -338,7 +346,7 @@ function WaterfallView() {
         ))}
       </div>
 
-      <div className="mt-5 flex items-start justify-between gap-4 rounded-[18px] border border-line bg-well p-4">
+      <div className="well mt-5 flex items-start justify-between gap-4 rounded-[16px] p-4">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={f.step} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring} className="min-w-0">
             <p className="text-[14px] font-medium text-fg">

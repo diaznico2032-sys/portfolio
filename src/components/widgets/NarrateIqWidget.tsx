@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { useMemo, useState } from "react";
 import { PanelLabel } from "@/components/compartments/parts";
 import RollingNumber from "@/components/ui/RollingNumber";
-import { cn, spring } from "@/lib/utils";
+import { cn, indicator, spring } from "@/lib/utils";
 
 /*
  * Sample data only: NarrateIQ is pre-launch and has never run on a live client account.
@@ -164,7 +164,7 @@ export default function NarrateIqWidget() {
         TikTok and Klaviyo connectors are still in progress.
       </p>
 
-      <div className="mt-5 overflow-hidden rounded-[18px] border border-line bg-well">
+      <div className="well mt-5 overflow-hidden rounded-[16px]">
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <PanelLabel>Normalized · Week 46</PanelLabel>
           <span className="inline-flex items-center gap-1.5 text-[11.5px] text-fg-2">
@@ -187,7 +187,6 @@ export default function NarrateIqWidget() {
                 <motion.div
                   key={s.id}
                   role="row"
-                  layout
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6, transition: { duration: 0.15 } }}
@@ -209,7 +208,8 @@ export default function NarrateIqWidget() {
             })}
           </AnimatePresence>
           {!rows.length && <p className="border-t border-line py-6 text-center text-[13px] text-fg-2">Turn on a source to build the report.</p>}
-          <motion.div layout transition={spring} role="row" className={cn(COLS, "border-t border-line-2 py-3 font-medium")}>
+          {/* Only the totals row glides to its new place (position only: text never stretches). */}
+          <motion.div layout="position" transition={indicator} role="row" className={cn(COLS, "border-t border-line-2 py-3 font-medium")}>
             <span role="cell" className="text-fg">
               Blended{r.roasPartial && <span className="font-normal text-fg-3"> · ROAS excl. TikTok</span>}
             </span>
@@ -225,7 +225,7 @@ export default function NarrateIqWidget() {
           </motion.div>
         </div>
 
-        <motion.div layout transition={spring} className="border-t border-line px-4 py-3 text-[12.5px] leading-relaxed">
+        <div className="border-t border-line px-4 py-3 text-[12.5px] leading-relaxed">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={r.lead ?? "none"}
@@ -238,7 +238,7 @@ export default function NarrateIqWidget() {
               <span className="text-fg">{r.lead ?? "nothing yet: no ad data."}</span>
             </motion.p>
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

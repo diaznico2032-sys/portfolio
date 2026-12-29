@@ -6,7 +6,7 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type Key
 import { PanelLabel } from "@/components/compartments/parts";
 import RollingNumber from "@/components/ui/RollingNumber";
 import { fmtFee, fmtMove, fmtRev, fmtWindow, fold, loadSignings, type SigningRow } from "@/lib/signings";
-import { cn, spring } from "@/lib/utils";
+import { cn, easeOut, spring } from "@/lib/utils";
 
 /*
  * Every number here is a real output of the Signing Brand Impact model (Nov 2026 run, public/data/signings.json):
@@ -187,7 +187,7 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
     <div className="relative">
       <label className="relative block">
         <span className="sr-only">Search the 4,965 graded signings by player or club</span>
-        <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-3" aria-hidden />
+        <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-3" aria-hidden />
         <input
           type="text"
           role="combobox"
@@ -206,7 +206,7 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
           onKeyDown={onKeyDown}
           placeholder={rows ? "Search 4,965 signings: player or club" : "Loading 4,965 graded signings…"}
           disabled={!rows}
-          className="h-10 w-full rounded-full border border-line-2 bg-well pl-10 pr-4 text-[13.5px] text-fg placeholder:text-fg-3 focus:border-accent/50 focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-70"
+          className="well h-12 w-full rounded-full pl-11 pr-4 text-[14.5px] text-fg outline-none transition-[box-shadow] duration-150 placeholder:text-fg-3 focus:shadow-[var(--elev-well),0_0_0_2px_var(--accent),0_0_0_6px_rgb(47_69_255/0.12)] disabled:opacity-70"
         />
       </label>
 
@@ -216,11 +216,10 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
             id={listId}
             role="listbox"
             aria-label="Matching signings"
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.15 }}
-            className="absolute inset-x-0 top-12 z-20 overflow-hidden rounded-2xl border border-line-2 bg-raised p-1.5 shadow-[var(--shadow-lift)]"
+            initial={{ opacity: 0, y: -4, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.18, ease: easeOut } }}
+            exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.14, ease: easeOut } }}
+            className="glass absolute inset-x-0 top-14 z-20 origin-top overflow-hidden rounded-[20px] p-1.5"
           >
             {hits.map((r, i) => (
               <li
@@ -231,7 +230,7 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => choose(r)}
-                className={cn("flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2", i === active && "bg-well")}
+                className={cn("flex cursor-pointer items-center gap-3 rounded-[14px] px-3 py-2", i === active && "bg-fg/[0.06]")}
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium text-fg">{r[0]}</span>
@@ -312,8 +311,8 @@ export default function BeamWidget() {
               whileTap={{ scale: 0.95 }}
               transition={spring}
               className={cn(
-                "h-7 rounded-full px-3 text-[12px] font-medium transition-colors disabled:opacity-50",
-                on ? "bg-fg text-on-fg" : "bg-fg/[0.06] text-fg-2 hover:text-fg",
+                "press h-7 rounded-full px-3 text-[12px] font-medium disabled:opacity-50",
+                on ? "bg-fg text-on-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.14)]" : "bg-fg/[0.06] text-fg-2 hover:text-fg",
               )}
             >
               {p.label}
@@ -386,7 +385,7 @@ export default function BeamWidget() {
 
       <ul className="grid grid-cols-2 gap-1.5 pt-5 sm:grid-cols-4" aria-label="Grade by brand-equity dimension">
         {DIMS.map((d) => (
-          <li key={d.label} className="flex items-center justify-between gap-2 rounded-lg bg-well px-2.5 py-2 text-[11.5px]">
+          <li key={d.label} className="well flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-[11.5px]">
             <span className="truncate text-fg-2">{d.label}</span>
             <span className={cn("font-semibold", gradeTone(pick[d.i]))}>{pick[d.i] ?? "—"}</span>
           </li>

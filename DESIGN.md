@@ -1,43 +1,55 @@
-# Design: v2 "Daylight Chrome"
+# Design: v3 "Silver Layered"
 
-Chosen by Nick on 2026-12-28 (see `AUDIT_REPORT.md` §3 and `V2_BUILD_PLAN.md`). Tokens live in `src/app/globals.css`.
+Chosen by Nick on 2026-12-29 (direction B of the visual overhaul, branch `feat/visual-overhaul`). It evolves v2 "Daylight Chrome". Tokens live in `src/app/globals.css`.
 
-Target: sleek, smooth, modern, futuristic, classy. Banned: editorial/magazine serif, sterile lab dashboards, sporty jersey type, generic SaaS card grids, neon cyberpunk, purple gradients.
+Target: sleek, smooth, modern, futuristic, classy, tapped-in (precision hardware and software craft). Banned: editorial/magazine serif, sterile lab dashboards, sporty type, generic SaaS card grids, neon cyberpunk, purple gradients, floating pills and glows.
 
-## Surfaces
-| Token | Value | Use |
+## Four tiers, one light source
+| Tier | Recipe | Use |
 |---|---|---|
-| `--color-canvas` (bg-0) | `#EEF0F3` | The page. Darker than surfaces so white lifts. |
-| white (bg-1) | `#FFFFFF` | Panels, tables, cards on the light page |
-| `--well` (bg-2) | `#F6F7F9` | Insets, code, notes |
-| `--color-inv` | `#0C0D10` | The one dark band (Work) and the On Running theater |
-| `--color-inv-2` | `#16171B` | Cards on the dark band |
+| L0 canvas | `#E8EAEE` + `.ambient` (fixed: white light from above, 6% cobalt haze, 4.5% grain; fades in once, never animates after) | The page. Also what the glass blurs. |
+| L1 well | `@utility well`: `#DFE2E7`, `inset 0 1px 2px` + inset hairline | Recessed: spec plates, slider trays, the struck "course plan" column, thumbnail tray, search fields |
+| L2 card | `@utility card`: `#FCFCFD`, 1px hairline + top highlight + contact and ambient shadows (`--elev-card`) | Panels, tables, lists. `card-edge` adds the project's 2px top edge (`--edge`). |
+| L3 glass | `@utility glass`, `.nav-bar::before`: `rgb(250 251 252/.62)`, `blur(16px) saturate(180%)`, hairline + double inner highlight | The nav and popovers only |
 
-Text: `#0C0D10` / `#454852` / `#646873` on light. On `.surface-dark`: `#F4F5F7` / `#A6A9B2` / `#8A8E99`. All AA.
+The dark band (`.surface-dark` + `.band-dark`) re-maps every token: `#0C0D10` base with a soft top wash, cards `#15161A`, wells `#0F1013`. It's used for the Work rail and the On Running theater.
+
+Text on light: `#0B0C0F` 16.2:1 · `#454952` 7.5:1 · `#5F646E` 4.9:1 (4.6:1 on a well). On dark: `#F4F5F7` / `#A6A9B2` / `#8A8E99`. All AA.
 
 ## One accent
-Cobalt `#2F45FF` on light, `#9AA6FF` on dark. Links, focus, one data series. Nothing else.
-Project colours are a 2 px edge and that project's chart series. Never a card fill.
+Cobalt `#2F45FF` on light (5.1:1), `#9AA6FF` on dark. It's for links, focus, the active indicator, and one data series, nothing else.
+Project colors are a 2px edge and that project's chart series. Never a card fill.
 
-## Elevation and shape
-- Shadows: `--shadow-e1` … `--shadow-e4`. One light source; don't invent new ones.
-- Radii: 8 (controls, thumbnails) · 14 (images, tables, notes) · 20 (panels, cards) · full (pills).
-- Borders: `ring-1 ring-line` (rgb 12 13 16 / 8%).
+## Shape
+- Radius math: inner = outer − padding. Card 24 (p-2 mount → 16 photo; p-3 → 12), panel/tray 20 (p-2 → 12 thumbnails), wells inside cards 16, controls 10, pills full.
+- Hover depth: `@utility lift` (a deeper shadow on `::after`, only its opacity moves; −2px rise; `scale(.985)` on press).
+- Press: `@utility press`, `scale(.97)` at 140ms.
 
 ## Type
-Switzer (variable, `src/fonts/`) for everything. JetBrains Mono for numbers, labels and code.
-Display at 600 with −0.04 to −0.05em tracking. No letter-spaced uppercase eyebrows. Labels are small mono, sentence case.
-
-## Glass
-Only the nav. Clear at the top; after 8 px of scroll: `rgb(255 255 255/.66)`, `blur(20px) saturate(160%)`, hairline border, inner top highlight. Dark variant over `[data-nav-dark]` sections. CSS only, no per-frame JS.
+Switzer (variable, `src/fonts/`) for everything. JetBrains Mono for numbers, data labels and code; `tabular-nums` site-wide.
+Display weight is 600 with tracking no tighter than −0.04em; h1 is capped at 96px. Instrument labels (`PanelLabel`) are 12.5px medium, sentence case. No letter-spaced uppercase eyebrows.
 
 ## Motion
-- `--ease-ui: cubic-bezier(0.32, 0.72, 0, 1)`; UI 200–320 ms, layout 560 ms.
-- Springs: stiffness 300, damping 35 (critically damped). A number must never show a value past its true one.
-- Animate transform, opacity and clip-path only. The Work rail opens with transform + clip-path.
-- Page changes: React `<ViewTransition>`; project titles morph from the Work card into the page header.
-- No intro gate. Everything is visible and scrollable at first paint. Everything respects `prefers-reduced-motion`.
+- Curves: `--ease-out: cubic-bezier(0.23,1,0.32,1)` (entering, responding), `--ease-drawer: cubic-bezier(0.32,0.72,0,1)` (on-screen travel: rail, title morph), `--ease-in-out: cubic-bezier(0.77,0,0.175,1)`.
+- Durations: press 140ms, hover 160–220ms, popovers 180ms in / 140ms out, rail 460ms (90ms hover intent), page changes 140ms out / 240ms in.
+- Springs (`src/lib/utils.ts`):
+  - `indicator` `{duration .35, bounce 0}` for shared-layout pills and rings.
+  - `spring` (300/35, critically damped) for numbers; a number never overshoots its true value.
+  - `follow` (400/40) for pointer-following values.
+- Animate transform, opacity and clip-path only. Bars grow with `scaleX`/`scaleY` from their final layout. The only height animation is the lookup row accordion, a 220ms tween.
+- Direct manipulation is 1:1. The Disney modeled line and crosshair follow the input without a spring.
+- Per-frame pointer and scroll work uses motion values (rail sheen, hero parallax, NarrateIQ pipeline fill), never React state. Sheen and parallax run only on `(hover: hover) and (pointer: fine)`.
+- No intro gate. Everything is readable at t=0. Everything respects `prefers-reduced-motion` (`MotionConfig reducedMotion="user"` plus CSS fallbacks).
 
 ## Pages
-- `/`: hero (name, line, resume/email, three facts), Work band, About, footer.
-- `/work/<slug>`: one layout per project, shaped like the artifact (deck theater, redline memo, annotated report, search-first tool, match centre, notebook).
+- `/`:
+  - Hero: name, intro, resume and email, and a layered stack of three real artifacts with pointer parallax.
+  - Work band with the rail and sheen.
+  - About, with the portrait mounted in a card and the experience list as a card.
+  - Footer.
+- `/work/<slug>`: a shared header (title morph, recessed spec plate), then one shell per project:
+  - On Running: a theater with a spotlight stage, directional slide changes, and a recessed tray with a sliding ring.
+  - Scraps: a redline in two layers (course plan recessed and struck, revision raised).
+  - NarrateIQ: the report as a physical sheet, with a sticky pipeline rail that fills as you read.
+  - Signing Brand Impact: a floating search console with a recessed field and glass results.
+  - Disney: a notebook with one continuous cell rail; the chart cell is the hero, with a recessed slider tray.

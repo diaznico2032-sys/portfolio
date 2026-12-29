@@ -15,14 +15,14 @@ const PDF = "/case-studies/On-Running-Brand-Audit-Nicolas-Diaz-Bedregal.pdf";
 /** Theater mode: the deck is the page. Slide 6 carries the measurement plan, so nothing repeats it below. */
 export default function OnRunningPage() {
   return (
-    <section data-nav-dark aria-label="The deck" className="surface-dark bg-inv pb-16 sm:pb-20">
+    <section data-nav-dark aria-label="The deck" className="surface-dark deck-stage pb-16 pt-4 sm:pb-24">
       <div className="site-wrap">
         <DeckViewer slides={SLIDES} base="/case-studies/on-running" />
         <a
           href={PDF}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-medium text-[#0c0d10] transition-colors hover:bg-white/90"
+          className="press mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-medium text-[#0c0d10] shadow-[inset_0_-1px_0_rgb(12_13_16/0.12)] hover:bg-white/90"
         >
           Open the PDF <ArrowUpRight size={16} aria-hidden />
         </a>

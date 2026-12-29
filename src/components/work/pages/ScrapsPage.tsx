@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Bullets, Numbered, Panel, Prose, Section } from "@/components/work/prose";
 import ScrapsWidget from "@/components/widgets/ScrapsWidget";
+import { cn } from "@/lib/utils";
 
 // Source: content/scraps/case-study-source.md + chart-data.json (Scraps Rebuild Model).
 
@@ -30,24 +31,40 @@ const RENDERS = [
   { src: "/scraps/scraps-img-06-after.png", alt: "A clear counter with the bin in place" },
 ];
 
-/** A redline: the course plan's figures struck through, my revision beside them. */
+/**
+ * A redline in two layers: the course plan sits recessed in a well, struck through; my revision sits on the raised
+ * sheet beside it. On wide screens the well is one continuous column; on phones each row stacks.
+ */
 function Redline({ rows, numeric }: { rows: [string, string, string][]; numeric?: boolean }) {
+  const cell = "md:px-6 md:py-4";
+  const sunk = "md:bg-well md:shadow-[inset_1px_0_0_rgb(12_13_16/0.05),inset_-1px_0_0_rgb(12_13_16/0.05)]";
   return (
-    <div className="overflow-hidden rounded-[20px] bg-white shadow-[var(--shadow-e2)] ring-1 ring-line">
-      <div className="hidden grid-cols-[1.1fr_1fr_1.4fr] gap-6 border-b border-line px-6 py-3 font-mono text-[12px] text-fg-3 md:grid">
-        <span />
-        <span>Course plan</span>
-        <span>My revision</span>
+    <div className="card overflow-hidden rounded-[24px]">
+      <div className="md:grid md:grid-cols-[1.1fr_1fr_1.4fr]">
+        <div aria-hidden className={cn("hidden md:block", cell)} />
+        <div className={cn("hidden md:block", cell, sunk, "font-mono text-[12px] text-fg-3 md:pb-3")}>Course plan</div>
+        <div className={cn("hidden md:block", cell, "font-mono text-[12px] text-fg-3 md:pb-3")}>My revision</div>
+        {rows.map(([k, before, after], i) => {
+          const last = i === rows.length - 1;
+          return (
+            <div key={k} className={cn("grid gap-1 border-t border-line px-5 py-4 md:contents", i === 0 && "max-md:border-t-0")}>
+              <span className={cn(cell, "text-[15px] font-medium text-fg md:border-t md:border-line")}>{k}</span>
+              <span
+                className={cn(
+                  cell,
+                  "text-[14px] text-fg-3 line-through decoration-fail/60 md:border-t md:border-line",
+                  sunk,
+                  numeric && "font-mono",
+                  last && "md:pb-5",
+                )}
+              >
+                {before}
+              </span>
+              <span className={cn(cell, "text-[14px] text-fg md:border-t md:border-line", numeric ? "font-mono" : "leading-relaxed")}>{after}</span>
+            </div>
+          );
+        })}
       </div>
-      {rows.map(([k, before, after]) => (
-        <div key={k} className="grid gap-1 border-b border-line px-6 py-4 last:border-0 md:grid-cols-[1.1fr_1fr_1.4fr] md:gap-6">
-          <span className="text-[15px] font-medium text-fg">{k}</span>
-          <span className={numeric ? "font-mono text-[14px] text-fg-3 line-through decoration-fail/60" : "text-[14px] text-fg-3 line-through decoration-fail/60"}>
-            {before}
-          </span>
-          <span className={numeric ? "font-mono text-[14px] text-fg" : "text-[14px] leading-relaxed text-fg"}>{after}</span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -136,8 +153,10 @@ export default function ScrapsPage() {
         </Prose>
         <div className="mt-8 grid gap-3 md:grid-cols-3">
           {RENDERS.map((r) => (
-            <figure key={r.src} className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-white shadow-[var(--shadow-e2)]">
-              <Image src={r.src} alt={r.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+            <figure key={r.src} className="card rounded-[24px] p-2">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[16px]">
+                <Image src={r.src} alt={r.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              </div>
             </figure>
           ))}
         </div>
@@ -146,7 +165,7 @@ export default function ScrapsPage() {
           href="/scraps/Scraps-Case-Study-Nick-Diaz.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-[15px] font-medium text-on-fg transition-colors hover:bg-fg/85"
+          className="press mt-10 inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-[15px] font-medium text-on-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(12_13_16/0.2)] hover:bg-fg/85"
         >
           Read the full case study (PDF) <ArrowUpRight size={16} aria-hidden />
         </a>

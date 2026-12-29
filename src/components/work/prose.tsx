@@ -17,14 +17,14 @@ export function Prose({ children, className }: { children: ReactNode; className?
 }
 
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-[20px] bg-white p-5 shadow-[var(--shadow-e2)] ring-1 ring-line sm:p-7", className)}>{children}</div>;
+  return <div className={cn("card rounded-[24px] p-5 sm:p-7", className)}>{children}</div>;
 }
 
 export function Numbered({ items }: { items: ReactNode[] }) {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-[20px] bg-line ring-1 ring-line md:grid-cols-2">
+    <ol className="card grid overflow-hidden rounded-[24px] md:grid-cols-2">
       {items.map((it, i) => (
-        <li key={i} className="flex gap-4 bg-white px-5 py-5 sm:px-6 md:[&:last-child:nth-child(odd)]:col-span-2">
+        <li key={i} className="flex gap-4 border-b border-line px-5 py-5 last:border-0 sm:px-6 md:odd:border-r md:[&:nth-last-child(2):nth-child(odd)]:border-b-0 md:[&:last-child:nth-child(odd)]:col-span-2 md:[&:last-child:nth-child(odd)]:border-r-0">
           <span className="font-mono text-[12px] leading-6 text-fg-3">{String(i + 1).padStart(2, "0")}</span>
           <span className="text-[15px] leading-relaxed text-fg-2">{it}</span>
         </li>
@@ -51,7 +51,7 @@ export function Bullets({ items, tone }: { items: ReactNode[]; tone?: "pass" | "
 
 export function Table({ head, rows, numeric }: { head: string[]; rows: ReactNode[][]; numeric?: boolean }) {
   return (
-    <div className="overflow-x-auto rounded-[14px] bg-white ring-1 ring-line">
+    <div className="card overflow-x-auto rounded-[20px]">
       <table className="w-full min-w-[520px] text-left text-[14px]">
         <thead>
           <tr className="border-b border-line text-[12px] text-fg-3">
@@ -81,7 +81,7 @@ export function Table({ head, rows, numeric }: { head: string[]; rows: ReactNode
 /** A side note that sits next to the number it qualifies. */
 export function Note({ label = "Caveat", children, className }: { label?: string; children: ReactNode; className?: string }) {
   return (
-    <p className={cn("rounded-[14px] bg-well px-4 py-3 text-[14px] leading-relaxed text-fg-2 ring-1 ring-line", className)}>
+    <p className={cn("well rounded-[14px] px-4 py-3 text-[14px] leading-relaxed text-fg-2", className)}>
       <span className="mr-2 font-mono text-[12px] text-accent">{label}</span>
       {children}
     </p>

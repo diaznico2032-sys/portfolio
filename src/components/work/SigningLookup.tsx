@@ -5,7 +5,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Segmented from "@/components/ui/Segmented";
 import { fmtFee, fmtRev, fold, loadSignings, type SigningPayload, type SigningRow } from "@/lib/signings";
-import { cn, spring } from "@/lib/utils";
+import { cn, easeOut } from "@/lib/utils";
 
 // Every graded signing from the Nov 2026 model run (public/data/signings.json, sorted by brand percentile).
 type Row = SigningRow;
@@ -70,10 +70,10 @@ export default function SigningLookup() {
   };
 
   return (
-    <div className="rounded-2xl border border-hairline bg-white p-4">
+    <div>
       <label className="relative block">
         <span className="sr-only">Search signings by player or club</span>
-        <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-mute" aria-hidden />
+        <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-3" aria-hidden />
         <input
           type="search"
           value={q}
@@ -82,7 +82,7 @@ export default function SigningLookup() {
             reset();
           }}
           placeholder="Search a player or club"
-          className="h-11 w-full rounded-full border border-hairline-strong bg-slate-900/[0.03] pl-10 pr-4 text-[14px] text-ink placeholder:text-mute focus:border-blue/50 focus:outline-none focus:ring-4 focus:ring-blue/10"
+          className="well h-11 w-full rounded-full pl-11 pr-4 text-[14px] text-fg outline-none transition-[box-shadow] duration-150 placeholder:text-fg-3 focus:shadow-[var(--elev-well),0_0_0_2px_var(--accent),0_0_0_6px_rgb(47_69_255/0.12)]"
         />
       </label>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -104,7 +104,7 @@ export default function SigningLookup() {
               setSort(e.target.value as Sort);
               reset();
             }}
-            className="h-8 rounded-full border border-hairline-strong bg-white px-3 text-[12px] text-ink focus:border-blue/50 focus:outline-none"
+            className="card h-8 rounded-full px-3 text-[12px] text-fg outline-none focus-visible:shadow-[var(--elev-card),0_0_0_2px_var(--accent)]"
           >
             <option value="brand">Brand impact</option>
             <option value="fee">Transfer fee</option>
@@ -117,7 +117,7 @@ export default function SigningLookup() {
         {!data && !error && (
           <div className="space-y-1.5" aria-label="Loading signings">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-12 animate-pulse rounded-xl bg-slate-900/[0.04]" />
+              <div key={i} className="h-12 animate-pulse rounded-[12px] bg-fg/[0.04] motion-reduce:animate-none" />
             ))}
           </div>
         )}
@@ -127,7 +127,7 @@ export default function SigningLookup() {
             <p className="mb-2 text-[12px] text-mute">
               {results.length.toLocaleString()} of {data.rows.length.toLocaleString()} signings
             </p>
-            <ul className="divide-y divide-hairline overflow-hidden rounded-xl border border-hairline">
+            <ul className="divide-y divide-line overflow-hidden rounded-[16px] shadow-[0_0_0_1px_var(--line)]">
               {results.slice(0, limit).map((i) => {
                 const r = data.rows[i];
                 const isOpen = open === i;
@@ -137,12 +137,12 @@ export default function SigningLookup() {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="grid w-full grid-cols-[1fr_auto_auto] items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-slate-900/[0.025]"
+                      className="grid w-full grid-cols-[1fr_auto_auto] items-center gap-3 px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-fg/[0.03]"
                     >
                       <span className="min-w-0">
                         <span className="block truncate text-[14px] font-medium text-ink">
                           {r[0]}
-                          {r[16] === 1 && <span className="ml-2 rounded-full bg-slate-900/[0.05] px-2 py-0.5 text-[10px] font-normal text-mute">provisional</span>}
+                          {r[16] === 1 && <span className="ml-2 rounded-full bg-fg/[0.05] px-2 py-0.5 text-[10px] font-normal text-fg-3">provisional</span>}
                         </span>
                         <span className="block truncate text-[12px] text-mute">
                           {r[1] ? `${r[1]} → ` : ""}
@@ -154,7 +154,7 @@ export default function SigningLookup() {
                         <span className={cn("w-4 text-center font-mono text-[15px] font-medium", tone(r[5]))} title="Brand impact grade">
                           {r[5]}
                         </span>
-                        <ChevronDown size={16} className={cn("text-mute transition-transform", isOpen && "rotate-180")} aria-hidden />
+                        <ChevronDown size={16} className={cn("text-fg-3 transition-transform duration-200 ease-[var(--ease-out)]", isOpen && "rotate-180")} aria-hidden />
                       </span>
                     </button>
                     <AnimatePresence initial={false}>
@@ -163,7 +163,7 @@ export default function SigningLookup() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={spring}
+                          transition={{ duration: 0.22, ease: easeOut }}
                           className="overflow-hidden"
                         >
                           <Detail r={r} />
@@ -179,7 +179,7 @@ export default function SigningLookup() {
               <button
                 type="button"
                 onClick={() => setLimit((l) => l + PAGE)}
-                className="mt-3 h-10 w-full rounded-full bg-slate-900/[0.05] text-[13px] font-medium text-ink transition-colors hover:bg-slate-900/[0.08]"
+                className="press mt-3 h-10 w-full rounded-full bg-fg/[0.05] text-[13px] font-medium text-fg hover:bg-fg/[0.08]"
               >
                 Show more ({(results.length - limit).toLocaleString()} left)
               </button>
@@ -199,13 +199,13 @@ function Detail({ r }: { r: Row }) {
     ["Associations", r[13]],
   ];
   return (
-    <div className="grid gap-4 bg-slate-900/[0.02] px-3 pb-4 pt-2 sm:grid-cols-2">
+    <div className="well grid gap-4 px-3.5 pb-4 pt-3 sm:grid-cols-2">
       <div>
         <div className="flex items-baseline justify-between text-[12px]">
           <span className="text-slate">Brand impact percentile</span>
           <span className="font-mono text-ink">{r[6]}</span>
         </div>
-        <div className="relative mt-1.5 h-2 overflow-hidden rounded-full bg-slate-900/[0.06]">
+        <div className="relative mt-1.5 h-2 overflow-hidden rounded-full bg-track">
           <div className="absolute inset-y-0 rounded-full bg-blue/25" style={{ left: `${r[7]}%`, width: `${Math.max(r[8] - r[7], 1)}%` }} />
           <div className="absolute inset-y-0 left-0 rounded-full bg-blue" style={{ width: `${Math.max(r[6], 1.5)}%` }} />
         </div>
@@ -226,7 +226,7 @@ function Detail({ r }: { r: Row }) {
       </div>
       <ul className="grid grid-cols-2 content-start gap-1.5">
         {dims.map(([label, g]) => (
-          <li key={label} className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[12px]">
+          <li key={label} className="card flex items-center justify-between rounded-[10px] px-2.5 py-1.5 text-[12px]">
             <span className="text-slate">{label}</span>
             <span className={cn("font-mono font-medium", tone(g))}>{g ?? "–"}</span>
           </li>

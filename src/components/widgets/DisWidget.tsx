@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
-import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type Dispatch, type KeyboardEvent, type PointerEvent, type SetStateAction } from "react";
 import RollingNumber from "@/components/ui/RollingNumber";
 import Slider from "@/components/ui/Slider";
 import { cn, spring } from "@/lib/utils";
@@ -71,29 +71,19 @@ const PricePlot = memo(function PricePlot({ changed, predPath }: { changed: bool
               {TICKS.map((t) => (
                 <line key={t} x1={0} x2={VB_W} y1={yOf(t)} y2={yOf(t)} className="stroke-line" vectorEffect="non-scaling-stroke" />
               ))}
-              <motion.path
+              <path
                 d={BASE_PATH}
                 fill="none"
-                className="stroke-accent"
+                className={cn("stroke-accent transition-opacity duration-200 ease-[var(--ease-out)]", changed ? "opacity-100" : "opacity-0")}
                 strokeOpacity={0.5}
                 strokeWidth={1.25}
                 strokeDasharray="4 4"
                 vectorEffect="non-scaling-stroke"
-                initial={false}
-                animate={{ opacity: changed ? 1 : 0 }}
-                transition={spring}
               />
               <path d={ACTUAL_PATH} fill="none" className="stroke-fg" strokeOpacity={0.7} strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              <motion.path
-                fill="none"
-                className="stroke-accent"
-                strokeWidth={1.5}
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-                initial={false}
-                animate={{ d: predPath }}
-                transition={spring}
-              />
+              {/* Direct manipulation: the modeled line follows the slider 1:1. Springing a ~260-point path re-interpolated
+                  the whole string every frame and lagged behind the thumb. */}
+              <path d={predPath} fill="none" className="stroke-accent" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </svg>
   );
 });
@@ -213,24 +203,29 @@ export default function DisWidget() {
           >
             <PricePlot changed={changed} predPath={predPath} />
 
-            <motion.div
+            {/* The crosshair snaps week to week under the pointer (transform only, no spring to lag behind it);
+                only its appearance fades. */}
+            <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 w-px bg-fg/30"
-              initial={false}
-              animate={{ x: `${pctX(idx)}cqw`, opacity: hover === null ? 0 : 1 }}
-              transition={spring}
+              className={cn(
+                "pointer-events-none absolute inset-y-0 left-0 w-px bg-fg/30 transition-opacity duration-150 ease-[var(--ease-out)]",
+                hover === null ? "opacity-0" : "opacity-100",
+              )}
+              style={{ transform: `translateX(${pctX(idx)}cqw)` }}
             />
             {[
               { v: row[1], cls: "bg-fg" },
               { v: pred[idx], cls: "bg-accent" },
             ].map((d, i) => (
-              <motion.span
+              <span
                 key={i}
                 aria-hidden
-                className={cn("pointer-events-none absolute left-0 top-0 -ml-[4.5px] -mt-[4.5px] size-[9px] rounded-full ring-2 ring-surface", d.cls)}
-                initial={false}
-                animate={{ x: `${pctX(idx)}cqw`, y: `${pctY(d.v)}cqh`, opacity: hover === null ? 0 : 1, scale: hover === null ? 0.5 : 1 }}
-                transition={spring}
+                className={cn(
+                  "pointer-events-none absolute left-0 top-0 -ml-[4.5px] -mt-[4.5px] size-[9px] rounded-full ring-2 ring-surface transition-opacity duration-150 ease-[var(--ease-out)]",
+                  hover === null ? "opacity-0" : "opacity-100",
+                  d.cls,
+                )}
+                style={{ transform: `translate(${pctX(idx)}cqw, ${pctY(d.v)}cqh)` }}
               />
             ))}
           </div>
@@ -244,8 +239,18 @@ export default function DisWidget() {
         </div>
       </div>
 
-      {/* Drivers */}
-      <div className="mt-6 grid gap-5 border-t border-line pt-5 sm:grid-cols-3">
+      <Drivers s={s} setS={setS} changed={changed} />
+      <CoefTable />
+    </div>
+  );
+}
+
+/* Split out and memoized so scrubbing the chart (a re-render per week) doesn't re-render the sliders or the table. */
+const Drivers = memo(function Drivers({ s, setS, changed }: { s: Scenario; setS: Dispatch<SetStateAction<Scenario>>; changed: boolean }) {
+  return (
+    <>
+      {/* Drivers: a recessed tray of controls under the chart */}
+      <div className="well mt-6 grid gap-5 rounded-[16px] px-4 pb-4 pt-3.5 sm:grid-cols-3 sm:px-5">
         <Slider
           label="S&P 500 index"
           value={s.spx}
@@ -279,25 +284,28 @@ export default function DisWidget() {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-        <motion.button
+        <button
           type="button"
           onClick={() => setS(BASE)}
           disabled={!changed}
-          whileTap={changed ? { scale: 0.96 } : undefined}
-          transition={spring}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-2 px-4 text-[13px] font-medium text-fg transition-[opacity,background-color] hover:bg-fg/[0.06] disabled:opacity-40 disabled:hover:bg-transparent"
+          className="press inline-flex h-9 items-center gap-1.5 rounded-full border border-line-2 px-4 text-[13px] font-medium text-fg hover:bg-fg/[0.06] disabled:pointer-events-none disabled:opacity-40"
         >
           <motion.span animate={{ rotate: changed ? 0 : -180 }} transition={spring} className="inline-flex">
             <RotateCcw size={14} aria-hidden />
           </motion.span>
           Reset
-        </motion.button>
+        </button>
         <p className="text-[12px] text-fg-3">
           F-statistic <span className="font-medium text-fg">2,261</span> · p &lt; 0.001
         </p>
       </div>
+    </>
+  );
+});
 
-      {/* The fitted coefficients the sliders are moving through */}
+/* The fitted coefficients the sliders are moving through. Static. */
+const CoefTable = memo(function CoefTable() {
+  return (
       <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[440px] text-left text-[12.5px]">
           <caption className="sr-only">Regression coefficients</caption>
@@ -321,6 +329,5 @@ export default function DisWidget() {
           </tbody>
         </table>
       </div>
-    </div>
   );
-}
+});

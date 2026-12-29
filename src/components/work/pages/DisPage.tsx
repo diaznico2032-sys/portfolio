@@ -1,14 +1,24 @@
 import type { ReactNode } from "react";
 import { Bullets, Panel, Section } from "@/components/work/prose";
 import DisWidget from "@/components/widgets/DisWidget";
+import { cn } from "@/lib/utils";
 
 // Source: Downloads/DIS_Linear_Regression_Model.pdf (statsmodels OLS summary, run Feb 16, 2026) and the Colab script.
 
-/** A notebook cell: a gutter label like Colab's, then the cell. */
-function Cell({ label, children }: { label: string; children: ReactNode }) {
+/** A notebook cell: a gutter label like Colab's, a node on the notebook's rail, then the cell. */
+function Cell({ label, children, hero }: { label: string; children: ReactNode; hero?: boolean }) {
   return (
-    <div className="grid gap-2 md:grid-cols-[72px_1fr] md:gap-4">
-      <p className="pt-4 font-mono text-[12px] text-fg-3 md:text-right">{label}</p>
+    <div className="relative grid gap-2 md:grid-cols-[72px_1fr] md:gap-6">
+      <p className="relative pt-4 font-mono text-[12px] text-fg-3 md:pr-5 md:text-right">
+        {label}
+        <span
+          aria-hidden
+          className={cn(
+            "absolute right-[-4px] top-[21px] hidden size-[9px] rounded-full md:block",
+            hero ? "bg-accent shadow-[0_0_0_4px_rgb(47_69_255/0.14)]" : "bg-canvas shadow-[0_0_0_1.5px_var(--fg-3)]",
+          )}
+        />
+      </p>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -24,7 +34,9 @@ const COEFS: [string, string, string, string, string][] = [
 export default function DisPage() {
   return (
     <>
-      <section aria-label="The model" className="site-wrap space-y-5 py-8 sm:py-12">
+      <section aria-label="The model" className="site-wrap relative space-y-5 py-8 sm:py-12">
+        {/* One continuous rail through every cell's node: the notebook reads as a single run. */}
+        <span aria-hidden className="absolute bottom-12 left-[71.5px] top-[74px] hidden w-px bg-line-2 md:block" />
         <Cell label="In [1]">
           <Panel className="font-mono text-[14px] text-fg sm:text-[15px]">
             DIS<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub>·S&amp;P500<sub>t</sub> + β<sub>2</sub>·NFLX<sub>t</sub> + β<sub>3</sub>·TNX<sub>t</sub> + ε<sub>t</sub>
@@ -34,7 +46,7 @@ export default function DisPage() {
           </Panel>
         </Cell>
         <Cell label="Out [1]">
-          <div className="overflow-x-auto rounded-[20px] bg-white shadow-[var(--shadow-e2)] ring-1 ring-line">
+          <div className="card overflow-x-auto rounded-[24px]">
             <table className="w-full min-w-[560px] text-left font-mono text-[13px]">
               <thead>
                 <tr className="border-b border-line text-[12px] text-fg-3">
@@ -69,8 +81,8 @@ export default function DisPage() {
             associations rather than effects.
           </p>
         </Cell>
-        <Cell label="In [2]">
-          <Panel className="@container">
+        <Cell label="In [2]" hero>
+          <Panel className="@container sm:p-8">
             <DisWidget />
           </Panel>
         </Cell>
@@ -94,13 +106,13 @@ export default function DisPage() {
       </Section>
 
       <Section title="What I'd change">
-        <ol className="grid gap-px overflow-hidden rounded-[20px] bg-line ring-1 ring-line md:grid-cols-3">
+        <ol className="card grid overflow-hidden rounded-[24px] md:grid-cols-3">
           {[
             ["Model returns", "Daily returns instead of price levels, which removes the shared trend that inflates R²."],
             ["Hold out a year", "Fit on four years, test on the last one, and check the residuals for autocorrelation."],
             ["Add Disney's own drivers", "Park attendance or Disney+ subscribers, so the model explains Disney rather than the market."],
           ].map(([k, v], i) => (
-            <li key={k} className="bg-white px-5 py-5">
+            <li key={k} className="border-b border-line px-5 py-5 last:border-0 md:border-b-0 md:border-r md:last:border-r-0">
               <p className="font-mono text-[12px] text-fg-3">{String(i + 1).padStart(2, "0")}</p>
               <p className="mt-2 text-[16px] font-semibold tracking-[-0.01em]">{k}</p>
               <p className="mt-1 text-[14px] leading-relaxed text-fg-2">{v}</p>

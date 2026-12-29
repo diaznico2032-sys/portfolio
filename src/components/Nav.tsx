@@ -16,27 +16,45 @@ let darkNow = false;
 const darkListeners = new Set<() => void>();
 let observer: IntersectionObserver | null = null;
 let visible = new Set<Element>();
+let resizeFrame = 0;
+
+function setDark(next: boolean) {
+  if (next === darkNow) return;
+  darkNow = next;
+  darkListeners.forEach((l) => l());
+}
+
+// A 1px band at the bar's height: any dark section crossing it is "under" the nav. The band is measured from the
+// viewport height, so it is rebuilt when the window resizes.
+function observe() {
+  observer?.disconnect();
+  visible = new Set();
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setDark(visible.size > 0);
+    },
+    { rootMargin: `-${NAV_Y}px 0px -${Math.max(0, window.innerHeight - NAV_Y - 1)}px 0px` },
+  );
+  document.querySelectorAll("[data-nav-dark]").forEach((el) => observer!.observe(el));
+}
+
+function onResize() {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(observe);
+}
 
 function subscribeDark(notify: () => void) {
   darkListeners.add(notify);
   if (!observer) {
-    // A 1px band at the bar's height: any dark section crossing it is "under" the nav.
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-        const next = visible.size > 0;
-        if (next !== darkNow) {
-          darkNow = next;
-          darkListeners.forEach((l) => l());
-        }
-      },
-      { rootMargin: `-${NAV_Y}px 0px -${Math.max(0, window.innerHeight - NAV_Y - 1)}px 0px` },
-    );
-    document.querySelectorAll("[data-nav-dark]").forEach((el) => observer!.observe(el));
+    observe();
+    window.addEventListener("resize", onResize, { passive: true });
   }
   return () => {
     darkListeners.delete(notify);
     if (!darkListeners.size && observer) {
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(resizeFrame);
       observer.disconnect();
       observer = null;
       visible = new Set();
@@ -50,7 +68,7 @@ function subscribeScroll(notify: () => void) {
   return () => window.removeEventListener("scroll", notify);
 }
 
-const link = "rounded-full px-3 py-2 text-[14px] font-medium transition-colors duration-200 hover:bg-[var(--nav-hover)]";
+const link = "press rounded-full px-3 py-2 text-[14px] font-medium hover:bg-[var(--nav-hover)]";
 
 export default function Nav({ resumeHref }: { resumeHref: string | null }) {
   const scrolled = useSyncExternalStore(subscribeScroll, () => window.scrollY > 8, () => false);
@@ -87,8 +105,10 @@ export default function Nav({ resumeHref }: { resumeHref: string | null }) {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "ml-1 inline-flex h-10 items-center rounded-full px-4 text-[14px] font-medium transition-colors duration-200",
-                dark ? "bg-white text-[#0c0d10] hover:bg-white/90" : "bg-[#0c0d10] text-white hover:bg-[#0c0d10]/85",
+                "press ml-1 inline-flex h-10 items-center rounded-full px-4 text-[14px] font-medium",
+                dark
+                  ? "bg-white text-[#0c0d10] shadow-[inset_0_-1px_0_rgb(12_13_16/0.12)] hover:bg-white/90"
+                  : "bg-[#0b0c0f] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(12_13_16/0.2)] hover:bg-[#0b0c0f]/85",
               )}
             >
               Resume

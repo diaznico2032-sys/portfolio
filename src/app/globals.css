@@ -1,31 +1,45 @@
 @import "tailwindcss" source("../");
 
 /*
- * Direction B, "Daylight Chrome" (DESIGN.md).
- *   bg-0 #EEF0F3 page · bg-1 #FFFFFF surfaces · bg-2 #F6F7F9 wells · bg-inv #0C0D10 the one dark band
- *   One accent: cobalt #2F45FF (#9AA6FF on dark). Project colours are edges and chart series only.
+ * Direction B, "Silver Layered" (DESIGN.md).
+ * Four tiers, one light source above and slightly in front:
+ *   L0 canvas #E8EAEE + a fixed ambient light field and grain  (.ambient, layout.tsx)
+ *   L1 well   #DFE2E7, recessed                                   (@utility well)
+ *   L2 card   #FCFCFD, hairline + top highlight + two shadows     (@utility card)
+ *   L3 glass  the nav and popovers, blurred over L0               (@utility glass, .nav-bar)
+ * One accent: cobalt #2F45FF (#9AA6FF on the dark band). Project colours are edges and chart series only.
  */
 @theme {
-  --color-canvas: #eef0f3;
+  --color-canvas: #e8eaee;
   --color-inv: #0c0d10;
-  --color-inv-2: #16171b;
+  --color-inv-2: #15161a;
 
   --font-sans: var(--font-switzer), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Elevation ladder: one light source, above and slightly in front. */
+  /* Radius math: inner = outer − padding. Card 24 / p-3 → 12; panel 20 / p-2 → 12. */
+  --radius-card: 24px;
+  --radius-panel: 20px;
+  --radius-inner: 12px;
+  --radius-control: 10px;
+  --radius-thumb: 8px;
+
+  /* Kept for the widgets; new work uses the surface recipes below. */
   --shadow-e1: 0 1px 2px rgb(12 13 16 / 0.06), 0 1px 1px rgb(12 13 16 / 0.04);
-  --shadow-e2: 0 6px 16px -4px rgb(12 13 16 / 0.08), 0 1px 2px rgb(12 13 16 / 0.06);
-  --shadow-e3: 0 18px 44px -14px rgb(12 13 16 / 0.18), 0 2px 6px rgb(12 13 16 / 0.06);
-  --shadow-e4: 0 32px 80px -24px rgb(12 13 16 / 0.32);
-  /* Older names, still used inside the widgets. */
+  --shadow-e2: 0 1px 2px rgb(12 13 16 / 0.05), 0 12px 32px -14px rgb(12 13 16 / 0.16);
+  --shadow-e3: 0 2px 4px rgb(12 13 16 / 0.05), 0 24px 48px -18px rgb(12 13 16 / 0.24);
+  --shadow-e4: 0 2px 6px rgb(12 13 16 / 0.06), 0 40px 80px -28px rgb(12 13 16 / 0.34);
   --shadow-card: var(--shadow-e2);
   --shadow-stage: var(--shadow-e3);
   --shadow-lift: var(--shadow-e3);
   --shadow-thumb: 0 1px 3px rgb(12 13 16 / 0.22), 0 0 0 0.5px rgb(12 13 16 / 0.06);
 
-  --ease-ui: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Motion. Strong ease-out for anything entering or responding, drawer curve for on-screen travel. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-ui: var(--ease-drawer);
 }
 
 /* Resolved at the element, so they follow the nearest .surface-* ancestor. */
@@ -37,6 +51,7 @@
   --color-line-2: var(--line-2);
   --color-well: var(--well);
   --color-raised: var(--raised);
+  --color-card: var(--card);
   --color-track: var(--track);
   --color-accent: var(--accent);
   --color-pass: var(--pass);
@@ -57,23 +72,35 @@
   --color-amber: var(--warn);
 }
 
-/* Light. fg-2 8.1:1 and fg-3 4.9:1 on the page; accent 5.4:1. */
+/* Light. On the canvas: fg 16.2:1, fg-2 7.5:1, fg-3 4.9:1 (4.6:1 on a well), accent 5.1:1 (6.0:1 on a card). */
 :root,
 .surface-light {
-  --fg: #0c0d10;
-  --fg-2: #454852;
-  --fg-3: #646873;
+  --fg: #0b0c0f;
+  --fg-2: #454952;
+  --fg-3: #5f646e;
   --line: rgb(12 13 16 / 0.08);
   --line-2: rgb(12 13 16 / 0.14);
-  --well: #f6f7f9;
-  --raised: #ffffff;
-  --track: rgb(12 13 16 / 0.08);
+  --well: #dfe2e7;
+  --card: #fcfcfd;
+  --raised: #fcfcfd;
+  --track: rgb(12 13 16 / 0.09);
   --accent: #2f45ff;
   --pass: #14804a;
   --fail: #d1242f;
   --warn: #b25000;
   --on-fg: #ffffff;
-  --surface: #ffffff;
+  --surface: #fcfcfd;
+
+  /* Double-edge lighting: hairline + top highlight, then a contact shadow and an ambient one. */
+  --elev-card: 0 0 0 1px rgb(12 13 16 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(12 13 16 / 0.05),
+    0 12px 32px -14px rgb(12 13 16 / 0.16);
+  --elev-lift: 0 2px 4px rgb(12 13 16 / 0.05), 0 26px 52px -20px rgb(12 13 16 / 0.26);
+  --elev-well: inset 0 1px 2px rgb(12 13 16 / 0.07), inset 0 0 0 1px rgb(12 13 16 / 0.05);
+  --elev-float: 0 0 0 1px rgb(12 13 16 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(12 13 16 / 0.04),
+    0 12px 32px -14px rgb(12 13 16 / 0.22);
+  --glass: rgb(250 251 252 / 0.62);
+  --pill: #fcfcfd;
+  --elev-pill: 0 0 0 1px rgb(12 13 16 / 0.06), inset 0 1px 0 #fff, 0 1px 3px rgb(12 13 16 / 0.1);
 }
 
 /* Dark band. fg-2 7.6:1 and fg-3 5.2:1 on #0C0D10; accent 7.8:1. */
@@ -83,7 +110,8 @@
   --fg-3: #8a8e99;
   --line: rgb(255 255 255 / 0.08);
   --line-2: rgb(255 255 255 / 0.14);
-  --well: #16171b;
+  --well: #0f1013;
+  --card: #15161a;
   --raised: #1e2025;
   --track: rgb(255 255 255 / 0.1);
   --accent: #9aa6ff;
@@ -91,7 +119,16 @@
   --fail: #ff6b6b;
   --warn: #f0a04b;
   --on-fg: #0c0d10;
-  --surface: #16171b;
+  --surface: #15161a;
+
+  --elev-card: 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 1px rgb(0 0 0 / 0.5),
+    0 16px 40px -16px rgb(0 0 0 / 0.65);
+  --elev-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 28px 56px -20px rgb(0 0 0 / 0.75);
+  --elev-well: inset 0 1px 2px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  --elev-float: 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  --glass: rgb(22 23 27 / 0.62);
+  --pill: #2a2c32;
+  --elev-pill: 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 3px rgb(0 0 0 / 0.4);
   color: var(--fg);
   color-scheme: dark;
 }
@@ -107,8 +144,8 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+/* No background here: the fixed ambient layer (z -1) has to show through. html paints the canvas. */
 body {
-  background: var(--color-canvas);
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -133,6 +170,120 @@ body {
   p {
     text-wrap: pretty;
   }
+}
+
+/* ------------------------------------------------------------------ surfaces */
+
+@utility card {
+  background-color: var(--card);
+  box-shadow: var(--elev-card);
+}
+
+/* A card with the project's colour as a 2px top edge (set --edge). */
+@utility card-edge {
+  background-color: var(--card);
+  box-shadow: inset 0 2px 0 var(--edge), var(--elev-card);
+}
+
+@utility well {
+  background-color: var(--well);
+  box-shadow: var(--elev-well);
+}
+
+@utility glass {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: var(--elev-float);
+}
+
+/* Hover lift without animating box-shadow: the deeper shadow lives on ::after and only its opacity moves. */
+@utility lift {
+  position: relative;
+  isolation: isolate;
+  transition: transform 220ms var(--ease-out);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--elev-lift);
+    opacity: 0;
+    transition: opacity 220ms var(--ease-out);
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+  &:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 120ms;
+  }
+}
+
+/* Tactile press for buttons and pills. */
+@utility press {
+  transition-property: transform, background-color, color, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .lift::after,
+  .press {
+    transition-property: opacity, background-color, color;
+  }
+  .lift:hover,
+  .lift:active,
+  .press:active {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ ambient light (L0) */
+
+/* Painted once, fixed, never animated after its fade-in: light from above, a faint accent haze, and grain.
+   It is what the nav glass blurs, so the glass reads as glass instead of a tinted sticker. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  contain: strict;
+  background:
+    radial-gradient(1100px 560px at 18% -12%, rgb(255 255 255 / 0.85), transparent 62%),
+    radial-gradient(900px 520px at 88% -6%, rgb(47 69 255 / 0.06), transparent 64%),
+    radial-gradient(1200px 700px at 50% 120%, rgb(255 255 255 / 0.5), transparent 60%);
+  animation: ambient-in 600ms var(--ease-out) both;
+}
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes ambient-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The dark band's own light: a soft wash from above so cards on it have something to sit under. */
+.band-dark {
+  background:
+    radial-gradient(1000px 420px at 50% -10%, rgb(255 255 255 / 0.05), transparent 70%),
+    var(--color-inv);
 }
 
 /* 16, 24 then 40px gutters, up to 1280px of content. */
@@ -168,32 +319,57 @@ body {
   translate: 0 0;
 }
 
-/* ------------------------------------------------------------------ glass nav */
+/* ------------------------------------------------------------------ glass nav (L3) */
 
-/* Clear at the top of the page; frosted once anything scrolls under it. */
+/*
+ * Clear at the top of the page; once anything scrolls under it, a pre-built glass layer fades in.
+ * Only that layer's opacity animates: no box-shadow or background transition, no per-frame JS.
+ */
 .nav-bar {
-  background: transparent;
-  border: 1px solid transparent;
-  transition:
-    background-color 200ms var(--ease-ui),
-    border-color 200ms var(--ease-ui),
-    box-shadow 200ms var(--ease-ui);
+  position: relative;
+  z-index: 0;
 }
-.nav-bar[data-scrolled] {
-  background: rgb(255 255 255 / 0.66);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border-color: rgb(12 13 16 / 0.06);
+.nav-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: rgb(250 251 252 / 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 8px 24px -10px rgb(12 13 16 / 0.18);
+    0 0 0 1px rgb(12 13 16 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(12 13 16 / 0.04),
+    0 12px 32px -14px rgb(12 13 16 / 0.22);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
 }
-.nav-bar[data-scrolled][data-tone="dark"] {
-  background: rgb(22 23 27 / 0.62);
-  border-color: rgb(255 255 255 / 0.08);
+.nav-bar[data-scrolled]::before {
+  opacity: 1;
+}
+.nav-bar[data-tone="dark"]::before {
+  background-color: rgb(22 23 27 / 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 8px 28px -10px rgb(0 0 0 / 0.5);
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 16px 40px -16px rgb(0 0 0 / 0.7);
+}
+
+/* ------------------------------------------------------------------ hero artifact stack */
+
+.stack-layer {
+  animation: stack-in 560ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 70ms + 80ms);
+}
+@keyframes stack-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
 }
 
 /* ------------------------------------------------------------------ work rail (components/work/WorkRail) */
@@ -210,14 +386,31 @@ body {
 .rail-card {
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
-  background: var(--color-inv-2);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #17181c, #131418);
   box-shadow:
     inset 0 2px 0 var(--edge),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 3px 0 rgb(255 255 255 / 0.04);
 }
 .rail-closed {
   display: none;
+}
+.rail-sheen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.02) 55%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+.rail-card[data-hover] .rail-sheen {
+  opacity: 1;
 }
 
 @media (min-width: 1100px) {
@@ -235,24 +428,24 @@ body {
     inset: 0 auto 0 0;
     width: var(--o);
     transform: translate3d(calc(var(--i) * (var(--c) + var(--g)) + var(--after) * (var(--o) - var(--c))), 0, 0);
-    clip-path: inset(0 calc(var(--o) - var(--c)) 0 0 round 20px);
+    clip-path: inset(0 calc(var(--o) - var(--c)) 0 0 round 24px);
     transition:
-      transform 560ms var(--ease-ui),
-      clip-path 560ms var(--ease-ui);
+      transform 460ms var(--ease-drawer),
+      clip-path 460ms var(--ease-drawer);
     cursor: pointer;
   }
   .rail-card[data-open] {
-    clip-path: inset(0 0 0 0 round 20px);
+    clip-path: inset(0 0 0 0 round 24px);
     cursor: auto;
   }
   .rail-open {
     height: 100%;
     opacity: 0;
-    transition: opacity 180ms ease;
+    transition: opacity 160ms var(--ease-out);
   }
   .rail-card[data-open] .rail-open {
     opacity: 1;
-    transition: opacity 320ms ease 140ms;
+    transition: opacity 280ms var(--ease-out) 120ms;
   }
   .rail-closed {
     display: block;
@@ -260,7 +453,7 @@ body {
     inset: 0 auto 0 0;
     width: var(--c);
     z-index: 2;
-    transition: opacity 200ms ease;
+    transition: opacity 180ms var(--ease-out);
   }
   .rail-card[data-open] .rail-closed {
     opacity: 0;
@@ -273,25 +466,42 @@ body {
   .rail-closed {
     transition: none !important;
   }
+  .rail-sheen {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ deck theater (components/work/DeckViewer) */
+
+.deck-stage {
+  background:
+    radial-gradient(60% 55% at 50% 38%, rgb(255 255 255 / 0.07), transparent 72%),
+    radial-gradient(120% 60% at 50% 100%, rgb(0 0 0 / 0.5), transparent 70%),
+    var(--color-inv);
+}
+.deck-slide {
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
 }
 
 /* ------------------------------------------------------------------ view transitions (project title morph, page slides) */
 
 ::view-transition-group(.morph) {
   animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  animation-timing-function: var(--ease-drawer);
 }
 ::view-transition-old(.nav-forward),
 ::view-transition-old(.nav-back) {
-  animation: 160ms ease-out both vt-fade reverse;
+  animation: 140ms var(--ease-out) both vt-fade reverse;
 }
 ::view-transition-new(.nav-forward) {
   animation:
-    260ms ease-out 80ms both vt-fade,
-    420ms cubic-bezier(0.32, 0.72, 0, 1) both vt-rise;
+    240ms var(--ease-out) 60ms both vt-fade,
+    380ms var(--ease-out) both vt-rise;
 }
 ::view-transition-new(.nav-back) {
-  animation: 260ms ease-out 80ms both vt-fade;
+  animation: 240ms var(--ease-out) 60ms both vt-fade;
 }
 @keyframes vt-fade {
   from {
@@ -301,13 +511,6 @@ body {
 @keyframes vt-rise {
   from {
     transform: translateY(12px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
   }
 }
 
@@ -345,8 +548,23 @@ body {
   scrollbar-color: rgb(12 13 16 / 0.16) transparent;
 }
 
+/* ------------------------------------------------------------------ reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ambient,
+  .stack-layer {
+    animation: none;
+  }
+  .deck-slide {
+    transition-property: opacity;
+    transform: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
