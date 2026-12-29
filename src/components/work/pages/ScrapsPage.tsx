@@ -25,10 +25,10 @@ const DECISIONS: [string, string, string][] = [
 ];
 
 const PALETTE = [
-  { name: "Forest", hex: "#245430", use: "Wordmark, headlines, body text" },
-  { name: "Moss", hex: "#3C6C48", use: "Subheads, icons, second data series" },
-  { name: "Linen", hex: "#F5F3EC", use: "Surfaces" },
-  { name: "Turmeric", hex: "#E3A33B", use: "Buttons, one callout per view" },
+  { name: "Forest", hex: "#245430", use: "Text" },
+  { name: "Moss", hex: "#3C6C48", use: "Subheads and icons" },
+  { name: "Linen", hex: "#F5F3EC", use: "Surface" },
+  { name: "Turmeric", hex: "#E3A33B", use: "Callouts" },
 ];
 
 const RENDERS = [
@@ -63,16 +63,8 @@ export default function ScrapsPage() {
   return (
     <>
       <Section title="The course plan, redlined">
-        <Prose>
-          <p>
-            Our team&apos;s plan projected $3.72M of revenue in Year 1 on a $4.05 acquisition cost. Rebuilt on 2026 benchmarks, the same
-            product reaches $1.41M by Year 3, and only if creators, not ads, do the selling. Marketing profit is what&apos;s left after
-            product, shipping and marketing, before salaries and overhead.
-          </p>
-        </Prose>
-        <div className="mt-8">
-          <Redline rows={NUMBERS} numeric />
-        </div>
+        <Redline rows={NUMBERS} numeric />
+        <p className="mt-3 text-[13px] text-fg-3">Marketing profit: revenue minus product, shipping and marketing, before overhead.</p>
         <div className="mt-6">
           <Redline rows={DECISIONS} />
         </div>
@@ -81,11 +73,10 @@ export default function ScrapsPage() {
       <Section title="What didn't add up">
         <Numbered
           items={[
-            "Acquisition cost: the plan implies $4.05 per customer. Meta's median cost per purchase for home & garden brands is $47.93, about 12× higher.",
-            "Order size: an order collects $34.98, 32% of the $110.41 home & garden average. Benchmark ad costs are paid back by orders three times this size.",
-            "The plan counted the $9.99 shipping fee as revenue, which lifted gross margin from about 81% to 86%.",
-            "The plan contradicts itself, with two ending-cash figures and three different unit costs.",
-            "It bought capacity before demand: a $195K molding line and six assembly staff before a single sale.",
+            "Acquisition cost: $4.05 per customer, against Meta's $47.93 median for home & garden brands.",
+            "Order size: $34.98, 32% of the $110.41 home & garden average. Benchmark ad costs are paid back by orders three times larger.",
+            "The $9.99 shipping fee was counted as revenue, lifting gross margin from about 81% to 86%.",
+            "Two ending-cash figures and three different unit costs in one plan.",
           ]}
         />
       </Section>
@@ -98,17 +89,15 @@ export default function ScrapsPage() {
           <div className="lg:col-span-5">
             <Prose>
               <p>
-                At benchmark rates a paid-social customer costs $29–$36 against a value of about $14. Screened TikTok Shop creators bring
-                that to $2.57, so creators sell and ads amplify.
+                Paid social: $29–$36 per customer, against a customer value of about $14. Screened TikTok Shop creators: $2.57.
               </p>
             </Prose>
             <div className="mt-6">
               <Bullets
                 items={[
-                  "$20K a month gives each paid platform about 50 purchases a week, the volume TikTok and Meta say an ad group needs to exit its learning phase.",
-                  "Two passing months, not one: one month can be a single viral video, creators have up to 14 days to post, and two months pin acquisition cost within about ±7%.",
-                  "Scaling steps are capped at 20% a month, because bigger budget jumps restart the learning phase.",
-                  "$325K covers the $274K Year-1 cash need if no gate ever passes, plus two months of fixed costs to wind down.",
+                  "Two passing months before spend grows, since one good month can be a single viral video.",
+                  "Growth capped at 20% a month; bigger jumps restart the ad platforms' learning phase.",
+                  "$325K covers the $274K Year-1 cash need if no gate passes, plus two months to wind down.",
                 ]}
               />
             </div>
@@ -140,14 +129,14 @@ export default function ScrapsPage() {
             </Panel>
           ))}
         </div>
-        <p className="mt-4 text-[13px] text-fg-3">Segment facts come from the original plan; the names and day-to-day details are illustrations built on them.</p>
+        <p className="mt-4 text-[13px] text-fg-3">Names are illustrative.</p>
       </Section>
 
       <Section title="Brand">
         <Prose>
           <p>
-            The identity keeps the team&apos;s dark-green logo and adds one warm accent. The brand line comes from the team&apos;s plan:{" "}
-            <span className="text-fg">Keep Cooking. Skip the Trip.</span>
+            Logo green and the brand line (<span className="text-fg">Keep Cooking. Skip the Trip.</span>) are the team&apos;s; I added
+            the Turmeric accent.
           </p>
         </Prose>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -169,7 +158,7 @@ export default function ScrapsPage() {
             </figure>
           ))}
         </div>
-        <p className="mt-3 text-[13px] text-fg-3">AI renders made from the team&apos;s CAD model.</p>
+        <p className="mt-3 text-[13px] text-fg-3">AI renders from the team&apos;s CAD.</p>
         <a
           href="/scraps/Scraps-Case-Study-Nick-Diaz.pdf"
           target="_blank"

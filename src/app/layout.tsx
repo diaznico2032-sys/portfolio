@@ -7,9 +7,9 @@ import { SITE_URL } from "@/lib/siteUrl";
 import "./globals.css";
 
 const description =
-  "Nicolas Diaz studies marketing and economics at JMU (class of 2028) and tests marketing ideas against real data. Open to summer 2027 internships.";
+  "Nicolas Diaz studies marketing and economics at JMU, class of 2028. Sports and entertainment marketing, checked against real data. Open to summer 2027 internships.";
 
-const title = "Nicolas Diaz | Marketing & Analytics, James Madison University";
+const title = "Nicolas Diaz | Marketing & Economics, James Madison University";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

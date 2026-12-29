@@ -58,7 +58,8 @@ export default function DeckViewer({ slides, base }: { slides: string[]; base: s
           <span className="font-mono text-[13px] text-fg-3">
             {index + 1} / {slides.length}
           </span>
-          <span className="ml-3 text-fg">{slides[index]}</span>
+          {/* The slide's own headline says this; keep it for screen readers only. */}
+          <span className="sr-only">{slides[index]}</span>
         </p>
         <button type="button" aria-label="Next slide" onClick={() => go(index + 1)} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/[0.06] text-fg ring-1 ring-line transition-colors hover:bg-white/[0.12]">
           <ChevronRight size={18} aria-hidden />

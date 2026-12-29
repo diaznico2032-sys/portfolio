@@ -7,11 +7,11 @@ import { site } from "@/lib/content";
 // Source: temp_llc/narrateiq/NARRATEIQ_RESUME_AUDIT.md (2026-11-17), billing/stripe_billing.py, sales_assets/.
 
 const STEPS = [
-  { k: "Fetch", body: "Google Ads and Meta through their APIs, or a CSV export for agencies without API access." },
-  { k: "Check", body: "Python recalculates CPA, CTR and ROAS from raw counts. If a platform's own total is off by more than 2%, the recalculated number wins and the mismatch is logged." },
-  { k: "Gate", body: "A CTR drop becomes an alert only if both weeks had 1,000+ impressions and a two-proportion z-test clears 95%. CPA and ROAS alerts need 5+ conversions in both weeks." },
-  { k: "Write", body: "Claude gets the finished numbers and writes a seven-section report that opens with one recommended action. Python checks every section is there and retries if not." },
-  { k: "Send", body: "A branded HTML email through SendGrid, and a PDF saved to the agency's dashboard." },
+  { k: "Fetch", body: "Google Ads and Meta by API, or a CSV export." },
+  { k: "Check", body: "Recalculates CPA, CTR and ROAS from raw counts. A platform total off by more than 2% is overruled and logged." },
+  { k: "Gate", body: "A CTR drop alerts only if both weeks had 1,000+ impressions and a z-test clears 95%. CPA and ROAS alerts need 5+ conversions a week." },
+  { k: "Write", body: "Claude writes a seven-section report from the checked numbers, opening with one recommended action." },
+  { k: "Send", body: "A branded email through SendGrid; the PDF is saved to the agency's dashboard." },
 ];
 
 // Where each part of the sample report sits on the image (percent of its width and height).
@@ -89,8 +89,7 @@ export default function NarrateIqPage() {
       <Section title="How the numbers get here">
         <Prose>
           <p>
-            Google and Meta report the same week in different formats. Both are converted to the same fields (spend, clicks,
-            impressions, conversions, campaigns) before any math runs. Toggle a source to see the merge.
+            Google and Meta report the same week in different formats. Both are normalized before any math runs.
           </p>
         </Prose>
         <Panel className="@container mt-6">
@@ -103,10 +102,8 @@ export default function NarrateIqPage() {
           <div className="lg:col-span-7">
             <Bullets
               items={[
-                "Pre-launch. Every report so far was built on sample and test data; it hasn't run on a live client account.",
-                "The Google and Meta connectors are built, but no live account has been pulled yet.",
-                "Claude still does a little arithmetic on its own, like percent-vs-target. Next: a check that every number in a report matches the input data.",
-                "Plans are $149 a month for up to 3 clients, $249 for up to 10, and custom above that. I also wrote the free-audit offer, call script and objection guide for selling it. No agency has signed yet.",
+                "The Google and Meta connectors are built; no live account has been pulled yet.",
+                "Priced at $149 a month for 3 clients and $249 for 10. I also wrote the free-audit offer, call script and objection guide. No agency has signed yet.",
               ]}
             />
           </div>

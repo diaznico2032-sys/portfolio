@@ -6,10 +6,9 @@ import DisPage from "@/components/work/pages/DisPage";
 import NarrateIqPage from "@/components/work/pages/NarrateIqPage";
 import OnRunningPage from "@/components/work/pages/OnRunningPage";
 import ScrapsPage from "@/components/work/pages/ScrapsPage";
-import WorldCupPage from "@/components/work/pages/WorldCupPage";
 import { projectBySlug, projects, type Slug } from "@/lib/content";
 
-// Only the six project pages exist; anything else is a 404.
+// Only the listed project pages exist; anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -33,7 +32,6 @@ const BODIES: Record<Slug, () => React.ReactNode> = {
   scraps: ScrapsPage,
   narrateiq: NarrateIqPage,
   "signing-brand-impact": BeamPage,
-  "world-cup": WorldCupPage,
   dis: DisPage,
 };
 

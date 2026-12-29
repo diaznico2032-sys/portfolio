@@ -5,11 +5,11 @@ import BeamWidget from "@/components/widgets/BeamWidget";
 // Source: LARPING/beam/README.md, AUDIT.md (§1, the v1 verdict), public/data/signings.json (November 2026 run).
 
 const V2 = [
-  ["Effect", "A club × transfer-window panel (12,800+ windows) compares each club's outcome against league peers."],
-  ["Placebo", "Signings made one or two years later are paired with the same outcome. Whatever they “explain” is selection, and it's subtracted."],
-  ["Shrink", "A signing's own outcome counts only as far as such outcomes carry signal (empirical Bayes)."],
-  ["Weight", "Each dimension is weighted by its link to next-season club revenue (150 Money League club-seasons), checked out of sample. Only awareness and loyalty earned any weight."],
-  ["Grade", "Percentiles: A top 10%, B next 20%, C middle 30%, D next 25%, F bottom 15%. 200 noisy re-scores give each grade a likely range."],
+  ["Effect", "Each club's outcome vs. league peers, across 12,800+ transfer windows."],
+  ["Placebo", "Signings made one or two years later can't cause this year's lift, so what they “explain” is subtracted."],
+  ["Shrink", "Noisy single-signing results are pulled toward the average (empirical Bayes)."],
+  ["Weight", "Each measure is weighted by its link to next-season club revenue (150 club-seasons), checked out of sample."],
+  ["Grade", "Percentiles: A top 10%, B next 20%, C middle 30%, D next 25%, F bottom 15%."],
 ];
 
 /** Search is the hero; the method follows for anyone who wants to check it. */
@@ -38,7 +38,7 @@ Score      = Brand lift / Book cost`}
                 items={[
                   "It added people to euros: followers × engagement is a headcount, the tier bonus is money.",
                   "Nothing turned attention into revenue.",
-                  "Every input was an LLM estimate, and it was never checked against a real outcome.",
+                  "Every input was an LLM estimate, never checked against a real outcome.",
                 ]}
               />
             </div>
@@ -55,7 +55,7 @@ Score      = Brand lift / Book cost`}
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-[13px] text-fg-3">An LLM appears in one place now: an optional wage estimate on a single-player report. It never touches the grades.</p>
+            <p className="mt-5 text-[13px] text-fg-3">No LLM touches the grades.</p>
           </Panel>
         </div>
       </Section>
@@ -63,11 +63,7 @@ Score      = Brand lift / Book cost`}
       <Section title="Why the placebo matters">
         <div className="grid gap-8 lg:grid-cols-12">
           <Prose className="lg:col-span-5">
-            <p>
-              Ambitious clubs buy big and also grow their audience, so a naive model credits the signing for growth the club was having
-              anyway. A signing made a year or two later can&apos;t have caused this year&apos;s lift, so whatever it seems to explain is
-              selection. That share is subtracted.
-            </p>
+            <p>Ambitious clubs buy big and grow anyway, so a naive model credits the signing.</p>
           </Prose>
           <Panel className="lg:col-span-7">
             <svg viewBox="0 0 560 180" role="img" aria-label="Timeline: the real signing at year 0, placebo signings at years 1 and 2, all compared against the same lift in year 0" className="w-full">
@@ -113,9 +109,8 @@ Score      = Brand lift / Book cost`}
           </Panel>
         </div>
         <p className="mt-4 max-w-[68ch] text-[14px] leading-relaxed text-fg-3">
-          An F means a small brand lift, not harm. A grade is the expected lift, because one signing&apos;s effect can&apos;t be separated
-          from everything else at a club. The weights beat a simple baseline by only 1.7%. The attention forecast beat its baseline
-          in all 8 test years, with 8.6% less error.
+          An F means a small lift, not harm. The weights beat a simple baseline by only 1.7%; the attention forecast beat its
+          baseline in all 8 test years.
         </p>
         <div className="mt-8">
           <Table
@@ -133,17 +128,16 @@ Score      = Brand lift / Book cost`}
       <Section title="What it means for clubs">
         <Bullets
           items={[
-            "A big fee doesn't guarantee a brand lift. 75 of the 126 signings that cost €50M or more graded C or lower. Declan Rice at €116.6M grades C, while Lionel Messi's free move to Inter Miami grades A.",
-            "Price still helps a little: 40% of €50M+ signings grade A or B, against 30% of all signings. Harry Kane at €95M grades A for brand impact and B for value.",
-            "Perceived quality and brand impact are different assets. Bellingham and Rice both grade A on quality, but B and C on brand.",
+            "A big fee doesn't guarantee a lift: 75 of 126 signings at €50M+ graded C or lower. Declan Rice (€116.6M) grades C; Messi's free move to Miami grades A.",
+            "Price still helps a little: 40% of €50M+ signings grade A or B, against 30% overall. Harry Kane (€95M) grades A.",
+            "Quality and brand are different assets: Bellingham and Rice grade A on quality, B and C on brand.",
           ]}
         />
       </Section>
 
       <Section title="Every signing" id="signing-lookup">
         <p className="mb-6 max-w-[68ch] text-[15px] text-fg-2">
-          All 4,965 graded signings from the November 2026 run, 853 of them provisional because the move is recent. Search a player
-          or club, filter by grade, and open a row.
+          853 of the 4,965 grades are provisional because the move is recent.
         </p>
         <Panel>
           <SigningLookup />

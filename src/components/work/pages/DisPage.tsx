@@ -29,7 +29,7 @@ export default function DisPage() {
           <Panel className="font-mono text-[14px] text-fg sm:text-[15px]">
             DIS<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub>·S&amp;P500<sub>t</sub> + β<sub>2</sub>·NFLX<sub>t</sub> + β<sub>3</sub>·TNX<sub>t</sub> + ε<sub>t</sub>
             <p className="mt-3 font-sans text-[14px] leading-relaxed text-fg-2">
-              Daily closes, February 2021 to February 2026, pulled with yfinance and fit by ordinary least squares in statsmodels.
+              Daily closes, February 2021 to February 2026, via yfinance; ordinary least squares in statsmodels.
             </p>
           </Panel>
         </Cell>
@@ -65,8 +65,8 @@ export default function DisPage() {
             </div>
           </div>
           <Note className="mt-3">
-            That R² is inflated. This regresses price levels, and prices that trend together can fit well by coincidence (a spurious
-            regression). Read the coefficients as associations over one window, not effects.
+            That R² is inflated: price levels that trend together can fit well by coincidence. Read the coefficients as associations,
+            not effects.
           </Note>
         </Cell>
         <Cell label="In [2]">
@@ -80,15 +80,14 @@ export default function DisPage() {
         <div className="grid gap-8 lg:grid-cols-2">
           <Bullets
             items={[
-              "Interest rates had the strongest link. Each point on the 10-year yield goes with −$25.87 on the modeled price. The yield rose from 1.30% to 4.06% over the window, which goes with about −$71 on its own.",
-              "Netflix moves with Disney: +$0.49 per dollar of NFLX, consistent with investors pricing streaming as one trade.",
-              "The S&P 500 term is small and negative. With rates and Netflix already in the model the drivers overlap; it doesn't mean the market hurts Disney.",
+              "Each point on the 10-year yield goes with −$25.87 on the modeled price. The yield rose from 1.30% to 4.06%, which goes with about −$71.",
+              "Netflix moves with Disney: +$0.49 per dollar of NFLX.",
             ]}
           />
           <Bullets
             items={[
-              "One reading: investors may price Disney like a long-duration asset, since parks, content and Disney+ pay off over years, so a higher discount rate would weigh on today's price. The regression can't prove that.",
-              "An earlier version (January 2026) used CPI and Google search interest instead, to compare the economy's pull with marketing attention.",
+              "The small negative S&P 500 term reflects overlap with rates and Netflix.",
+              "One possible reason for the rate link: parks, content and Disney+ pay off over years, so higher rates weigh on today's price. The regression can't prove it.",
             ]}
           />
         </div>
