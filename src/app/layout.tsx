@@ -7,14 +7,16 @@ import { SITE_URL } from "@/lib/siteUrl";
 import "./globals.css";
 
 const description =
-  "Nicolas Diaz, Marketing and Economics at James Madison University ('28). Brand and go-to-market strategy, backed by models and tools he builds himself. Open to summer 2027 internships.";
+  "Nicolas Diaz studies marketing and economics at JMU (class of 2028) and tests marketing ideas against real data. Open to summer 2027 internships.";
+
+const title = "Nicolas Diaz | Marketing & Analytics, James Madison University";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Nicolas Diaz | Marketing & Economics, JMU", template: "%s | Nicolas Diaz" },
+  title: { default: title, template: "%s | Nicolas Diaz" },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title: "Nicolas Diaz | Marketing & Economics, JMU", description, type: "website", siteName: "Nicolas Diaz" },
+  openGraph: { title, description, type: "website", siteName: "Nicolas Diaz" },
   // Paste the token from Google Search Console here (Settings → Ownership verification → HTML tag).
   verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } : undefined,
 };

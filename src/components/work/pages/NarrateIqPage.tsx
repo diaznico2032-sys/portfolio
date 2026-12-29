@@ -7,8 +7,8 @@ import { site } from "@/lib/content";
 // Source: temp_llc/narrateiq/NARRATEIQ_RESUME_AUDIT.md (2026-11-17), billing/stripe_billing.py, sales_assets/.
 
 const STEPS = [
-  { k: "Fetch", body: "Google Ads and Meta through their APIs, or CSV exports. TikTok, LinkedIn and Klaviyo fetchers are scaffolded and fall back to sample data." },
-  { k: "Check", body: "Python recalculates CPA, CTR and ROAS from raw counts. If a platform's own figure is off by more than 2%, the recomputed number wins and the mismatch is logged." },
+  { k: "Fetch", body: "Google Ads and Meta through their APIs, or a CSV export for agencies without API access." },
+  { k: "Check", body: "Python recalculates CPA, CTR and ROAS from raw counts. If a platform's own total is off by more than 2%, the recalculated number wins and the mismatch is logged." },
   { k: "Gate", body: "A CTR drop becomes an alert only if both weeks had 1,000+ impressions and a two-proportion z-test clears 95%. CPA and ROAS alerts need 5+ conversions in both weeks." },
   { k: "Write", body: "Claude gets the finished numbers and writes a seven-section report that opens with one recommended action. Python checks every section is there and retries if not." },
   { k: "Send", body: "A branded HTML email through SendGrid, and a PDF saved to the agency's dashboard." },
@@ -23,8 +23,8 @@ const PINS = [
 ];
 
 const SHOTS = [
-  { src: "/work/niq-home.webp", caption: "Homepage: founder-led, with a sample report as the hero" },
-  { src: "/work/niq-dental.webp", caption: "A niche page that talks in cost per booking, not ROAS" },
+  { src: "/work/niq-home.webp", caption: "Homepage, with a sample report as the hero" },
+  { src: "/work/niq-dental.webp", caption: "A page for dental agencies, written in cost per booking" },
   { src: "/work/niq-compare.webp", caption: "The case against dashboard tools" },
 ];
 
@@ -89,8 +89,8 @@ export default function NarrateIqPage() {
       <Section title="How the numbers get here">
         <Prose>
           <p>
-            Every fetcher returns the same shape: spend, clicks, impressions, conversions and a campaign list. Google reports cost in
-            micros and Meta sends numbers as strings, so both are converted before any math runs. Toggle a source to see the merge.
+            Google and Meta report the same week in different formats. Both are converted to the same fields (spend, clicks,
+            impressions, conversions, campaigns) before any math runs. Toggle a source to see the merge.
           </p>
         </Prose>
         <Panel className="@container mt-6">
@@ -104,9 +104,9 @@ export default function NarrateIqPage() {
             <Bullets
               items={[
                 "Pre-launch. Every report so far was built on sample and test data; it hasn't run on a live client account.",
-                "337 tests passed in the November 2026 audit. The Google and Meta connectors are written, but have no direct tests yet.",
+                "The Google and Meta connectors are built, but no live account has been pulled yet.",
                 "Claude still does a little arithmetic on its own, like percent-vs-target. Next: a check that every number in a report matches the input data.",
-                "Plans are $149 a month for 3 clients, $249 for 10, and custom above that. Tiers are enforced in code.",
+                "Plans are $149 a month for up to 3 clients, $249 for up to 10, and custom above that. I also wrote the free-audit offer, call script and objection guide for selling it. No agency has signed yet.",
               ]}
             />
           </div>

@@ -6,7 +6,7 @@
  *  - On Running:  public/case-studies/on-running/slide-*.webp and the PDF beside them.
  *  - Scraps:      content/scraps/case-study-source.md + chart-data.json (Scraps Rebuild Model)
  *  - NarrateIQ:   temp_llc/narrateiq/NARRATEIQ_RESUME_AUDIT.md (2026-11-17), billing/stripe_billing.py
- *  - BEAM:        LARPING/beam/README.md, AUDIT.md, public/data/signings.json (4,965 rows)
+ *  - Signings:    LARPING/beam/README.md, AUDIT.md, public/data/signings.json (4,965 rows)
  *  - World Cup:   LARPING/soccer_forecast.py, run.log, src/lib/data/worldcup-2026.json
  *  - $DIS:        Downloads/DIS_Linear_Regression_Model.pdf (statsmodels OLS, run Feb 16, 2026)
  */
@@ -24,15 +24,15 @@ export const site = {
 };
 
 export const hero = {
-  line: "Brand and go-to-market strategy, backed by models and tools I build myself.",
+  line: "I test marketing ideas against real data before I trust them.",
   facts: [
     { k: "Studying", v: "B.B.A. Marketing and B.S. Economics, James Madison University, class of 2028" },
-    { k: "Now", v: "Strategic Marketing & Fan Engagement Intern, JMU Athletics. Founder of NarrateIQ (pre-launch)." },
-    { k: "Looking for", v: "A summer 2027 internship in brand management, marketing analytics or commercial strategy" },
+    { k: "Now", v: "Founder of NarrateIQ (pre-launch). Footwear sales at Dick's Sporting Goods." },
+    { k: "Looking for", v: "A summer 2027 internship in marketing, strategy or analytics, ideally in sports, media or entertainment" },
   ],
 };
 
-export type Slug = "on-running" | "scraps" | "narrateiq" | "beam" | "world-cup" | "dis";
+export type Slug = "on-running" | "scraps" | "narrateiq" | "signing-brand-impact" | "world-cup" | "dis";
 
 export type Project = {
   slug: Slug;
@@ -53,103 +53,97 @@ export type Project = {
   meta: [string, string][];
 };
 
-/** Display order: brand and strategy first, then the models. */
+/** Display order: the strongest judgment and brand work first, the class and forecasting models last. */
 export const projects: Project[] = [
-  {
-    slug: "on-running",
-    title: "On Running",
-    kicker: "Brand audit · 2026",
-    line: "I sell running shoes at Dick's. On is a brand people wear to class and rarely train in. Six slides on how On could turn those buyers into runners.",
-    intro:
-      "I sell running shoes at Dick's. On is one of the brands people wear to class and one of the last I'd recommend to someone training for a race. This six-slide audit is about closing that gap, and how I'd measure whether it worked: by who buys a second pair.",
-    description: "A six-slide brand audit of On Running: how On could turn style buyers into everyday runners, and how to measure it.",
-    edge: "#C8643C",
-    stat: { value: "30 pairs", label: "a store event has to sell to break even (modeled)" },
-    cta: "View the deck",
-    image: { src: "/case-studies/on-running/slide-1.webp", width: 2400, height: 1350, position: "78% 50%", fit: "contain", wideCover: true, bg: "#F3EEE6", alt: "Cover slide of the On Running brand audit" },
-    meta: [["Type", "Independent brand audit"], ["When", "2026"], ["Format", "6 slides + PDF"]],
-  },
   {
     slug: "scraps",
     title: "Scraps",
-    kicker: "Go-to-market plan · COB 300, continued",
-    line: "A $24.99 clip-on counter bin. I took my team's course plan further on my own: revised it, rebuilt the model on 2026 benchmarks, and wrote the go-to-market.",
+    kicker: "Go-to-market plan · Fall 2026",
+    line: "My course team's plan assumed it could win a customer for $4.05. Meta's median for home brands is $47.93, so I rebuilt the plan.",
     intro:
-      "Scraps is a $24.99 clip-on counter bin. It started as my eight-person COB 300 team's business plan at JMU in fall 2026. I kept going on my own: I revised the plan, rebuilt its financial model on 2026 benchmarks, and wrote a creator-led go-to-market strategy. Nothing has launched; every figure here is a modeled projection.",
-    description: "Scraps: a course business plan rebuilt on 2026 benchmarks, with a creator-led TikTok Shop go-to-market and a $120K test gate.",
+      "Scraps is a $24.99 clip-on counter bin. It started as my eight-person team's business plan for COB 300 at JMU in fall 2026. That plan assumed $4.05 to win each customer. Meta's median for home and garden brands is $47.93. After the class I kept going on my own: I rebuilt the financial model on 2026 benchmarks and built the launch around TikTok Shop creators. Nothing has launched, and every figure here is modeled.",
+    description: "Scraps: a class business plan for a $24.99 counter bin, rebuilt solo. Modeled funding need fell from $1.4M to $325K, with a TikTok Shop creator launch and a $120K test.",
     edge: "#E3A33B",
-    stat: { value: "$1.41M", label: "modeled Year-3 revenue" },
+    stat: { value: "$325K", label: "modeled funding need, down from $1.4M" },
     cta: "Read the plan",
     image: { src: "/images/cards/scraps-sweep.webp", width: 752, height: 1344, position: "50% 46%", alt: "AI render of the Scraps bin clipped to a counter, from the team's CAD" },
     meta: [["Type", "Course plan, continued solo"], ["Team", "8 classmates, COB 300"], ["When", "Fall 2026"], ["Status", "Modeled, not launched"]],
   },
   {
-    slug: "narrateiq",
-    title: "NarrateIQ",
-    kicker: "My startup · Pre-launch",
-    line: "Weekly ad reports for small agencies. Python checks every number before Claude writes the report. Sample data only so far.",
-    intro:
-      "Small agencies that run Google and Meta ads for local businesses rebuild the same client report by hand every week. NarrateIQ pulls the week's data, recomputes CPA, CTR and ROAS in Python, and has Claude write the report from those numbers.",
-    description: "NarrateIQ: weekly ad reports for small agencies, with every metric recomputed in Python before an LLM writes the report. Pre-launch.",
-    edge: "#F26B1D",
-    stat: { value: "337", label: "tests passing (Nov 2026 audit)" },
-    cta: "See the report",
-    image: { src: "/images/cards/narrateiq-report.webp", width: 1100, height: 1637, position: "50% 0%", alt: "A NarrateIQ sample client report" },
-    meta: [["Type", "My startup"], ["Since", "May 2026"], ["Status", "Pre-launch, sample data only"]],
-  },
-  {
-    slug: "beam",
+    slug: "signing-brand-impact",
     title: "Signing Brand Impact",
-    kicker: "Sports analytics · formerly BEAM",
-    line: "Grades 4,965 soccer transfers since 2016 by how much they lifted the buying club's attention and attendance, against the fee.",
+    kicker: "Sports brand analytics · Personal project",
+    line: "Does a big signing grow the buying club's brand? My model grades 4,965 transfers since 2016 to answer that.",
     intro:
-      "A transfer fee is a customer-acquisition cost. This model grades every notable signing since 2016 on the return: did it get more people paying attention to the club and filling its seats, and was that worth the fee?",
-    description: "Signing Brand Impact (formerly BEAM): a model that grades 4,965 soccer transfers on their brand return to the buying club.",
+      "Clubs spend record fees partly to grow their brand. I wanted to know if it works. With Claude Code I built a Python model that grades every notable signing since 2016 on its likely lift to the buying club's brand, using Wikipedia attention in 8 languages and home attendance, each compared with league peers. Search any signing below.",
+    description: "Signing Brand Impact: a model that grades 4,965 soccer signings since 2016 on their likely lift to the buying club's brand. 75 of 126 signings over €50M graded C or lower.",
     edge: "#2FB36B",
-    stat: { value: "4,965", label: "signings graded since 2016" },
+    stat: { value: "75 of 126", label: "signings that cost €50M+ graded C or lower" },
     cta: "Look up a signing",
     image: { src: "/images/cards/beam-dashboard.webp", width: 1500, height: 703, position: "0% 0%", fit: "contain", wideCover: true, bg: "#FFFFFF", alt: "The Signing Brand Impact dashboard" },
-    meta: [["Type", "Personal project"], ["Latest run", "November 2026"], ["Built with", "Python, DuckDB, statsmodels"]],
+    meta: [["Type", "Personal project"], ["Latest run", "November 2026"], ["Graded", "4,965 signings, 2016 to 2026"]],
+  },
+  {
+    slug: "on-running",
+    title: "On Running",
+    kicker: "Brand strategy · Independent, 2026",
+    line: "At Dick's, I rarely recommended On to anyone training for a race. Six slides on how On could change that.",
+    intro:
+      "I sell running shoes at Dick's. On is one of the brands I'd wear to class and one of the last I'd recommend to someone training for a race. This deck is my plan to change that, and how I'd know it worked: by who comes back for a second pair.",
+    description: "A six-slide brand strategy for On Running from someone who sells it: why runners pass on On, a Cloudmonster 3 campaign, and a 12-month store pilot judged by repeat buyers.",
+    edge: "#C8643C",
+    stat: { value: "57.8%", label: "of On's revenue comes through retailers, so I'd count second pairs there" },
+    cta: "View the deck",
+    image: { src: "/case-studies/on-running/slide-1.webp", width: 2400, height: 1350, position: "78% 50%", fit: "contain", wideCover: true, bg: "#F3EEE6", alt: "Cover slide of the On Running brand strategy deck" },
+    meta: [["Type", "Independent brand strategy"], ["When", "2026"], ["Format", "6 slides + PDF"]],
+  },
+  {
+    slug: "narrateiq",
+    title: "NarrateIQ",
+    kicker: "Founder · Pre-launch",
+    line: "Small ad agencies rebuild the same client report by hand every week. NarrateIQ writes it for them from their Google and Meta data.",
+    intro:
+      "Small agencies that run Google and Meta ads for local businesses rebuild the same client report by hand every week. NarrateIQ pulls the week's data, recalculates CPA, CTR and ROAS from raw counts, and has Claude write a plain-English report that opens with one recommendation. I built it with Claude Code. It's pre-launch and has only run on sample data.",
+    description: "NarrateIQ: weekly plain-English ad reports for small agencies. Core metrics are rechecked from raw counts before Claude writes. Pre-launch, built with Claude Code.",
+    edge: "#F26B1D",
+    stat: { value: "2%", label: "the gap at which it overrules Google's or Meta's own totals" },
+    cta: "See the report",
+    image: { src: "/images/cards/narrateiq-report.webp", width: 1100, height: 1637, position: "50% 0%", alt: "A NarrateIQ sample client report" },
+    meta: [["Role", "Founder"], ["Since", "May 2026"], ["Status", "Pre-launch, sample data only"]],
+  },
+  {
+    slug: "dis",
+    title: "Disney and Interest Rates",
+    kicker: "Econometrics · Class project, Feb 2026",
+    line: "Over five years of daily prices, interest rates had a stronger link to Disney's share price than the S&P 500 or Netflix did. A class regression, with my own critique.",
+    intro:
+      "A three-factor regression I built for class in February 2026: how closely does Disney's share price move with the broad market, a streaming rival and interest rates? Rates had the strongest link. The fit looks excellent, and below I explain why that's misleading and what I'd change.",
+    description: "A class regression of Disney's share price on the S&P 500, Netflix and the 10-year Treasury yield. Interest rates had the strongest link. Includes a critique of the method.",
+    edge: "#8B6CFF",
+    stat: { value: "−$25.87", label: "in Disney's modeled price per point on the 10-year yield" },
+    cta: "Open the notebook",
+    image: { src: "/images/cards/dis-regression.webp", width: 1500, height: 1127, position: "50% 0%", alt: "Colab output: actual vs. predicted Disney price and the regression summary" },
+    meta: [["Type", "Class project"], ["Run", "February 16, 2026"], ["Data", "1,256 trading days"]],
   },
   {
     slug: "world-cup",
     title: "World Cup Forecaster",
-    kicker: "Forecasting · Personal project",
-    line: "Forecasts international matches. Tested on all 104 games of the 2026 World Cup using only data from before each match day.",
+    kicker: "Sports forecasting · Personal project",
+    line: "A match forecaster back-tested on all 104 games of the 2026 World Cup, refit each match day on earlier results only.",
     intro:
-      "A forecasting model for international soccer: a Poisson rating model blended with a Random Forest. After the 2026 World Cup I tested it walk-forward, refitting it for each match day on earlier results only, across all 104 matches.",
-    description: "A World Cup match forecaster tested walk-forward on all 104 matches of the 2026 World Cup.",
+      "A forecasting model for international soccer: a Poisson rating model blended with a Random Forest. After the 2026 World Cup I back-tested it on all 104 matches, refitting it each match day on earlier results only. Its favorite won 69 times, and the Random Forest added nothing over the simpler model.",
+    description: "A World Cup match forecaster back-tested on all 104 matches of the 2026 World Cup: its favorite won 69, with a Brier score 24% better than a naive baseline.",
     edge: "#E5484D",
-    stat: { value: "69 of 104", label: "favorites that won" },
-    cta: "Open the match centre",
+    stat: { value: "69 of 104", label: "matches where its favorite won" },
+    cta: "Open the match center",
     image: { src: "/images/cards/worldcup-usa-australia.webp", width: 1100, height: 998, position: "50% 0%", alt: "Scoreline probability grid for USA vs. Australia" },
-    meta: [["Type", "Personal project"], ["Model", "June 2026"], ["Tournament test", "November 2026"]],
-  },
-  {
-    slug: "dis",
-    title: "$DIS Regression",
-    kicker: "Econometrics · Class project",
-    line: "Disney's share price against the S&P 500, Netflix and the 10-year Treasury yield, over five years of daily data.",
-    intro:
-      "A three-factor regression I built for class: how much of Disney's share price can the broad market, a streaming rival and interest rates explain? And what would I change now that I know what's wrong with it?",
-    description: "An OLS regression of Disney's share price on the S&P 500, Netflix and the 10-year Treasury yield, with an honest critique.",
-    edge: "#8B6CFF",
-    stat: { value: "−$25.87", label: "per point on the 10-year yield" },
-    cta: "Open the notebook",
-    image: { src: "/images/cards/dis-regression.webp", width: 1500, height: 1127, position: "50% 0%", alt: "Colab output: actual vs. predicted Disney price and the regression summary" },
-    meta: [["Type", "Class project"], ["Run", "February 16, 2026"], ["Data", "1,256 trading days"]],
+    meta: [["Type", "Personal project"], ["Model", "June 2026"], ["Back-test", "November 2026"]],
   },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
 
 export const experience = [
-  {
-    org: "JMU Athletics",
-    role: "Strategic Marketing & Fan Engagement Intern",
-    period: "Aug 2024 – now",
-    line: "Fan engagement at 20+ home events across 4 varsity sports, in venues up to the 8,500-seat Atlantic Union Bank Center. Giveaway tables that handed out 5,000+ items.",
-  },
   {
     org: "NarrateIQ",
     role: "Founder",
@@ -160,20 +154,26 @@ export const experience = [
     org: "Dick's Sporting Goods",
     role: "Footwear Sales Associate",
     period: "Jul 2023 – now",
-    line: "Average 1.5× the daily footwear sales goal per shift through one-on-one fittings.",
+    line: "Average 1.5× the daily footwear sales goal per shift through one-on-one fittings. Teammate of the month once, of the week twice, and the go-to for soccer questions and Spanish-speaking customers.",
   },
   {
     org: "Kappa Alpha Order",
-    role: "Community Service Chair",
-    period: "Now",
-    line: "Run the chapter's community service programming.",
+    role: "Historian (Alumni Relations) & Community Service Chair",
+    period: "Sep 2026 – now",
+    line: "Ran a food drive that donated 1,000+ pounds of food and stream cleanups that collected 150+ bags of trash. Now building the chapter's alumni website and monthly newsletter.",
+  },
+  {
+    org: "JMU Athletics",
+    role: "Strategic Marketing & Fan Engagement Intern",
+    period: "Aug 2024 – May 2026",
+    line: "Ran fan engagement at 20+ home events across 4 varsity sports, in venues up to the 8,500-seat Atlantic Union Bank Center. When a halftime contestant backed out, I reordered two promotions so both still ran.",
   },
 ];
 
 export const about = {
-  bio: "I study marketing and economics at James Madison University, class of 2028. I work game days for JMU Athletics, sell running shoes at Dick's, and build the projects above in between. I speak English and Spanish.",
+  bio: "I study marketing and economics at James Madison University, class of 2028. I sell footwear at Dick's Sporting Goods, spent two years on game-day fan engagement for JMU Athletics, and build these projects in between. I'm fluent in Spanish. Long term, I want to lead marketing at an entertainment company.",
   interests:
-    "I captain my intramural soccer team and follow Paris Saint-Germain. I'm training for a marathon by fall 2027, picked up golf recently, and root for JMU football and Atlanta: the Hawks, and the Falcons, for better or worse.",
+    "I captain my intramural soccer team at JMU and follow Paris Saint-Germain. I'm training for a marathon by fall 2027 and root for JMU football, the Hawks and the Falcons, for better or worse.",
 };
 
 /* ------------------------------------------------------- World Cup forecaster: real outputs */

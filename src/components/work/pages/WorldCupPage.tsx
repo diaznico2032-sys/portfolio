@@ -117,8 +117,8 @@ export default function WorldCupPage() {
               ))}
             </ul>
             <p className="mt-4 text-[12px] leading-relaxed text-fg-3">
-              Honest read: in this test the blend scored the same as Poisson alone (0.482 vs. 0.482). The Random Forest didn&apos;t add
-              anything here. Both beat the naive baseline by about 24%.
+              In this test the blend scored the same as Poisson alone (0.482 vs. 0.482), so the Random Forest added nothing. Both
+              beat the naive baseline by about 24%.
             </p>
           </figure>
           <HoldoutChart />

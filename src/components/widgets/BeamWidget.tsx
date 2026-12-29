@@ -338,7 +338,7 @@ export default function BeamWidget() {
       </div>
 
       <div className="mt-4 grid grid-cols-3 divide-x divide-line border-y border-line">
-        <Kpi label="Acquisition cost">
+        <Kpi label="Transfer fee">
           <span className="text-[19px] font-medium tracking-tight text-fg">{fmtFee(fee)}</span>
         </Kpi>
         <Kpi label="Brand equity lift" sub={`Likely ${fmtPct(lo)}–${fmtPct(hi)}`}>

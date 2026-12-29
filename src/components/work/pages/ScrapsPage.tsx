@@ -78,12 +78,12 @@ export default function ScrapsPage() {
         </div>
       </Section>
 
-      <Section title="What I found in the course plan">
+      <Section title="What didn't add up">
         <Numbered
           items={[
             "Acquisition cost: the plan implies $4.05 per customer. Meta's median cost per purchase for home & garden brands is $47.93, about 12× higher.",
             "Order size: an order collects $34.98, 32% of the $110.41 home & garden average. Benchmark ad costs are paid back by orders three times this size.",
-            "The shipping fee was booked as revenue, lifting gross margin from about 81% to 86%.",
+            "The plan counted the $9.99 shipping fee as revenue, which lifted gross margin from about 81% to 86%.",
             "The plan contradicts itself, with two ending-cash figures and three different unit costs.",
             "It bought capacity before demand: a $195K molding line and six assembly staff before a single sale.",
           ]}
@@ -146,7 +146,8 @@ export default function ScrapsPage() {
       <Section title="Brand">
         <Prose>
           <p>
-            The identity keeps the plan&apos;s dark-green logo and adds one warm accent. Brand line: <span className="text-fg">Keep Cooking. Skip the Trip.</span>
+            The identity keeps the team&apos;s dark-green logo and adds one warm accent. The brand line comes from the team&apos;s plan:{" "}
+            <span className="text-fg">Keep Cooking. Skip the Trip.</span>
           </p>
         </Prose>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">

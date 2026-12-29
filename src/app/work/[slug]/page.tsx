@@ -32,7 +32,7 @@ const BODIES: Record<Slug, () => React.ReactNode> = {
   "on-running": OnRunningPage,
   scraps: ScrapsPage,
   narrateiq: NarrateIqPage,
-  beam: BeamPage,
+  "signing-brand-impact": BeamPage,
   "world-cup": WorldCupPage,
   dis: DisPage,
 };

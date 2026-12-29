@@ -72,7 +72,7 @@ export default function Home() {
                 <h2 id="work-title" className="text-[34px] font-semibold leading-none tracking-[-0.035em] sm:text-[44px]">
                   Work
                 </h2>
-                <p className="text-[15px] text-fg-3">Brand and strategy first, then the models behind them.</p>
+                <p className="text-[15px] text-fg-3">Two strategy projects, the startup I&apos;m building, and three models.</p>
               </div>
               <div className="mt-6 sm:mt-8">
                 <WorkRail />

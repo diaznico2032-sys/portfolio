@@ -80,15 +80,15 @@ export default function DisPage() {
         <div className="grid gap-8 lg:grid-cols-2">
           <Bullets
             items={[
-              "Rates dominate. Each point on the 10-year yield goes with −$25.87 on the modeled price. The yield rose from 1.30% to 4.06% over the window, worth about −$71 on its own.",
+              "Interest rates had the strongest link. Each point on the 10-year yield goes with −$25.87 on the modeled price. The yield rose from 1.30% to 4.06% over the window, which goes with about −$71 on its own.",
               "Netflix moves with Disney: +$0.49 per dollar of NFLX, consistent with investors pricing streaming as one trade.",
               "The S&P 500 term is small and negative. With rates and Netflix already in the model the drivers overlap; it doesn't mean the market hurts Disney.",
             ]}
           />
           <Bullets
             items={[
-              "Disney traded like a long-duration asset: parks, content and Disney+ pay off over years, so a higher discount rate weighs on today's price.",
-              "A follow-up version swapped in CPI and Google search interest to compare the pull of the economy with marketing attention.",
+              "One reading: investors may price Disney like a long-duration asset, since parks, content and Disney+ pay off over years, so a higher discount rate would weigh on today's price. The regression can't prove that.",
+              "An earlier version (January 2026) used CPI and Google search interest instead, to compare the economy's pull with marketing attention.",
             ]}
           />
         </div>

@@ -8,7 +8,7 @@ const V2 = [
   ["Effect", "A club × transfer-window panel (12,800+ windows) compares each club's outcome against league peers."],
   ["Placebo", "Signings made one or two years later are paired with the same outcome. Whatever they “explain” is selection, and it's subtracted."],
   ["Shrink", "A signing's own outcome counts only as far as such outcomes carry signal (empirical Bayes)."],
-  ["Weight", "Each dimension is weighted by its effect on next-season club revenue (150 Money League club-seasons), checked out of sample."],
+  ["Weight", "Each dimension is weighted by its link to next-season club revenue (150 Money League club-seasons), checked out of sample. Only awareness and loyalty earned any weight."],
   ["Grade", "Percentiles: A top 10%, B next 20%, C middle 30%, D next 25%, F bottom 15%. 200 noisy re-scores give each grade a likely range."],
 ];
 
@@ -22,7 +22,7 @@ export default function BeamPage() {
         </Panel>
       </section>
 
-      <Section title="I graded my first version a D+">
+      <Section title="I threw out the first version">
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel>
             <p className="font-mono text-[12px] text-fg-3">Version 1</p>
@@ -113,7 +113,9 @@ Score      = Brand lift / Book cost`}
           </Panel>
         </div>
         <p className="mt-4 max-w-[68ch] text-[14px] leading-relaxed text-fg-3">
-          Measured awareness and loyalty effects are non-negative on average, so an F means a small brand contribution, not proven harm.
+          An F means a small brand lift, not harm. A grade is the expected lift, because one signing&apos;s effect can&apos;t be separated
+          from everything else at a club. The weights beat a simple baseline by only 1.7%. The attention forecast beat its baseline
+          in all 8 test years, with 8.6% less error.
         </p>
         <div className="mt-8">
           <Table
@@ -121,8 +123,8 @@ Score      = Brand lift / Book cost`}
             rows={[
               ["Awareness", "Club's Wikipedia attention in 8 languages after the window, vs. league peers", "Yes"],
               ["Loyalty", "Home league attendance vs. league peers, capacity-aware", "Yes"],
-              ["Perceived quality", "Club Elo computed from 89k results, plus the player's market-value trend", "Shown, weight 0"],
-              ["Associations", "Wikipedia clickstream between club and player articles", "Pre-registered rule"],
+              ["Perceived quality", "A club rating built from 89,000 match results, plus the player's market-value trend", "Shown, weight 0"],
+              ["Associations", "How often readers click between the club's and player's Wikipedia articles", "Shown, weight 0"],
             ]}
           />
         </div>
@@ -131,21 +133,21 @@ Score      = Brand lift / Book cost`}
       <Section title="What it means for clubs">
         <Bullets
           items={[
-            "The fee barely predicts the brand return. Messi to Inter Miami and Ronaldo to Al-Nassr share the top grade (Messi's revenue figure is extrapolated, since MLS isn't in the Money League). Declan Rice at €116.6M grades C.",
-            "Paying more can still pay off: Harry Kane at €95M lands in the top 5% for brand impact and grades B for value.",
+            "A big fee doesn't guarantee a brand lift. 75 of the 126 signings that cost €50M or more graded C or lower. Declan Rice at €116.6M grades C, while Lionel Messi's free move to Inter Miami grades A.",
+            "Price still helps a little: 40% of €50M+ signings grade A or B, against 30% of all signings. Harry Kane at €95M grades A for brand impact and B for value.",
             "Perceived quality and brand impact are different assets. Bellingham and Rice both grade A on quality, but B and C on brand.",
           ]}
         />
       </Section>
 
       <Section title="Every signing" id="signing-lookup">
-        <p className="mb-6 max-w-[68ch] text-[15px] text-fg-2">All 4,965 graded signings from the November 2026 run. Search a player or club, filter by grade, and open a row.</p>
+        <p className="mb-6 max-w-[68ch] text-[15px] text-fg-2">
+          All 4,965 graded signings from the November 2026 run, 853 of them provisional because the move is recent. Search a player
+          or club, filter by grade, and open a row.
+        </p>
         <Panel>
           <SigningLookup />
         </Panel>
-        <p className="mt-6 max-w-[68ch] text-[14px] text-fg-3">
-          Next: a pre-registered forward test. Grade the summer 2026 signings now, then score those predictions in February 2027.
-        </p>
       </Section>
     </>
   );

@@ -38,3 +38,6 @@ desktop.ini
 .claude/settings.local.json
 .impeccable/
 .vercel
+
+# Private resume banks (never commit)
+_banks/
