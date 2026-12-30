@@ -20,16 +20,17 @@ Allowed on: nav, popovers/tooltips, the reader's sticky toolbar, and glass chips
 Anatomy: four absolutely positioned layers, `border-radius: inherit`, content on top (`z-30`):
 1. **Refraction**: `backdrop-filter: blur(B) saturate(160%)` + `filter: url(#glass-distortion)` (the paste's SVG filter: turbulence `0.001 0.005`, seed 17, specular light, displacement `scale 200`). Mount `<GlassFilter/>` once in the root layout.
 2. **Tint**: `background: T`.
-3. **Rim**: `inset 2px 2px 1px 0 rgb(255 255 255/.5), inset -1px -1px 1px 1px rgb(255 255 255/.5)` (dark band: alphas `.16` / `.10`).
-4. **Outer**: `0 6px 6px rgb(12 13 16/.12), 0 0 20px rgb(12 13 16/.08)` (the paste's recipe, re-tinted from pure black).
+3. **Rim**: `inset 2px 2px 1px 0 rgb(255 255 255/.5), inset -1px -1px 1px 1px rgb(255 255 255/.5)` (chips on the dark band: alphas `.16` / `.10`; the nav keeps `.5` everywhere).
+4. **Outer**: nav `0 6px 6px rgb(12 13 16/.2), 0 0 20px rgb(12 13 16/.1)` (the paste's exact recipe, ink instead of pure black); chips and popovers `.12` / `.08`.
 
 | Context | B (blur) | T light | T dark band |
 |---|---|---|---|
-| Nav, toolbar, popover (text scrolls under) | 20px | `rgb(246 247 249/.55)` | `rgb(21 22 26/.55)` |
+| Nav (the component exactly, as Nick asked) | 3px | `rgb(255 255 255/.25)` | same |
+| Toolbar, popover (no distortion) | 20px | `rgb(246 247 249/.55)` | `rgb(21 22 26/.55)` |
 | Chip over art (refraction should read) | 4px | `rgb(246 247 249/.78)` | `rgb(21 22 26/.72)` |
 - Dropped from the paste: `transition-all 700ms`, the `cubic-bezier(.175,.885,.32,2.2)` overshoot, hover that animates padding/radius, the looping background.
 - Fallbacks: distortion only on `(hover:hover) and (pointer:fine)`. Under `prefers-reduced-transparency` the glass becomes a solid L3 tier. Any browser that renders the distortion wrong gets blur + tint + rim only. If the nav drops frames on scroll, the nav loses layer 1's `filter` first.
-- Nav states: at the top it's clear (no glass). Once the page scrolls (an IntersectionObserver sentinel, not a scroll listener) the glass fades in (`opacity` 0→1, 160ms `--ease-out`). Over `[data-nav-dark]` it crossfades to the pre-built dark glass by `opacity`. Never transition `background`, `backdrop-filter` or `box-shadow`, and never animate `opacity` on an *ancestor* of a backdrop layer.
+- Nav state: the glass is always on, and it's the same glass over the light page and the dark band. Only the text tone flips over `[data-nav-dark]` (IntersectionObserver, no scroll listener). Never transition `background`, `backdrop-filter` or `box-shadow`, and never animate `opacity` on an *ancestor* of a backdrop layer.
 - Nav: 56px tall, pill radius, one line at every width, links 14px/500, ≥44px hit area, max 4 items + Resume.
 - Chips: 28px tall, pill radius, label 12px Geist Mono 500, text ≥4.5:1 on its tint. Max one per art, holding an existing content field only (never a new stat). A second "Open" chip may appear on hover.
 

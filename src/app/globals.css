@@ -388,21 +388,6 @@ body {
     inset -1px -1px 1px 1px var(--lg-rim-b),
     var(--lg-drop);
 }
-.lg-skin-light {
-  --lg-tint: rgb(246 247 249 / 0.55);
-  --lg-rim-a: rgb(255 255 255 / 0.5);
-  --lg-rim-b: rgb(255 255 255 / 0.5);
-  --lg-drop: 0 6px 6px rgb(12 13 16 / 0.12), 0 0 20px rgb(12 13 16 / 0.08);
-  --lg-solid: #fcfcfd;
-}
-.lg-skin-dark {
-  --lg-tint: rgb(21 22 26 / 0.55);
-  --lg-rim-a: rgb(255 255 255 / 0.16);
-  --lg-rim-b: rgb(255 255 255 / 0.1);
-  --lg-drop: 0 6px 6px rgb(0 0 0 / 0.3), 0 0 20px rgb(0 0 0 / 0.2);
-  --lg-solid: #1e2025;
-}
-
 /* Chips over project art: low blur so the refraction reads, denser tint so the label holds 4.5:1. */
 .lg-chip {
   --lg-blur: 4px;
@@ -418,17 +403,19 @@ body {
   }
 }
 
-/* The nav: clear at the top. Once the page scrolls (Nav.tsx sentinel) the glass fades in; over a dark band the dark
-   skin replaces the light one, crossfaded. */
-.nav-bar .lg-refract,
-.nav-bar .lg-skin {
-  opacity: 0;
-  transition: opacity 160ms var(--ease-out);
+/* The nav is the 21st.dev liquid glass exactly: always on, 3px blur through the distortion filter, a 25% white tint,
+   the 0.5 white rim and its two-layer shadow, on the light page and over the dark band alike. Only the text tone flips
+   over a dark band (Nav.tsx), and the reduced-transparency fallback follows the surface underneath. */
+.nav-bar {
+  --lg-blur: 3px;
+  --lg-tint: rgb(255 255 255 / 0.25);
+  --lg-rim-a: rgb(255 255 255 / 0.5);
+  --lg-rim-b: rgb(255 255 255 / 0.5);
+  --lg-drop: 0 6px 6px rgb(12 13 16 / 0.2), 0 0 20px rgb(12 13 16 / 0.1);
+  --lg-solid: #fcfcfd;
 }
-.nav-bar[data-scrolled] .lg-refract,
-.nav-bar[data-scrolled]:not([data-tone="dark"]) .lg-skin-light,
-.nav-bar[data-scrolled][data-tone="dark"] .lg-skin-dark {
-  opacity: 1;
+.nav-bar[data-tone="dark"] {
+  --lg-solid: #1e2025;
 }
 
 /* ------------------------------------------------------------------ hero artifact stack */

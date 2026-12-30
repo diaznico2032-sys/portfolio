@@ -32,23 +32,16 @@ export function GlassFilter() {
 }
 
 /**
- * The glass layers. Put inside an element with `lg` (position + isolation) and a border radius.
- * `tone="both"` pre-builds a light and a dark skin so the nav can crossfade between them by opacity alone.
+ * The glass layers. Put inside an element with `lg` (position + isolation) and a border radius. Blur, tint, rim and
+ * shadow come from the --lg-* variables, so a host (the nav, a chip) sets its own values.
  */
-export function GlassLayers({ tone = "auto", className }: { tone?: "auto" | "both"; className?: string }) {
+export function GlassLayers({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("lg-layers", className)}>
       <span className="lg-clip">
         <span className="lg-refract" />
       </span>
-      {tone === "both" ? (
-        <>
-          <span className="lg-skin lg-skin-light" />
-          <span className="lg-skin lg-skin-dark" />
-        </>
-      ) : (
-        <span className="lg-skin" />
-      )}
+      <span className="lg-skin" />
     </span>
   );
 }
