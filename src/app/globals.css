@@ -417,6 +417,12 @@ body {
 .nav-bar[data-tone="dark"] {
   --lg-solid: #1e2025;
 }
+/* Touch screens get no distortion layer, so a little more blur keeps the labels clear of the text underneath. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .nav-bar {
+    --lg-blur: 6px;
+  }
+}
 
 /* ------------------------------------------------------------------ hero artifact stack */
 

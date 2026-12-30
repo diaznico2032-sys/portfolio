@@ -25,7 +25,7 @@ Anatomy: four absolutely positioned layers, `border-radius: inherit`, content on
 
 | Context | B (blur) | T light | T dark band |
 |---|---|---|---|
-| Nav (the component exactly, as Nick asked) | 3px | `rgb(255 255 255/.25)` | same |
+| Nav (the component exactly, as Nick asked) | 3px (6px on touch, which has no distortion) | `rgb(255 255 255/.25)` | same |
 | Toolbar, popover (no distortion) | 20px | `rgb(246 247 249/.55)` | `rgb(21 22 26/.55)` |
 | Chip over art (refraction should read) | 4px | `rgb(246 247 249/.78)` | `rgb(21 22 26/.72)` |
 - Dropped from the paste: `transition-all 700ms`, the `cubic-bezier(.175,.885,.32,2.2)` overshoot, hover that animates padding/radius, the looping background.
