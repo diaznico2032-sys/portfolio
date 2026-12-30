@@ -40,6 +40,9 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-ui: var(--ease-drawer);
+  /* Long on-screen travel (the Work rail): a critically damped spring (ω 14, zero bounce) sampled over 480ms.
+     It starts from rest, so no frame jumps; 90% of the travel is done by ~280ms. */
+  --ease-rail: linear(0, 0.013, 0.046, 0.092, 0.148, 0.208, 0.27, 0.332, 0.392, 0.45, 0.505, 0.556, 0.604, 0.648, 0.687, 0.724, 0.756, 0.786, 0.812, 0.836, 0.857, 0.875, 0.892, 0.906, 0.919, 0.931, 0.941, 0.95, 0.957, 0.964, 0.97, 0.975, 0.98, 0.984, 0.987, 0.99, 0.993, 0.995, 0.997, 0.999, 1);
 }
 
 /* Resolved at the element, so they follow the nearest .surface-* ancestor. */
@@ -442,8 +445,15 @@ body {
 /*
  * Wide screens: a row of cards. Every card is laid out at the open width and only clipped narrower, so opening one
  * moves cards with transform and reveals with clip-path. Nothing reflows while it animates.
+ * The art is revealed by the clip alone (never faded), so a card is never empty mid-travel; only the text fades.
  * Narrower: every card is open, stacked.
  */
+/* Not inherited, so opening a card restyles the moving cards only, not everything inside them. */
+@property --after {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .rail {
   display: grid;
   gap: 16px;
@@ -513,8 +523,10 @@ body {
     transform: translate3d(calc(var(--i) * (var(--c) + var(--g)) + var(--after) * (var(--o) - var(--c))), 0, 0);
     clip-path: inset(0 calc(var(--o) - var(--c)) 0 0 round 24px);
     transition:
-      transform 280ms var(--ease-drawer),
-      clip-path 280ms var(--ease-drawer);
+      transform 480ms var(--ease-rail),
+      clip-path 480ms var(--ease-rail);
+    /* Keep each card on its own layer so its tiles stay rasterized between opens. */
+    will-change: transform;
     cursor: pointer;
   }
   .rail-card[data-open] {
@@ -523,29 +535,34 @@ body {
   }
   .rail-open {
     height: 100%;
+  }
+  /* The text sits under the closed tab, so it hides when closed: out fast, in once the card is about a third open. */
+  .rail-text {
     opacity: 0;
-    transition: opacity 120ms var(--ease-out);
+    transition: opacity 150ms var(--ease-out);
   }
-  .rail-card[data-open] .rail-open {
+  .rail-card[data-open] .rail-text {
     opacity: 1;
-    transition: opacity 200ms var(--ease-out) 80ms;
+    transition: opacity 240ms var(--ease-out) 100ms;
   }
+  /* Closed-tab label: leaves at once, returns only when its card is mostly closed, so it never overlaps the text. */
   .rail-closed {
     display: block;
     position: absolute;
     inset: 0 auto 0 0;
     width: var(--c);
     z-index: 2;
-    transition: opacity 150ms var(--ease-out);
+    transition: opacity 180ms var(--ease-out) 200ms;
   }
   .rail-card[data-open] .rail-closed {
     opacity: 0;
     pointer-events: none;
+    transition: opacity 100ms var(--ease-out);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .rail-card,
-  .rail-open,
+  .rail-text,
   .rail-closed {
     transition: none !important;
   }

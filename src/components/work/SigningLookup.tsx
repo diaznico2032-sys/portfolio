@@ -17,6 +17,12 @@ type GradeFilter = (typeof GRADES)[number];
 type Sort = "brand" | "fee" | "date";
 const PAGE = 25;
 
+// Row accordion (STYLE_GUIDE.md §6, the one height exemption): height on a zero-bounce spring; the detail fades in
+// just behind the height on open and leaves first on close, so it never shows half-clipped at full strength.
+const rowHeight = { type: "spring", visualDuration: 0.32, bounce: 0 } as const;
+const rowIn = { height: rowHeight, opacity: { duration: 0.2, delay: 0.06, ease: easeOut } };
+const rowOut = { height: rowHeight, opacity: { duration: 0.12, ease: easeOut } };
+
 const tone = (g: string | null) =>
   g === "A" || g === "B" ? "text-pass" : g === "C" ? "text-ink" : g === "D" ? "text-amber" : g ? "text-fail" : "text-mute";
 
@@ -161,9 +167,8 @@ export default function SigningLookup() {
                       {isOpen && (
                         <motion.div
                           initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: easeOut }}
+                          animate={{ height: "auto", opacity: 1, transition: rowIn }}
+                          exit={{ height: 0, opacity: 0, transition: rowOut }}
                           className="overflow-hidden"
                         >
                           <Detail r={r} />

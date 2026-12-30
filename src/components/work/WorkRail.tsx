@@ -13,7 +13,8 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 /*
  * The Work rail. Wide screens: a row where one card is open and the rest are narrow tabs with a vertical name.
  * Cards open on click, on keyboard focus, or after a short hover (so sweeping the mouse across doesn't flip them).
- * Movement is transform + clip-path only (globals.css .rail-*). Below 1100px every card is open, stacked.
+ * Movement is transform + clip-path only, on a zero-bounce spring (globals.css .rail-*, --ease-rail). The art is
+ * revealed by the clip; only the text column fades. Below 1100px every card is open, stacked.
  * The open card carries a soft specular sheen that follows a fine pointer, driven by motion values (no re-renders).
  * Anatomy and timing: STYLE_GUIDE.md §6-7. One glass chip on the art holds the project's first fact (content.ts meta).
  */
@@ -107,7 +108,7 @@ export default function WorkRail() {
               inert={wide && !isOpen}
             >
               {/* The text sits together at the foot of the card, on the image's bottom edge: no gap between kicker and title. */}
-              <div className="flex min-w-0 flex-col px-2 max-[1099px]:order-2 sm:px-3 min-[1100px]:justify-end min-[1100px]:py-3 min-[1100px]:pl-4">
+              <div className="rail-text flex min-w-0 flex-col px-2 max-[1099px]:order-2 sm:px-3 min-[1100px]:justify-end min-[1100px]:py-3 min-[1100px]:pl-4">
                 <p className="truncate font-mono text-[12px] text-fg-3">{p.kicker}</p>
                 <ViewTransition name={`title-${p.slug}`} share="morph" default="none">
                   <h3 className="mt-4 text-[clamp(30px,3.4vw,48px)] font-semibold leading-none tracking-[-0.035em] text-fg">
