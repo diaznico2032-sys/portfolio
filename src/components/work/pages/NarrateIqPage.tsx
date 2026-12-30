@@ -37,7 +37,7 @@ export default function NarrateIqPage() {
         <ReportPipeline steps={STEPS} title="How it works">
           <figure>
             {/* The report as a physical sheet: hairline, top highlight and a long contact shadow. */}
-            <div className="relative overflow-hidden rounded-[20px] bg-white shadow-[0_0_0_1px_rgb(12_13_16/0.07),inset_0_1px_0_#fff,0_2px_6px_rgb(12_13_16/0.06),0_48px_96px_-32px_rgb(12_13_16/0.36)]">
+            <div className="relative overflow-hidden rounded-[20px] bg-raised shadow-[0_0_0_1px_rgb(12_13_16/0.07),inset_0_1px_0_#fcfcfd,0_2px_6px_rgb(12_13_16/0.06),0_48px_96px_-32px_rgb(12_13_16/0.36)]">
               <Image
                 src="/images/cards/narrateiq-report.webp"
                 alt="NarrateIQ sample weekly report for a dental practice: recommended action, platform grades, spend and cost per booking, and campaign notes"
@@ -51,7 +51,7 @@ export default function NarrateIqPage() {
                 <span
                   key={p.n}
                   aria-hidden
-                  className="absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-fg font-mono text-[12px] text-on-fg shadow-[var(--shadow-e2)] ring-2 ring-white"
+                  className="absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-fg font-mono text-[12px] text-on-fg shadow-[var(--shadow-e2)] ring-2 ring-[#fcfcfd]"
                   style={{ left: `${p.x}%`, top: `${p.y}%` }}
                 >
                   {p.n}
@@ -107,8 +107,8 @@ export default function NarrateIqPage() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {SHOTS.map((s) => (
             <figure key={s.src}>
-              <div className="card rounded-[20px] p-1.5">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-white">
+              <div className="card rounded-[20px] p-2">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-raised">
                   <Image src={s.src} alt={s.caption} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
                 </div>
               </div>

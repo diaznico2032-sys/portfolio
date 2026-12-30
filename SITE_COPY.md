@@ -22,7 +22,7 @@ Resume Email LinkedIn
 
 #### Work
 
-01 Go-to-market plan · Fall 2026
+Go-to-market plan · Fall 2026
 
 ##### Scraps
 
@@ -32,7 +32,11 @@ View project
 
 [Image: AI render of the Scraps bin clipped to a counter, from the team's CAD]
 
-02 Personal project · 2026
+Team 8 people, COB 300
+
+Open
+
+Personal project · 2026
 
 ##### Signing Brand Impact
 
@@ -42,7 +46,11 @@ View project
 
 [Image: The Signing Brand Impact dashboard]
 
-03 Brand strategy · 2026
+When Oct–Nov 2026
+
+Open
+
+Brand strategy · 2026
 
 ##### On Running
 
@@ -52,7 +60,11 @@ View project
 
 [Image: Cover slide of the On Running brand strategy deck]
 
-04 Startup · Since May 2026
+Type Independent concept
+
+Open
+
+Startup · Since May 2026
 
 ##### NarrateIQ
 
@@ -62,7 +74,11 @@ View project
 
 [Image: A NarrateIQ sample client report]
 
-05 Class project · Feb 2026
+Role Founder
+
+Open
+
+Class project · Feb 2026
 
 ##### Disney and Interest Rates
 
@@ -71,6 +87,10 @@ A class regression of five years of Disney's daily share price against the S&P 5
 View project
 
 [Image: Colab output: actual vs. predicted Disney price and the regression summary]
+
+Data 1,256 trading days
+
+Open
 
 #### About
 
@@ -207,19 +227,13 @@ F-statistic 2,261 · p < 0.001
 
 #### What I'd change
 
-01
-
 Model returns
 
 Daily returns instead of price levels, which removes the shared trend that inflates R².
 
-02
-
 Hold out a year
 
 Fit on four years, test on the last one, and check the residuals for autocorrelation.
-
-03
 
 Add Disney's own drivers
 
@@ -276,31 +290,31 @@ _1 One recommended action, first 2 A grade per platform 3 Spend and cost per boo
 
 #### How it works
 
-- 01
+- 1
 
 Pull
 
 It pulls the week's Google Ads and Meta data through their APIs, or from a CSV export.
 
-- 02
+- 2
 
 Check
 
 It recalculates CPA, CTR and ROAS from raw counts. If a platform's own total is off by more than 2%, the recalculated number is used.
 
-- 03
+- 3
 
 Alerts
 
 A drop in click-through rate only triggers an alert if both weeks had 1,000+ impressions and the change is significant at 95%. Cost and return alerts need at least 5 conversions each week.
 
-- 04
+- 4
 
 Write
 
 Claude writes a seven-section report from the checked numbers, starting with one recommended action.
 
-- 05
+- 5
 
 Send
 
@@ -501,10 +515,10 @@ Fulfillment Own warehouse, 6–12 staff 3PL warehouse, team of 2
 
 #### Issues in the class plan
 
-- 01 The plan assumed it would cost $4.05 to win a customer. Meta's median cost per purchase for home and garden brands is $47.93.
-- 02 The average order was $34.98, about a third of the $110.41 home and garden average. Benchmark ad costs are usually paid back by orders about three times that size.
-- 03 The plan counted the $9.99 shipping fee as revenue, which raised gross margin from about 81% to 86%.
-- 04 It had two different ending-cash figures and three different unit costs.
+- 1 The plan assumed it would cost $4.05 to win a customer. Meta's median cost per purchase for home and garden brands is $47.93.
+- 2 The average order was $34.98, about a third of the $110.41 home and garden average. Benchmark ad costs are usually paid back by orders about three times that size.
+- 3 The plan counted the $9.99 shipping fee as revenue, which raised gross margin from about 81% to 86%.
+- 4 It had two different ending-cash figures and three different unit costs.
 
 #### Channel comparison
 
@@ -516,13 +530,13 @@ Cost to win a customer
 
 Worth $11.60–$14.88
 
-TikTok Ads $29.27 FAIL
+TikTok Ads $29.27 Fail
 
-Meta Ads $36.45 FAIL
+Meta Ads $36.45 Fail
 
-Creators, unscreened $27.79 FAIL
+Creators, unscreened $27.79 Fail
 
-Creators, screened $2.57 PASS
+Creators, screened $2.57 Pass
 
 Black tick: what that customer is worth. Bars run to $40.
 
@@ -530,7 +544,7 @@ Creator sensitivity
 
 TikTok Shop affiliates, $14.17 per sample sent
 
-PASS
+Pass
 
 Creator post rate 90%
 
@@ -711,23 +725,23 @@ Book cost = fee / min(years, 5) + wage Brand lift = followers × engagement + ma
 
 Version 2, rebuilt on public data
 
-- 01
+- 1
 
 Effect. Each club's outcome vs. league peers, across 12,800+ transfer windows.
 
-- 02
+- 2
 
 Placebo. Signings made one or two years later can't cause this year's lift, so what they “explain” is subtracted.
 
-- 03
+- 3
 
 Shrink. Noisy single-signing results are pulled toward the average (empirical Bayes).
 
-- 04
+- 4
 
 Weight. Each measure is weighted by its link to next-season club revenue (150 club-seasons), checked out of sample.
 
-- 05
+- 5
 
 Grade. Percentiles: A top 10%, B next 20%, C middle 30%, D next 25%, F bottom 15%.
 

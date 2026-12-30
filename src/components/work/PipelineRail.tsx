@@ -28,8 +28,8 @@ export default function ReportPipeline({ steps, title, children }: { steps: { k:
     <div ref={ref} className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-7">{children}</div>
       <aside aria-label="How a report is made" className="lg:col-span-5">
-        <div className="lg:sticky lg:top-24">
-          <h2 className="text-[28px] font-semibold tracking-[-0.03em] sm:text-[34px]">{title}</h2>
+        <div className="lg:sticky lg:top-[88px]">
+          <h2 className="text-[clamp(32px,4vw,44px)] font-semibold leading-none tracking-[-0.035em]">{title}</h2>
           <ol className="relative mt-6">
             {/* Track and fill run through the step dots' centres (12px from the left). */}
             <span aria-hidden className="absolute bottom-3 left-[11px] top-3 w-[2px] rounded-full bg-track" />
@@ -43,14 +43,14 @@ export default function ReportPipeline({ steps, title, children }: { steps: { k:
                 <span
                   aria-hidden
                   className={cn(
-                    "relative mt-[1px] grid size-[24px] place-items-center rounded-full font-mono text-[9.5px] transition-[background-color,color] duration-200 ease-[var(--ease-out)]",
-                    lit(i) ? "bg-accent text-white" : "card text-fg-3",
+                    "relative mt-[1px] grid size-[24px] place-items-center rounded-full font-mono text-[11px] transition-[background-color,color] duration-150 ease-[var(--ease-out)]",
+                    lit(i) ? "bg-accent text-[#fcfcfd]" : "card text-fg-3",
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  {i + 1}
                 </span>
                 <div>
-                  <p className={cn("text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-200", lit(i) ? "text-fg" : "text-fg-2")}>{s.k}</p>
+                  <p className={cn("text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-150", lit(i) ? "text-fg" : "text-fg-2")}>{s.k}</p>
                   <p className="mt-1 text-[14px] leading-relaxed text-fg-2">{s.body}</p>
                 </div>
               </li>

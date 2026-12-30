@@ -22,13 +22,13 @@ export default function Home() {
         <Nav resumeHref={resumeHref} />
         <main id="main">
           {/* Everything a recruiter needs is here at first paint: name, what I do, availability, a way to reach me. */}
-          <section id="top" aria-labelledby="name" className="site-wrap pb-14 pt-28 sm:pb-20 sm:pt-32 lg:pt-36">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <section id="top" aria-labelledby="name" className="site-wrap pb-16 pt-28 sm:pb-24 sm:pt-32">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
               <div className="lg:col-span-7">
-                <h1 id="name" className="text-[clamp(52px,8.4vw,96px)] font-semibold leading-[0.92] tracking-[-0.04em]">
+                <h1 id="name" className="text-[clamp(48px,7.2vw,88px)] font-semibold leading-[0.95] tracking-[-0.04em]">
                   {site.name}
                 </h1>
-                <p className="mt-6 max-w-[54ch] text-[18px] leading-[1.55] text-fg-2 sm:text-[20px]">{hero.intro}</p>
+                <p className="mt-6 max-w-[56ch] text-[18px] leading-[1.55] tracking-[-0.01em] text-fg-2 sm:text-[20px]">{hero.intro}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {resumeHref && (
                     <a
@@ -40,7 +40,7 @@ export default function Home() {
                       Resume <ArrowUpRight size={16} aria-hidden />
                     </a>
                   )}
-                  <a href={`mailto:${site.email}`} className="press card inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium text-fg hover:bg-white">
+                  <a href={`mailto:${site.email}`} className="press card inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium text-fg hover:bg-raised">
                     Email
                   </a>
                   <a
@@ -59,35 +59,36 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="work" aria-labelledby="work-title" data-nav-dark className="surface-dark band-dark pb-16 pt-20 sm:pb-24 sm:pt-28">
+          <section id="work" aria-labelledby="work-title" data-nav-dark className="surface-dark band-dark py-16 sm:py-24">
             <div className="site-wrap">
-              <h2 id="work-title" className="text-[34px] font-semibold leading-none tracking-[-0.035em] sm:text-[44px]">
+              <h2 id="work-title" className="text-[clamp(32px,4vw,44px)] font-semibold leading-none tracking-[-0.035em]">
                 Work
               </h2>
-              <div className="mt-6 sm:mt-8">
+              <div className="mt-8">
                 <WorkRail />
               </div>
             </div>
           </section>
 
-          <section id="about" aria-labelledby="about-title" className="site-wrap scroll-mt-20 py-20 sm:py-28">
-            <div className="grid gap-10 lg:grid-cols-12">
+          <section id="about" aria-labelledby="about-title" className="site-wrap scroll-mt-20 py-16 sm:py-24">
+            <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <h2 id="about-title" className="text-[34px] font-semibold leading-none tracking-[-0.035em] sm:text-[44px]">
+                <h2 id="about-title" className="text-[clamp(32px,4vw,44px)] font-semibold leading-none tracking-[-0.035em]">
                   About
                 </h2>
                 {/* A print on a mount: the photo sits 8px inside a card, so its radius is the card's minus the padding. */}
                 <div className="card mt-8 w-full max-w-[320px] rounded-[24px] p-2">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-white">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-raised">
                     <Image src="/images/nick-portrait.png" alt={`Portrait of ${site.name}`} fill sizes="320px" className="object-cover object-top" />
                   </div>
                 </div>
               </div>
               <div className="lg:col-span-8 lg:pt-[76px]">
-                <p className="max-w-[56ch] text-[20px] leading-[1.5] tracking-[-0.01em] text-fg sm:text-[22px]">{about.bio}</p>
+                {/* 76px = the About heading (44px) + the photo's 32px top margin, so the bio lines up with the photo. */}
+                <p className="max-w-[56ch] text-[18px] leading-[1.55] tracking-[-0.01em] text-fg sm:text-[20px]">{about.bio}</p>
                 <ul className="card mt-10 overflow-hidden rounded-[24px]">
                   {experience.map((r) => (
-                    <li key={r.org} className="grid gap-2 border-b border-line px-5 py-5 last:border-0 sm:grid-cols-[150px_1fr] sm:gap-6 sm:px-7">
+                    <li key={r.org} className="grid gap-2 border-b border-line p-6 last:border-0 sm:grid-cols-[150px_1fr] sm:gap-6 sm:px-8">
                       <p className="font-mono text-[12px] leading-6 text-fg-3">{r.period}</p>
                       <div>
                         <p className="text-[17px] font-semibold tracking-[-0.01em]">
@@ -98,7 +99,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-8 max-w-[64ch] text-[16px] leading-relaxed text-fg-2">{about.interests}</p>
+                <p className="mt-8 max-w-[65ch] text-[16px] leading-[1.6] text-fg-2">{about.interests}</p>
               </div>
             </div>
           </section>

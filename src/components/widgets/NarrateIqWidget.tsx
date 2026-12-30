@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { PanelLabel } from "@/components/compartments/parts";
 import RollingNumber from "@/components/ui/RollingNumber";
@@ -21,7 +21,6 @@ type Source = {
   id: SourceId;
   name: string;
   built: boolean;
-  color: string;
   spend: number;
   conversions: number;
   value: number | null;
@@ -33,7 +32,6 @@ const SOURCES: Source[] = [
     id: "google",
     name: "Google Ads",
     built: true,
-    color: "#2997ff",
     spend: 1284.5,
     conversions: 212,
     value: 9540,
@@ -43,7 +41,6 @@ const SOURCES: Source[] = [
     id: "meta",
     name: "Meta Ads",
     built: true,
-    color: "#8e8cff",
     spend: 1310.42,
     conversions: 198,
     value: 7326,
@@ -53,7 +50,6 @@ const SOURCES: Source[] = [
     id: "tiktok",
     name: "TikTok Ads",
     built: false,
-    color: "#ff5c8a",
     spend: 640,
     conversions: 41,
     value: null,
@@ -63,7 +59,6 @@ const SOURCES: Source[] = [
     id: "klaviyo",
     name: "Klaviyo",
     built: false,
-    color: "#32d583",
     spend: 0,
     conversions: 0,
     value: 2860,
@@ -131,32 +126,24 @@ export default function NarrateIqWidget() {
 
   return (
     <div>
-      <PanelLabel right={<span className="text-[11px] text-fg-3">Toggle a source</span>}>API sources</PanelLabel>
+      <PanelLabel right={<span className="text-[12px] text-fg-3">Toggle a source</span>}>API sources</PanelLabel>
       <div className="mt-3 flex flex-wrap gap-2">
         {SOURCES.map((s) => {
           const on = active.has(s.id);
           return (
-            <motion.button
+            <button
               key={s.id}
               type="button"
               aria-pressed={on}
               onClick={() => toggle(s.id)}
-              whileTap={{ scale: 0.95 }}
-              transition={spring}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium transition-[background-color,border-color,color] duration-200",
-                on ? "border-line-2 bg-fg/[0.06] text-fg" : "border-line bg-transparent text-fg-2 hover:text-fg",
+                "press inline-flex h-10 items-center gap-1.5 rounded-full pl-3 pr-4 text-[13px] font-medium",
+                on ? "bg-[var(--pill)] text-fg shadow-[var(--elev-pill)]" : "text-fg-2 shadow-[inset_0_0_0_1px_var(--line-2)] hover:text-fg",
               )}
             >
-              <motion.span
-                aria-hidden
-                className="size-2 rounded-full"
-                animate={{ backgroundColor: on ? s.color : "rgba(0,0,0,0)", scale: on ? 1 : 0.8 }}
-                style={{ boxShadow: `inset 0 0 0 1.5px ${s.color}` }}
-                transition={spring}
-              />
+              {on ? <Check size={14} strokeWidth={2.4} aria-hidden className="text-accent" /> : <Plus size={14} aria-hidden className="text-fg-3" />}
               {s.name}
-            </motion.button>
+            </button>
           );
         })}
       </div>
@@ -167,14 +154,14 @@ export default function NarrateIqWidget() {
       <div className="well mt-5 overflow-hidden rounded-[16px]">
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <PanelLabel>Normalized · Week 46</PanelLabel>
-          <span className="inline-flex items-center gap-1.5 text-[11.5px] text-fg-2">
+          <span className="inline-flex items-center gap-1.5 text-[12px] text-fg-2">
             <Check size={13} strokeWidth={2.6} className="text-pass" aria-hidden />
             <RollingNumber value={r.checks} format={intFmt} className="text-fg" /> checks
           </span>
         </div>
 
         <div role="table" aria-label="Normalized metrics by platform, sample data" className="px-4 pb-1 text-[13px]">
-          <div role="row" className={cn(COLS, "py-2.5 text-[11px] text-fg-3")}>
+          <div role="row" className={cn(COLS, "py-2.5 text-[12px] text-fg-3")}>
             <span role="columnheader">Platform</span>
             <span role="columnheader" className="text-right">Spend</span>
             <span role="columnheader" className="text-right">CPA</span>
@@ -195,14 +182,13 @@ export default function NarrateIqWidget() {
                 >
                   <div className={COLS}>
                     <span role="cell" className="flex min-w-0 items-center gap-2 text-fg">
-                      <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ background: s.color }} />
                       <span className="truncate">{s.name}</span>
                     </span>
                     <span role="cell" className="text-right text-fg">{ad ? usd(ad.spend) : "—"}</span>
                     <span role="cell" className="text-right text-fg">{ad ? usd(ad.cpa) : "—"}</span>
                     <span role="cell" className="text-right text-fg">{ad?.roas != null ? roasFmt(ad.roas) : "—"}</span>
                   </div>
-                  <p className="mt-1 truncate pl-3.5 font-mono text-[11px] text-fg-3">{s.note}</p>
+                  <p className="mt-1 truncate font-mono text-[12px] text-fg-3">{s.note}</p>
                 </motion.div>
               );
             })}

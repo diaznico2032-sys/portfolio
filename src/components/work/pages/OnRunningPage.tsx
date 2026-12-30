@@ -22,7 +22,7 @@ export default function OnRunningPage() {
           href={PDF}
           target="_blank"
           rel="noopener noreferrer"
-          className="press mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-medium text-[#0c0d10] shadow-[inset_0_-1px_0_rgb(12_13_16/0.12)] hover:bg-white/90"
+          className="press mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-[#fcfcfd] px-5 text-[15px] font-medium text-[#0b0c0f] shadow-[inset_0_-1px_0_rgb(12_13_16/0.12)] hover:bg-[#fcfcfd]/90"
         >
           Open the PDF <ArrowUpRight size={16} aria-hidden />
         </a>

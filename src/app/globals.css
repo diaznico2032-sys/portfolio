@@ -1,22 +1,22 @@
 @import "tailwindcss" source("../");
 
 /*
- * Direction B, "Silver Layered" (DESIGN.md).
+ * "Silver Glass" (STYLE_GUIDE.md, evolves DESIGN.md v3).
  * Four tiers, one light source above and slightly in front:
  *   L0 canvas #E8EAEE + a fixed ambient light field and grain  (.ambient, layout.tsx)
  *   L1 well   #DFE2E7, recessed                                   (@utility well)
- *   L2 card   #FCFCFD, hairline + top highlight + two shadows     (@utility card)
- *   L3 glass  the nav and popovers, blurred over L0               (@utility glass, .nav-bar)
- * One accent: cobalt #2F45FF (#9AA6FF on the dark band). Project colours are edges and chart series only.
+ *   L2 card   #F8F9FA, hairline + top highlight + two shadows     (@utility card)
+ *   L3 glass  liquid glass (.lg-*): nav, popovers, reader toolbar, chips over art   (STYLE_GUIDE.md §2)
+ * One accent: cobalt #2F45FF (#9AA6FF on the dark band). Project colour lives in project images and their own charts.
  */
 @theme {
   --color-canvas: #e8eaee;
   --color-inv: #0c0d10;
   --color-inv-2: #15161a;
 
-  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jbmono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Radius math: inner = outer − padding. Card 24 / p-3 → 12; panel 20 / p-2 → 12. */
   --radius-card: 24px;
@@ -72,7 +72,8 @@
   --color-amber: var(--warn);
 }
 
-/* Light. On the canvas: fg 16.2:1, fg-2 7.5:1, fg-3 4.9:1 (4.6:1 on a well), accent 5.1:1 (6.0:1 on a card). */
+/* Light. On the canvas: fg 16.2:1, fg-2 7.5:1, fg-3 4.9:1 (4.6:1 on a well), accent 5.1:1 (6.0:1 on a card).
+   pass / fail / warn hold 4.5:1 or more on a well (#DFE2E7), the darkest surface they sit on. */
 :root,
 .surface-light {
   --fg: #0b0c0f;
@@ -81,15 +82,15 @@
   --line: rgb(12 13 16 / 0.08);
   --line-2: rgb(12 13 16 / 0.14);
   --well: #dfe2e7;
-  --card: #fcfcfd;
+  --card: #f8f9fa;
   --raised: #fcfcfd;
   --track: rgb(12 13 16 / 0.09);
   --accent: #2f45ff;
-  --pass: #14804a;
-  --fail: #d1242f;
-  --warn: #b25000;
-  --on-fg: #ffffff;
-  --surface: #fcfcfd;
+  --pass: #0f7040;
+  --fail: #b91f2a;
+  --warn: #9a4500;
+  --on-fg: #fcfcfd;
+  --surface: #f8f9fa;
 
   /* Double-edge lighting: hairline + top highlight, then a contact shadow and an ambient one. */
   --elev-card: 0 0 0 1px rgb(12 13 16 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(12 13 16 / 0.05),
@@ -98,9 +99,16 @@
   --elev-well: inset 0 1px 2px rgb(12 13 16 / 0.07), inset 0 0 0 1px rgb(12 13 16 / 0.05);
   --elev-float: 0 0 0 1px rgb(12 13 16 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(12 13 16 / 0.04),
     0 12px 32px -14px rgb(12 13 16 / 0.22);
-  --glass: rgb(250 251 252 / 0.62);
   --pill: #fcfcfd;
-  --elev-pill: 0 0 0 1px rgb(12 13 16 / 0.06), inset 0 1px 0 #fff, 0 1px 3px rgb(12 13 16 / 0.1);
+  --elev-pill: 0 0 0 1px rgb(12 13 16 / 0.06), inset 0 1px 0 #fcfcfd, 0 1px 3px rgb(12 13 16 / 0.1);
+
+  /* Liquid glass skin (STYLE_GUIDE.md §2). */
+  --lg-tint: rgb(246 247 249 / 0.55);
+  --lg-tint-chip: rgb(246 247 249 / 0.78);
+  --lg-rim-a: rgb(255 255 255 / 0.5);
+  --lg-rim-b: rgb(255 255 255 / 0.5);
+  --lg-drop: 0 6px 6px rgb(12 13 16 / 0.12), 0 0 20px rgb(12 13 16 / 0.08);
+  --lg-solid: #fcfcfd;
 }
 
 /* Dark band. fg-2 7.6:1 and fg-3 5.2:1 on #0C0D10; accent 7.8:1. */
@@ -110,7 +118,7 @@
   --fg-3: #8a8e99;
   --line: rgb(255 255 255 / 0.08);
   --line-2: rgb(255 255 255 / 0.14);
-  --well: #0f1013;
+  --well: #08090b;
   --card: #15161a;
   --raised: #1e2025;
   --track: rgb(255 255 255 / 0.1);
@@ -126,9 +134,14 @@
   --elev-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 28px 56px -20px rgb(0 0 0 / 0.75);
   --elev-well: inset 0 1px 2px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.04);
   --elev-float: 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 40px -16px rgb(0 0 0 / 0.7);
-  --glass: rgb(22 23 27 / 0.62);
   --pill: #2a2c32;
   --elev-pill: 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 3px rgb(0 0 0 / 0.4);
+  --lg-tint: rgb(21 22 26 / 0.55);
+  --lg-tint-chip: rgb(21 22 26 / 0.72);
+  --lg-rim-a: rgb(255 255 255 / 0.16);
+  --lg-rim-b: rgb(255 255 255 / 0.1);
+  --lg-drop: 0 6px 6px rgb(0 0 0 / 0.3), 0 0 20px rgb(0 0 0 / 0.2);
+  --lg-solid: #1e2025;
   color: var(--fg);
   color-scheme: dark;
 }
@@ -190,18 +203,28 @@ body {
   box-shadow: var(--elev-well);
 }
 
+/* Liquid glass for popovers and dropdowns, on a single element (STYLE_GUIDE.md §2): blur + tint + rim + outer shadow.
+   No distortion layer here: the filter would bend the popover's own text. Fades by its own opacity only. */
 @utility glass {
-  background-color: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
-  box-shadow: var(--elev-float);
+  background-color: var(--lg-tint);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    inset 2px 2px 1px 0 var(--lg-rim-a),
+    inset -1px -1px 1px 1px var(--lg-rim-b),
+    var(--lg-drop);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--lg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* Hover lift without animating box-shadow: the deeper shadow lives on ::after and only its opacity moves. */
 @utility lift {
   position: relative;
   isolation: isolate;
-  transition: transform 220ms var(--ease-out);
+  transition: transform 150ms var(--ease-out);
   &::after {
     content: "";
     position: absolute;
@@ -210,7 +233,7 @@ body {
     border-radius: inherit;
     box-shadow: var(--elev-lift);
     opacity: 0;
-    transition: opacity 220ms var(--ease-out);
+    transition: opacity 150ms var(--ease-out);
     pointer-events: none;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -230,7 +253,7 @@ body {
 /* Tactile press for buttons and pills. */
 @utility press {
   transition-property: transform, background-color, color, opacity;
-  transition-duration: 140ms;
+  transition-duration: 120ms;
   transition-timing-function: var(--ease-out);
   &:active {
     transform: scale(0.97);
@@ -306,7 +329,7 @@ body {
   position: fixed;
   left: 16px;
   top: 12px;
-  z-index: 100;
+  z-index: 70;
   translate: 0 -200%;
   border-radius: 9999px;
   background: var(--fg);
@@ -319,51 +342,100 @@ body {
   translate: 0 0;
 }
 
-/* ------------------------------------------------------------------ glass nav (L3) */
+/* ------------------------------------------------------------------ liquid glass (L3, components/ui/liquid-glass) */
 
 /*
- * Clear at the top of the page; once anything scrolls under it, a pre-built glass layer fades in.
- * Only that layer's opacity animates: no box-shadow or background transition, no per-frame JS.
+ * STYLE_GUIDE.md §2. Host: `lg` + a radius. Layers sit behind the content (z -1 inside the isolated host).
+ * Nothing here transitions background, backdrop-filter or box-shadow. The nav fades whole layers by opacity, on the
+ * layers themselves, never on an ancestor of the backdrop layer (that would cut the backdrop off mid-fade).
  */
-.nav-bar {
-  position: relative;
-  z-index: 0;
+/* Layered so a host's own `absolute`/`fixed` utility still wins. */
+@layer components {
+  .lg {
+    position: relative;
+    isolation: isolate;
+  }
 }
-.nav-bar::before {
-  content: "";
+.lg-layers,
+.lg-clip,
+.lg-refract,
+.lg-skin {
   position: absolute;
   inset: 0;
-  z-index: -1;
   border-radius: inherit;
-  background-color: rgb(250 251 252 / 0.62);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
+  pointer-events: none;
+}
+.lg-layers {
+  z-index: -1;
+}
+.lg-clip {
+  overflow: hidden;
+}
+.lg-refract {
+  -webkit-backdrop-filter: blur(var(--lg-blur, 20px)) saturate(160%);
+  backdrop-filter: blur(var(--lg-blur, 20px)) saturate(160%);
+}
+/* The displacement is the expensive part: fine pointers only. Elsewhere the glass is blur + tint + rim. */
+@media (hover: hover) and (pointer: fine) {
+  .lg-refract {
+    filter: url(#glass-distortion);
+  }
+}
+.lg-skin {
+  background-color: var(--lg-tint);
   box-shadow:
-    0 0 0 1px rgb(12 13 16 / 0.08),
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 -1px 0 rgb(12 13 16 / 0.04),
-    0 12px 32px -14px rgb(12 13 16 / 0.22);
+    inset 2px 2px 1px 0 var(--lg-rim-a),
+    inset -1px -1px 1px 1px var(--lg-rim-b),
+    var(--lg-drop);
+}
+.lg-skin-light {
+  --lg-tint: rgb(246 247 249 / 0.55);
+  --lg-rim-a: rgb(255 255 255 / 0.5);
+  --lg-rim-b: rgb(255 255 255 / 0.5);
+  --lg-drop: 0 6px 6px rgb(12 13 16 / 0.12), 0 0 20px rgb(12 13 16 / 0.08);
+  --lg-solid: #fcfcfd;
+}
+.lg-skin-dark {
+  --lg-tint: rgb(21 22 26 / 0.55);
+  --lg-rim-a: rgb(255 255 255 / 0.16);
+  --lg-rim-b: rgb(255 255 255 / 0.1);
+  --lg-drop: 0 6px 6px rgb(0 0 0 / 0.3), 0 0 20px rgb(0 0 0 / 0.2);
+  --lg-solid: #1e2025;
+}
+
+/* Chips over project art: low blur so the refraction reads, denser tint so the label holds 4.5:1. */
+.lg-chip {
+  --lg-blur: 4px;
+  --lg-tint: var(--lg-tint-chip);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-refract {
+    display: none;
+  }
+  .lg-skin {
+    background-color: var(--lg-solid);
+  }
+}
+
+/* The nav: clear at the top. Once the page scrolls (Nav.tsx sentinel) the glass fades in; over a dark band the dark
+   skin replaces the light one, crossfaded. */
+.nav-bar .lg-refract,
+.nav-bar .lg-skin {
   opacity: 0;
-  transition: opacity 200ms var(--ease-out);
+  transition: opacity 160ms var(--ease-out);
 }
-.nav-bar[data-scrolled]::before {
+.nav-bar[data-scrolled] .lg-refract,
+.nav-bar[data-scrolled]:not([data-tone="dark"]) .lg-skin-light,
+.nav-bar[data-scrolled][data-tone="dark"] .lg-skin-dark {
   opacity: 1;
-}
-.nav-bar[data-tone="dark"]::before {
-  background-color: rgb(22 23 27 / 0.62);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.09),
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 16px 40px -16px rgb(0 0 0 / 0.7);
 }
 
 /* ------------------------------------------------------------------ hero artifact stack */
 
 .stack-layer {
-  animation: stack-in 560ms var(--ease-out) both;
-  animation-delay: calc(var(--d, 0) * 70ms + 80ms);
+  animation: stack-in 400ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 60ms + 60ms);
 }
 @keyframes stack-in {
   from {
@@ -387,11 +459,25 @@ body {
   position: relative;
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(180deg, #17181c, #131418);
+  background-color: #15161a;
   box-shadow:
-    inset 0 2px 0 var(--edge),
     inset 0 0 0 1px rgb(255 255 255 / 0.07),
-    inset 0 3px 0 rgb(255 255 255 / 0.04);
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* The "Open" chip: shown while a fine pointer is over the open card. */
+.rail-go {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rail-card[data-open][data-hover] .rail-go {
+    opacity: 1;
+    transform: none;
+  }
 }
 .rail-closed {
   display: none;
@@ -407,7 +493,7 @@ body {
   background: radial-gradient(closest-side, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.02) 55%, transparent);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 260ms var(--ease-out);
+  transition: opacity 150ms var(--ease-out);
 }
 .rail-card[data-hover] .rail-sheen {
   opacity: 1;
@@ -419,6 +505,10 @@ body {
     display: block;
     height: var(--rail-h, 560px);
     container-type: inline-size;
+    /* Closed cards are laid out at the open width and clipped narrower, so their boxes run past the rail: clip them
+       here (with room for focus rings) so the page never gets wider than the viewport. */
+    overflow-x: clip;
+    overflow-clip-margin: 8px;
   }
   .rail-card {
     --g: 10px;
@@ -430,8 +520,8 @@ body {
     transform: translate3d(calc(var(--i) * (var(--c) + var(--g)) + var(--after) * (var(--o) - var(--c))), 0, 0);
     clip-path: inset(0 calc(var(--o) - var(--c)) 0 0 round 24px);
     transition:
-      transform 460ms var(--ease-drawer),
-      clip-path 460ms var(--ease-drawer);
+      transform 280ms var(--ease-drawer),
+      clip-path 280ms var(--ease-drawer);
     cursor: pointer;
   }
   .rail-card[data-open] {
@@ -441,11 +531,11 @@ body {
   .rail-open {
     height: 100%;
     opacity: 0;
-    transition: opacity 160ms var(--ease-out);
+    transition: opacity 120ms var(--ease-out);
   }
   .rail-card[data-open] .rail-open {
     opacity: 1;
-    transition: opacity 280ms var(--ease-out) 120ms;
+    transition: opacity 200ms var(--ease-out) 80ms;
   }
   .rail-closed {
     display: block;
@@ -453,7 +543,7 @@ body {
     inset: 0 auto 0 0;
     width: var(--c);
     z-index: 2;
-    transition: opacity 180ms var(--ease-out);
+    transition: opacity 150ms var(--ease-out);
   }
   .rail-card[data-open] .rail-closed {
     opacity: 0;
@@ -469,6 +559,10 @@ body {
   .rail-sheen {
     display: none;
   }
+  .rail-go {
+    transition-property: opacity;
+    transform: none;
+  }
 }
 
 /* ------------------------------------------------------------------ deck theater (components/work/DeckViewer) */
@@ -481,27 +575,27 @@ body {
 }
 .deck-slide {
   transition:
-    opacity 260ms var(--ease-out),
-    transform 260ms var(--ease-out);
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
 }
 
 /* ------------------------------------------------------------------ view transitions (project title morph, page slides) */
 
 ::view-transition-group(.morph) {
-  animation-duration: 420ms;
+  animation-duration: 240ms;
   animation-timing-function: var(--ease-drawer);
 }
 ::view-transition-old(.nav-forward),
 ::view-transition-old(.nav-back) {
-  animation: 140ms var(--ease-out) both vt-fade reverse;
+  animation: 120ms var(--ease-out) both vt-fade reverse;
 }
 ::view-transition-new(.nav-forward) {
   animation:
-    240ms var(--ease-out) 60ms both vt-fade,
-    380ms var(--ease-out) both vt-rise;
+    200ms var(--ease-out) 40ms both vt-fade,
+    240ms var(--ease-out) both vt-rise;
 }
 ::view-transition-new(.nav-back) {
-  animation: 240ms var(--ease-out) 60ms both vt-fade;
+  animation: 200ms var(--ease-out) 40ms both vt-fade;
 }
 @keyframes vt-fade {
   from {
@@ -510,7 +604,7 @@ body {
 }
 @keyframes vt-rise {
   from {
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
 }
 

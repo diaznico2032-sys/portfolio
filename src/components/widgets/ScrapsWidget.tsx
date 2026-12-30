@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { Check, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { PanelLabel } from "@/components/compartments/parts";
 import RollingNumber from "@/components/ui/RollingNumber";
 import Segmented from "@/components/ui/Segmented";
 import Slider from "@/components/ui/Slider";
-import { cn, indicator, spring } from "@/lib/utils";
+import { cn, indicator, popIn, spring } from "@/lib/utils";
 import data from "../../../content/scraps/chart-data.json";
 
 /*
@@ -61,23 +62,26 @@ const two = (v: number) => v.toFixed(2);
 const pctFmt = (v: number) => `${Math.round(v)}%`;
 const videosFmt = (v: number) => `${Math.round(v)}`;
 
+/** The gate's verdict as text and an icon, not a status pill (STYLE_GUIDE.md §5). Swaps with a short crossfade. */
 function Badge({ pass, size = "sm" }: { pass: boolean; size?: "sm" | "lg" }) {
+  const Icon = pass ? Check : X;
   return (
-    <span className={cn("relative inline-grid", size === "lg" ? "h-8 min-w-[4.25rem]" : "h-6 min-w-[3.25rem]")}>
+    <span className={cn("relative inline-grid justify-items-end", size === "lg" ? "h-8 min-w-[4rem]" : "h-6 min-w-[3rem]")}>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={pass ? "pass" : "fail"}
-          initial={{ scale: 0.5, opacity: 0, rotate: pass ? -10 : 10 }}
-          animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          exit={{ scale: 0.5, opacity: 0 }}
-          transition={spring}
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.9, opacity: 0 }}
+          transition={popIn}
           className={cn(
-            "inline-flex items-center justify-center rounded-full font-semibold tracking-[0.08em]",
-            size === "lg" ? "h-8 px-3.5 text-[12px]" : "h-6 px-2.5 text-[10.5px]",
-            pass ? "bg-pass/10 text-pass" : "bg-fail/10 text-fail",
+            "inline-flex items-center gap-1 font-medium",
+            size === "lg" ? "text-[15px]" : "text-[12.5px]",
+            pass ? "text-pass" : "text-fail",
           )}
         >
-          {pass ? "PASS" : "FAIL"}
+          <Icon size={size === "lg" ? 16 : 14} strokeWidth={2.4} aria-hidden />
+          {pass ? "Pass" : "Fail"}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -87,7 +91,7 @@ function Badge({ pass, size = "sm" }: { pass: boolean; size?: "sm" | "lg" }) {
 function Readout({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0 px-3 py-2.5 first:pl-0">
-      <p className="truncate text-[11px] text-fg-3">{label}</p>
+      <p className="text-[12px] leading-snug text-fg-3">{label}</p>
       <div className="mt-1">{children}</div>
     </div>
   );
@@ -117,7 +121,7 @@ function GateView() {
 
   return (
     <div>
-      <PanelLabel right={<span className="text-[11px] text-fg-3">Worth $11.60–$14.88</span>}>Cost to win a customer</PanelLabel>
+      <PanelLabel right={<span className="text-[12px] text-fg-3">Worth $11.60–$14.88</span>}>Cost to win a customer</PanelLabel>
       <div className="mt-2" role="radiogroup" aria-label="Channel">
         {CHANNELS.map((c) => {
           const on = c.id === selected;
@@ -152,7 +156,7 @@ function GateView() {
           );
         })}
       </div>
-      <p className="mt-1 px-3 text-[11.5px] text-fg-3">Black tick: what that customer is worth. Bars run to $40.</p>
+      <p className="mt-1 px-3 text-[12px] text-fg-3">Black tick: what that customer is worth. Bars run to $40.</p>
 
       {/* Creator simulator */}
       <div className="well mt-5 rounded-[16px] p-4">
@@ -352,12 +356,12 @@ function WaterfallView() {
             <p className="text-[14px] font-medium text-fg">
               {f.step} <span className="text-fg-2">{usd(f.value)}</span>
             </p>
-            {f.kind !== "total" && <p className="text-[11.5px] text-fg-3">{((Math.abs(f.value) / BARS[0].value) * 100).toFixed(1)}% of the order</p>}
+            {f.kind !== "total" && <p className="text-[12px] text-fg-3">{((Math.abs(f.value) / BARS[0].value) * 100).toFixed(1)}% of the order</p>}
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg-2">{NOTES[f.step]}</p>
           </motion.div>
         </AnimatePresence>
         <div className="shrink-0 text-right">
-          <p className="text-[11px] text-fg-3">Left after</p>
+          <p className="text-[12px] text-fg-3">Left after</p>
           <RollingNumber value={f.after} format={usd} className="text-[20px] font-medium text-fg" />
         </div>
       </div>

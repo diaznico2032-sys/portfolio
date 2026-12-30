@@ -18,7 +18,7 @@ export default function BeamPage() {
     <>
       {/* Search-first: the lookup is a floating console, one tier above every other panel on the page. */}
       <section aria-label="Look up a signing" className="site-wrap py-8 sm:py-12">
-        <div className="@container card rounded-[28px] p-5 sm:p-8" style={{ boxShadow: "var(--elev-card), var(--elev-lift)" }}>
+        <div className="@container card rounded-[24px] p-6 sm:p-8" style={{ boxShadow: "var(--elev-card), var(--elev-lift)" }}>
           <BeamWidget />
         </div>
       </section>
@@ -48,8 +48,8 @@ Score      = Brand lift / Book cost`}
             <p className="font-mono text-[12px] text-fg-3">Version 2, rebuilt on public data</p>
             <ol className="mt-4 space-y-3">
               {V2.map(([k, v], i) => (
-                <li key={k} className="grid grid-cols-[28px_1fr] gap-2">
-                  <span className="font-mono text-[12px] leading-6 text-fg-3">{String(i + 1).padStart(2, "0")}</span>
+                <li key={k} className="grid grid-cols-[16px_1fr] gap-2">
+                  <span className="font-mono text-[12px] leading-6 text-fg-3">{i + 1}</span>
                   <p className="text-[14px] leading-relaxed text-fg-2">
                     <span className="font-semibold text-fg">{k}.</span> {v}
                   </p>
@@ -124,7 +124,7 @@ Score      = Brand lift / Book cost`}
             ]}
           />
         </div>
-        <p className="mt-4 max-w-[68ch] text-[13px] leading-relaxed text-fg-3">
+        <p className="mt-4 max-w-[65ch] text-[13px] leading-relaxed text-fg-3">
           Method note: an F means a small lift, not harm. The weights beat a simple baseline by 1.7% on unseen seasons, and the
           attention forecast beat its baseline in all 8 test years.
         </p>

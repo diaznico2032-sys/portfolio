@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/content";
-import { cn, spring } from "@/lib/utils";
+import { cn, popIn } from "@/lib/utils";
 
 async function copyText(text: string) {
   try {
@@ -32,11 +32,8 @@ export function CopyEmailButton({ className, label = "Copy email" }: { className
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
-    <motion.button
+    <button
       type="button"
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.97 }}
-      transition={spring}
       onClick={async () => {
         if (await copyText(site.email)) {
           setCopied(true);
@@ -45,7 +42,7 @@ export function CopyEmailButton({ className, label = "Copy email" }: { className
         }
       }}
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-5 text-[14px] font-medium whitespace-nowrap transition-colors duration-200",
+        "press inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-5 text-[14px] font-medium whitespace-nowrap",
         copied ? "bg-pass/10 text-pass" : "bg-fg/[0.06] text-fg hover:bg-fg/[0.1]",
         className,
       )}
@@ -54,10 +51,10 @@ export function CopyEmailButton({ className, label = "Copy email" }: { className
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             key={copied ? "check" : "copy"}
-            initial={{ scale: 0.4, opacity: 0, rotate: -30 }}
-            animate={{ scale: 1, opacity: 1, rotate: 0 }}
-            exit={{ scale: 0.4, opacity: 0, rotate: 30 }}
-            transition={spring}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.6, opacity: 0 }}
+            transition={popIn}
             className="absolute"
           >
             {copied ? <Check size={16} strokeWidth={2.4} /> : <Copy size={15} strokeWidth={2} />}
@@ -65,7 +62,7 @@ export function CopyEmailButton({ className, label = "Copy email" }: { className
         </AnimatePresence>
       </span>
       <span aria-live="polite">{copied ? "Copied" : label}</span>
-    </motion.button>
+    </button>
   );
 }
 

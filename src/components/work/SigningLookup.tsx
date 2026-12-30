@@ -82,7 +82,7 @@ export default function SigningLookup() {
             reset();
           }}
           placeholder="Search a player or club"
-          className="well h-11 w-full rounded-full pl-11 pr-4 text-[14px] text-fg outline-none transition-[box-shadow] duration-150 placeholder:text-fg-3 focus:shadow-[var(--elev-well),0_0_0_2px_var(--accent),0_0_0_6px_rgb(47_69_255/0.12)]"
+          className="well h-11 w-full rounded-full pl-11 pr-4 text-[14px] text-fg placeholder:text-fg-3"
         />
       </label>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -96,7 +96,7 @@ export default function SigningLookup() {
           }}
           options={GRADES.map((g) => ({ value: g, label: g }))}
         />
-        <label className="flex items-center gap-2 text-[12px] text-slate">
+        <label className="flex items-center gap-2 text-[12px] text-fg-2">
           Sort
           <select
             value={sort}
@@ -104,7 +104,7 @@ export default function SigningLookup() {
               setSort(e.target.value as Sort);
               reset();
             }}
-            className="card h-8 rounded-full px-3 text-[12px] text-fg outline-none focus-visible:shadow-[var(--elev-card),0_0_0_2px_var(--accent)]"
+            className="well h-9 rounded-full px-3 text-[12px] text-fg"
           >
             <option value="brand">Brand impact</option>
             <option value="fee">Transfer fee</option>
@@ -117,17 +117,17 @@ export default function SigningLookup() {
         {!data && !error && (
           <div className="space-y-1.5" aria-label="Loading signings">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-12 animate-pulse rounded-[12px] bg-fg/[0.04] motion-reduce:animate-none" />
+              <div key={i} className="h-12 rounded-[12px] bg-fg/[0.04]" />
             ))}
           </div>
         )}
-        {error && <p className="py-6 text-center text-[13px] text-slate">Couldn&apos;t load the signings data.</p>}
+        {error && <p className="py-6 text-center text-[13px] text-fg-2">Couldn&apos;t load the signings data.</p>}
         {data && (
           <>
             <p className="mb-2 text-[12px] text-mute">
               {results.length.toLocaleString()} of {data.rows.length.toLocaleString()} signings
             </p>
-            <ul className="divide-y divide-line overflow-hidden rounded-[16px] shadow-[0_0_0_1px_var(--line)]">
+            <ul className="divide-y divide-line border-y border-line">
               {results.slice(0, limit).map((i) => {
                 const r = data.rows[i];
                 const isOpen = open === i;
@@ -142,7 +142,7 @@ export default function SigningLookup() {
                       <span className="min-w-0">
                         <span className="block truncate text-[14px] font-medium text-ink">
                           {r[0]}
-                          {r[16] === 1 && <span className="ml-2 rounded-full bg-fg/[0.05] px-2 py-0.5 text-[10px] font-normal text-fg-3">provisional</span>}
+                          {r[16] === 1 && <span className="ml-2 font-mono text-[12px] font-normal text-fg-3">provisional</span>}
                         </span>
                         <span className="block truncate text-[12px] text-mute">
                           {r[1] ? `${r[1]} → ` : ""}
@@ -163,7 +163,7 @@ export default function SigningLookup() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: easeOut }}
+                          transition={{ duration: 0.2, ease: easeOut }}
                           className="overflow-hidden"
                         >
                           <Detail r={r} />
@@ -226,7 +226,7 @@ function Detail({ r }: { r: Row }) {
       </div>
       <ul className="grid grid-cols-2 content-start gap-1.5">
         {dims.map(([label, g]) => (
-          <li key={label} className="card flex items-center justify-between rounded-[10px] px-2.5 py-1.5 text-[12px]">
+          <li key={label} className="well flex items-center justify-between rounded-[10px] px-2.5 py-1.5 text-[12px]">
             <span className="text-slate">{label}</span>
             <span className={cn("font-mono font-medium", tone(g))}>{g ?? "–"}</span>
           </li>

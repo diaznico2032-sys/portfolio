@@ -6,7 +6,7 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type Key
 import { PanelLabel } from "@/components/compartments/parts";
 import RollingNumber from "@/components/ui/RollingNumber";
 import { fmtFee, fmtMove, fmtRev, fmtWindow, fold, loadSignings, type SigningRow } from "@/lib/signings";
-import { cn, easeOut, spring } from "@/lib/utils";
+import { cn, popIn, popOut, spring } from "@/lib/utils";
 
 /*
  * Every number here is a real output of the Signing Brand Impact model (Nov 2026 run, public/data/signings.json):
@@ -88,9 +88,9 @@ function feePeers(ix: FeeIndex, fee: number, pct: number) {
 function Kpi({ label, children, sub }: { label: string; children: ReactNode; sub?: ReactNode }) {
   return (
     <div className="min-w-0 px-3 py-3 first:pl-0">
-      <p className="truncate text-[11px] text-fg-3">{label}</p>
+      <p className="text-[12px] leading-snug text-fg-3">{label}</p>
       <div className="mt-1 flex items-baseline gap-1.5">{children}</div>
-      {sub && <p className="mt-0.5 truncate text-[11px] text-fg-3">{sub}</p>}
+      {sub && <p className="mt-0.5 truncate text-[12px] text-fg-3">{sub}</p>}
     </div>
   );
 }
@@ -206,7 +206,7 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
           onKeyDown={onKeyDown}
           placeholder={rows ? "Search 4,965 signings: player or club" : "Loading 4,965 graded signings…"}
           disabled={!rows}
-          className="well h-12 w-full rounded-full pl-11 pr-4 text-[14.5px] text-fg outline-none transition-[box-shadow] duration-150 placeholder:text-fg-3 focus:shadow-[var(--elev-well),0_0_0_2px_var(--accent),0_0_0_6px_rgb(47_69_255/0.12)] disabled:opacity-70"
+          className="well h-12 w-full rounded-full pl-11 pr-4 text-[14.5px] text-fg placeholder:text-fg-3 disabled:opacity-70"
         />
       </label>
 
@@ -217,8 +217,8 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
             role="listbox"
             aria-label="Matching signings"
             initial={{ opacity: 0, y: -4, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.18, ease: easeOut } }}
-            exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.14, ease: easeOut } }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: popIn }}
+            exit={{ opacity: 0, y: -4, scale: 0.98, transition: popOut }}
             className="glass absolute inset-x-0 top-14 z-20 origin-top overflow-hidden rounded-[20px] p-1.5"
           >
             {hits.map((r, i) => (
@@ -234,7 +234,7 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium text-fg">{r[0]}</span>
-                  <span className="block truncate text-[11.5px] text-fg-3">
+                  <span className="block truncate text-[12px] text-fg-3">
                     {fmtMove(r[1], r[2])} · {fmtWindow(r[3])}
                   </span>
                 </span>
@@ -243,7 +243,7 @@ function SigningSearch({ rows, onPick }: { rows: SigningRow[] | null; onPick: (r
             ))}
             {!hits.length && <li className="px-3 py-3 text-[13px] text-fg-2">No graded signing matches that.</li>}
             {total > hits.length && (
-              <li className="px-3 pb-1 pt-1.5 text-[11px] text-fg-3">
+              <li className="px-3 pb-1 pt-1.5 text-[12px] text-fg-3">
                 {total - hits.length} more. Add a club or a surname to narrow it down.
               </li>
             )}
@@ -298,25 +298,24 @@ export default function BeamWidget() {
     <div ref={rootRef}>
       <SigningSearch rows={rows} onPick={setPick} />
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[11.5px] text-fg-3">Try</span>
+        <span className="mr-1 text-[12px] text-fg-3">Try</span>
         {PICKS.map((p) => {
           const on = pick[0] === p.name && pick[2] === p.to;
           return (
-            <motion.button
+            <button
               key={p.label}
               type="button"
               onClick={() => quick(p)}
               disabled={!rows && p.name !== FIRST[0]}
               aria-pressed={on}
-              whileTap={{ scale: 0.95 }}
-              transition={spring}
               className={cn(
-                "press h-7 rounded-full px-3 text-[12px] font-medium disabled:opacity-50",
+                // 32px chip with an invisible 48px-tall hit area.
+                "press relative h-8 rounded-full px-3 text-[12px] font-medium before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] disabled:opacity-50",
                 on ? "bg-fg text-on-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.14)]" : "bg-fg/[0.06] text-fg-2 hover:text-fg",
               )}
             >
               {p.label}
-            </motion.button>
+            </button>
           );
         })}
       </div>
@@ -327,7 +326,7 @@ export default function BeamWidget() {
           <motion.div key={`${name}-${to}-${date}`} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={spring}>
             <p className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-fg">
               {name}
-              {prov === 1 && <span className="rounded-full bg-fg/[0.06] px-2 py-0.5 text-[10.5px] font-normal text-fg-2">Provisional grade</span>}
+              {prov === 1 && <span className="font-mono text-[12px] font-normal text-fg-2">Provisional grade</span>}
             </p>
             <p className="truncate text-[12.5px] text-fg-2">
               {fmtMove(from, to)} · {fmtWindow(date)}
@@ -342,7 +341,7 @@ export default function BeamWidget() {
         </Kpi>
         <Kpi label="Brand equity lift" sub={`Likely ${fmtPct(lo)}–${fmtPct(hi)}`}>
           <RollingNumber value={pct} format={fmtPct} className="text-[19px] font-medium tracking-tight text-fg" />
-          <span className="text-[11px] text-fg-3">pctl</span>
+          <span className="text-[12px] text-fg-3">pctl</span>
           <span className={cn("text-[13px] font-semibold", gradeTone(brand))}>{brand}</span>
         </Kpi>
         <Kpi label="Value for money" sub={revK !== null ? `${fmtRev(revK)}/yr brand revenue${extrap ? "*" : ""}` : undefined}>
@@ -364,11 +363,11 @@ export default function BeamWidget() {
             >
               Vs. the {PEERS} signings closest in fee
             </PanelLabel>
-            <p className="mt-1 text-[11.5px] text-fg-3">{peers ? `${fmtFeeShort(peers.range[0])}–${fmtFeeShort(peers.range[1])}` : "Loading fees…"} · brand impact percentile</p>
+            <p className="mt-1 text-[12px] text-fg-3">{peers ? `${fmtFeeShort(peers.range[0])}–${fmtFeeShort(peers.range[1])}` : "Loading fees…"} · brand impact percentile</p>
             <div className="mt-4">
               <Distribution bins={peers?.bins ?? null} pct={pct} median={peers?.median ?? null} />
             </div>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-fg-2">
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-2">
               <li className="flex items-center gap-1.5">
                 <span aria-hidden className="size-2 rounded-full bg-accent" /> This signing <span className="text-fg">{fmtPct(pct)}</span>
               </li>
@@ -385,14 +384,14 @@ export default function BeamWidget() {
 
       <ul className="grid grid-cols-2 gap-1.5 pt-5 sm:grid-cols-4" aria-label="Grade by brand-equity dimension">
         {DIMS.map((d) => (
-          <li key={d.label} className="well flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-[11.5px]">
+          <li key={d.label} className="well flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-[12px]">
             <span className="truncate text-fg-2">{d.label}</span>
             <span className={cn("font-semibold", gradeTone(pick[d.i]))}>{pick[d.i] ?? "—"}</span>
           </li>
         ))}
       </ul>
 
-      <p className="mt-5 text-[11.5px] leading-relaxed text-fg-3">
+      <p className="mt-5 text-[12px] leading-relaxed text-fg-3">
         Transfermarkt fees; grades from the November 2026 run. The likely range comes from 200 re-scorings.
         {extrap === 1 && " *Revenue outside the Deloitte Money League is extrapolated."}{" "}
         {/* The widget lives in the BEAM drawer, above the case study's full table */}

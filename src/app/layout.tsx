@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Providers from "@/components/Providers";
+import { GlassFilter } from "@/components/ui/liquid-glass";
 import { fontVariables } from "@/lib/fonts";
 import { site } from "@/lib/content";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={fontVariables}>
       <body className="min-h-screen antialiased">
         <div aria-hidden className="ambient" />
+        <GlassFilter />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

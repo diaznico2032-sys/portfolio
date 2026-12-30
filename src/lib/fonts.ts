@@ -1,17 +1,11 @@
-import { JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 
 /*
- * One family for everything you read (Switzer, a variable neo-grotesk from Fontshare, free for commercial use),
- * plus JetBrains Mono for numbers, labels and code. Both self-hosted at build time.
+ * Geist for everything you read, Geist Mono for numbers, data labels and code (STYLE_GUIDE.md §3).
+ * Both are variable fonts, self-hosted by next/font at build time.
  */
-export const switzer = localFont({
-  src: "../fonts/Switzer-Variable.woff2",
-  weight: "100 900",
-  display: "swap",
-  variable: "--font-switzer",
-});
+export const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-geist" });
 
-export const mono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-jbmono" });
+export const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
 
-export const fontVariables = `${switzer.variable} ${mono.variable}`;
+export const fontVariables = `${geist.variable} ${geistMono.variable}`;

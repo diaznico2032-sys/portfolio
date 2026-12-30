@@ -1,14 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { cn, spring } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "outline" | "ghost";
 
 const base =
-  "inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-5 text-[14px] font-medium whitespace-nowrap transition-[background-color,color,opacity,border-color] duration-200";
+  "press inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-5 text-[14px] font-medium whitespace-nowrap";
 
 /** Surface-aware: "primary" is near-black on white compartments and near-white on obsidian. */
 const variants: Record<Variant, string> = {
@@ -18,20 +17,17 @@ const variants: Record<Variant, string> = {
   ghost: "text-accent hover:bg-accent/[0.08]",
 };
 
-const press = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.97 }, transition: spring };
-
-const MotionLink = motion.create(Link);
-
 export function PillButton({
   variant = "secondary",
   className,
   children,
   ...rest
-}: { variant?: Variant; children: ReactNode } & Omit<ComponentProps<typeof motion.button>, "children">) {
+}: { variant?: Variant; children: ReactNode } & Omit<ComponentProps<"button">, "children">) {
+  // Press feedback is CSS (the press utility: scale .97 at 120ms); no hover scale (STYLE_GUIDE.md §6).
   return (
-    <motion.button type="button" {...press} {...rest} className={cn(base, variants[variant], className)}>
+    <button type="button" {...rest} className={cn(base, variants[variant], className)}>
       {children}
-    </motion.button>
+    </button>
   );
 }
 
@@ -48,18 +44,18 @@ export function PillLink({
   external?: boolean;
   className?: string;
   children: ReactNode;
-} & Omit<ComponentProps<typeof motion.a>, "children" | "href">) {
+} & Omit<ComponentProps<"a">, "children" | "href">) {
   const cls = cn(base, variants[variant], className);
   if (external || href.endsWith(".pdf")) {
     return (
-      <motion.a href={href} target="_blank" rel="noopener noreferrer" {...press} {...rest} className={cls}>
+      <a href={href} target="_blank" rel="noopener noreferrer" {...rest} className={cls}>
         {children}
-      </motion.a>
+      </a>
     );
   }
   return (
-    <MotionLink href={href} {...press} className={cls}>
+    <Link href={href} className={cls}>
       {children}
-    </MotionLink>
+    </Link>
   );
 }

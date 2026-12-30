@@ -1,5 +1,7 @@
 # Design: v3 "Silver Layered"
 
+> **Superseded where they differ by [STYLE_GUIDE.md](STYLE_GUIDE.md) (v4 "Silver Glass", 2026-12-29):** Geist + Geist Mono, liquid glass on the nav, popovers and chips over art, no project edge stripes, snappy 120-280ms motion. This file is kept for the history of v3.
+
 Chosen by Nick on 2026-12-29 (direction B of the visual overhaul, branch `feat/visual-overhaul`). It evolves v2 "Daylight Chrome". Tokens live in `src/app/globals.css`.
 
 Target: sleek, smooth, modern, futuristic, classy, tapped-in (precision hardware and software craft). Banned: editorial/magazine serif, sterile lab dashboards, sporty type, generic SaaS card grids, neon cyberpunk, purple gradients, floating pills and glows.

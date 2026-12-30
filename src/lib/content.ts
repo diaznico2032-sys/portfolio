@@ -7,7 +7,6 @@
  *  - Scraps:      content/scraps/case-study-source.md + chart-data.json (Scraps Rebuild Model)
  *  - NarrateIQ:   temp_llc/narrateiq/NARRATEIQ_RESUME_AUDIT.md (2026-11-17), billing/stripe_billing.py
  *  - Signings:    LARPING/beam/README.md, AUDIT.md, public/data/signings.json (4,965 rows)
- *  - World Cup:   LARPING/soccer_forecast.py, run.log, src/lib/data/worldcup-2026.json
  *  - $DIS:        Downloads/DIS_Linear_Regression_Model.pdf (statsmodels OLS, run Feb 16, 2026)
  *
  * Voice: write it the way Nick would explain it across a table. No hook questions, no slogan fragments,
@@ -158,37 +157,4 @@ export const about = {
   bio: "Outside class, I sell running shoes at Dick's and build projects like the ones above. I'm fluent in Spanish, and long term I want to lead marketing at an entertainment company.",
   interests:
     "I captain my intramural soccer team and I'm training for a marathon by fall 2027. I follow PSG, JMU football, the Hawks and, for better or worse, the Falcons.",
-};
-
-/* ------------------------------------------------------- World Cup forecaster: real outputs */
-// The World Cup project was cut from the site on 2026-12-29. Its page, charts and widget stay in the repo unlinked;
-// to restore it, add its project entry back from git history (commit bab4a6d) and re-add it to BODIES.
-
-export const forecaster = {
-  // run.log: time-separated holdout (train < 2025, test 2025–26)
-  holdout: [
-    { model: "Naive base rate", brier: 0.6299, logloss: 1.0456 },
-    { model: "Poisson ratings", brier: 0.4986, logloss: 0.8513 },
-    { model: "Random Forest", brier: 0.5031, logloss: 0.8601 },
-    { model: "Blended", brier: 0.4979, logloss: 0.8495 },
-  ],
-  // run.log: predicted vs actual home-win rate (blended)
-  calibration: [
-    { bin: "0–20%", n: 240, pred: 0.1, actual: 0.12 },
-    { bin: "20–40%", n: 340, pred: 0.3, actual: 0.34 },
-    { bin: "40–60%", n: 308, pred: 0.5, actual: 0.48 },
-    { bin: "60–80%", n: 264, pred: 0.69, actual: 0.71 },
-    { bin: "80–100%", n: 177, pred: 0.88, actual: 0.93 },
-  ],
-  // usa_australia_prediction.png: Dixon-Coles adjusted scoreline probabilities (%), rows = USA goals 0–6, cols = AUS goals 0–6
-  usaAus: [
-    [8.0, 10.5, 8.0, 3.9, 1.4, 0.4, 0.1],
-    [7.9, 12.9, 9.1, 4.4, 1.6, 0.5, 0.1],
-    [4.8, 7.0, 5.1, 2.5, 0.9, 0.3, 0.1],
-    [1.8, 2.6, 1.9, 0.9, 0.3, 0.1, 0.0],
-    [0.5, 0.7, 0.5, 0.3, 0.1, 0.0, 0.0],
-    [0.1, 0.2, 0.1, 0.1, 0.0, 0.0, 0.0],
-    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-  ],
-  figureHref: "/work/usa-australia-prediction.png",
 };

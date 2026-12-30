@@ -163,7 +163,7 @@ export default function DisWidget() {
         </dl>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-fg-2">
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-fg-2">
         <span className="flex items-center gap-1.5">
           <span className="h-[1.5px] w-4 rounded-full bg-fg/70" aria-hidden /> Actual
         </span>
@@ -310,7 +310,7 @@ const CoefTable = memo(function CoefTable() {
         <table className="w-full min-w-[440px] text-left text-[12.5px]">
           <caption className="sr-only">Regression coefficients</caption>
           <thead>
-            <tr className="border-b border-line text-[11px] text-fg-3">
+            <tr className="border-b border-line text-[12px] text-fg-3">
               <th className="py-2 pr-4 font-normal">Driver</th>
               <th className="py-2 pr-4 text-right font-normal">Coefficient</th>
               <th className="py-2 pr-4 text-right font-normal">t-stat</th>

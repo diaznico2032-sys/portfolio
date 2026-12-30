@@ -15,7 +15,7 @@ function Cell({ label, children, hero }: { label: string; children: ReactNode; h
           aria-hidden
           className={cn(
             "absolute right-[-4px] top-[21px] hidden size-[9px] rounded-full md:block",
-            hero ? "bg-accent shadow-[0_0_0_4px_rgb(47_69_255/0.14)]" : "bg-canvas shadow-[0_0_0_1.5px_var(--fg-3)]",
+            hero ? "bg-accent" : "bg-canvas shadow-[0_0_0_1.5px_var(--fg-3)]",
           )}
         />
       </p>
@@ -82,7 +82,7 @@ export default function DisPage() {
           </p>
         </Cell>
         <Cell label="In [2]" hero>
-          <Panel className="@container sm:p-8">
+          <Panel className="@container">
             <DisWidget />
           </Panel>
         </Cell>
@@ -106,19 +106,18 @@ export default function DisPage() {
       </Section>
 
       <Section title="What I'd change">
-        <ol className="card grid overflow-hidden rounded-[24px] md:grid-cols-3">
+        <ul className="card grid overflow-hidden rounded-[24px] md:grid-cols-3">
           {[
             ["Model returns", "Daily returns instead of price levels, which removes the shared trend that inflates R²."],
             ["Hold out a year", "Fit on four years, test on the last one, and check the residuals for autocorrelation."],
             ["Add Disney's own drivers", "Park attendance or Disney+ subscribers, so the model explains Disney rather than the market."],
-          ].map(([k, v], i) => (
-            <li key={k} className="border-b border-line px-5 py-5 last:border-0 md:border-b-0 md:border-r md:last:border-r-0">
-              <p className="font-mono text-[12px] text-fg-3">{String(i + 1).padStart(2, "0")}</p>
-              <p className="mt-2 text-[16px] font-semibold tracking-[-0.01em]">{k}</p>
+          ].map(([k, v]) => (
+            <li key={k} className="border-b border-line p-6 last:border-0 md:border-b-0 md:border-r md:last:border-r-0">
+              <p className="text-[16px] font-semibold tracking-[-0.01em]">{k}</p>
               <p className="mt-1 text-[14px] leading-relaxed text-fg-2">{v}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
     </>
   );

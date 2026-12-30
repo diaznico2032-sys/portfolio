@@ -27,7 +27,7 @@ function Layer({ i, px, py }: { i: number; px: MotionValue<number>; py: MotionVa
   const y = useTransform(py, (v) => v * l.depth * 0.6);
   return (
     <div style={{ "--d": i } as CSSProperties} className={`stack-layer absolute ${l.className}`}>
-      <motion.div style={{ x, y, background: p.image.bg }} className="card relative h-full w-full overflow-hidden rounded-[14px]">
+      <motion.div style={{ x, y, background: p.image.bg }} className="card relative h-full w-full overflow-hidden rounded-[16px]">
         <Image src={p.image.src} alt="" fill sizes="(min-width: 1024px) 480px, 0px" className={l.fit} loading="eager" />
         {l.veil && <div className="absolute inset-0 bg-[rgb(232_234_238/0.18)]" />}
       </motion.div>

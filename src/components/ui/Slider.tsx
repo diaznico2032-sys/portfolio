@@ -56,7 +56,9 @@ export default function Slider({
         </label>
         <RollingNumber value={value} format={format} className="text-[13px] font-medium text-fg" />
       </div>
-      <div className="relative mt-2.5 h-7">
+      {/* The thumb layer is track-wide and translated, so its box runs past the track's right edge: clip it horizontally
+          (with room for the thumb's ring) or it widens the page on phones. */}
+      <div className="relative mt-2.5 h-7 [overflow-clip-margin:8px] [overflow-x:clip]">
         <div className="absolute inset-x-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full bg-track" />
         <div
           className={cn(
@@ -83,7 +85,7 @@ export default function Slider({
           className="range-input peer absolute inset-0 h-full w-full touch-none"
         />
         <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 peer-focus-visible:[&>span]:ring-4" style={{ x: pos }}>
-          <motion.span className="absolute left-0 -ml-3 -mt-3 size-6 rounded-full bg-white shadow-[var(--shadow-thumb)] ring-accent/40" animate={{ scale: pressed ? 1.14 : 1 }} transition={spring} />
+          <motion.span className="absolute left-0 -ml-3 -mt-3 size-6 rounded-full bg-[#fcfcfd] shadow-[var(--shadow-thumb)] ring-accent/40" animate={{ scale: pressed ? 1.14 : 1 }} transition={spring} />
         </motion.div>
       </div>
     </div>
